@@ -1,8127 +1,2965 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<meta
-  name="description"
-  content="EGT Tahrati, entreprise d'électricité générale à Bron depuis 2003. Électricité, sécurité, climatisation, réseaux informatiques, automatismes et domotique."
->
-
-<meta name="theme-color" content="#24102e">
-
-<title>EGT Tahrati | Électricité générale à Bron</title>
-
-
-<!-- =========================================================
-     IMAGES À CONSERVER SUR GITHUB
-
-     logo-egt.png
-     monsieur-tahrati.jpg
-     vehicule-egt.jpg
-     clients-egt.jpg
-
-     renovation-electrique.jpg
-     securite-controle-acces.jpg
-     climatisation.jpg
-     reseaux-informatiques.jpg
-     automatismes-portail.jpg
-     domotique-chauffage.jpg
-
-     equipe-emeric.jpg
-     equipe-thomas.jpg
-     equipe-chloe.jpg
-     equipe-tatie.jpg
-========================================================= -->
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Peter Ants - Créations artistiques de fourmis miniatures.">
+<title>Peter Ants | Créations de Fourmis</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link
-  rel="preconnect"
-  href="https://fonts.gstatic.com"
-  crossorigin
->
-
-<link
-  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-  rel="stylesheet"
->
-
-<link rel="icon" href="logo-egt.png">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-
-
-/* =========================================================
-   VARIABLES
-========================================================= */
-
 :root {
-
-  --violet: #92278f;
-  --violet-light: #b63b9f;
-  --violet-dark: #2b0d34;
-  --violet-deep: #130719;
-
-  --orange: #f6a428;
-  --orange-light: #ffc65c;
-
-  --white: #ffffff;
-  --paper: #fbfaf8;
-
-  --text: #191523;
-  --muted: #706a73;
-
-  --line: #e9e2e9;
-
-  --shadow:
-    0 30px 80px rgba(39,15,48,.14);
-
+  --black:#050505;
+  --panel:#11100d;
+  --gold:#c69443;
+  --gold-light:#e2b86a;
+  --gold-dark:#7c5524;
+  --cream:#e7dcc8;
+  --text:#c9bdab;
 }
 
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
+  margin:0;
+  background:#050505;
+  color:var(--text);
+  font-family:Montserrat,sans-serif;
+}
+body.locked { overflow:hidden; }
+a { color:inherit;text-decoration:none; }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+img { display:block;max-width:100%; }
+section { scroll-margin-top:100px; }
 
-  margin: 0;
-
-  overflow-x: hidden;
-
-  color: var(--text);
-
-  background: var(--paper);
-
-  font-family:
-    "DM Sans",
-    sans-serif;
-
+header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(3,3,3,.95);
+  border-bottom:1px solid rgba(198,148,67,.25);
+  backdrop-filter:blur(12px);
+}
+.navbar {
+  width:min(1400px,94%);
+  min-height:90px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.logo-main {
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:36px;
+  letter-spacing:5px;
+  color:var(--gold-light);
+}
+.logo-small {
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+nav { display:flex;gap:30px; }
+nav a {
+  font-family:"Cormorant Garamond",serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#d1b98d;
+}
+nav a:hover { color:var(--gold-light); }
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--gold-light);
+  font-size:28px;
 }
 
-body.menu-open,
-body.modal-open {
-  overflow: hidden;
+.hero {
+  display:grid;
+  grid-template-columns:45% 55%;
+  min-height:calc(100vh - 90px);
+}
+.hero-text {
+  padding:80px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-family:"Cormorant Garamond",serif;
+}
+.hero h1 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(65px,7vw,115px);
+  line-height:.9;
+  font-weight:500;
+  letter-spacing:5px;
+  margin:24px 0;
+}
+.hero h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:#dab471;
+  letter-spacing:5px;
+  font-weight:400;
+}
+.hero p { line-height:2;max-width:570px; }
+.hero-image {
+  min-height:600px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+.hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.hero-image::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,#050505,transparent 35%);
+  pointer-events:none;
 }
 
-img {
-
-  display: block;
-
-  max-width: 100%;
-
+.gold-button {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:54px;
+  padding:12px 28px;
+  margin-top:28px;
+  width:fit-content;
+  border:1px solid var(--gold-dark);
+  background:transparent;
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:18px;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
-
-a {
-
-  color: inherit;
-
-  text-decoration: none;
-
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+.gold-button:hover {
+  background:var(--gold);
+  color:#050505;
 }
 
 .container {
-
-  width:
-    min(
-      1240px,
-      calc(100% - 50px)
-    );
-
-  margin: auto;
-
+  width:min(1400px,92%);
+  margin:auto;
+  padding:90px 0;
+}
+.heading { text-align:center;margin-bottom:55px; }
+.heading small {
+  color:#9a753c;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
+.heading h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(42px,5vw,65px);
+  font-weight:400;
+  letter-spacing:4px;
+  margin:12px 0;
+}
+.heading p {
+  max-width:680px;
+  margin:20px auto;
+  line-height:1.9;
+  color:#988b79;
 }
 
-
-/* =========================================================
-   BARRE DE PROGRESSION
-========================================================= */
-
-.page-progress {
-
-  position: fixed;
-
-  z-index: 9999;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 3px;
-
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.art-card {
+  border:1px solid rgba(198,148,67,.55);
+  background:linear-gradient(145deg,#16130e,#070706);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .3s,border-color .3s;
+}
+.art-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--gold-light);
+}
+.art-image {
+  height:390px;
+  position:relative;
+  background:#100e0a;
+}
+.art-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.art-number {
+  position:absolute;
+  top:15px;
+  left:15px;
+  padding:10px;
+  background:#050505c9;
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+}
+.art-info {
+  padding:25px 15px;
+  text-align:center;
+}
+.art-info h3 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:27px;
+  font-weight:500;
+  margin:0;
+}
+.art-subtitle {
+  color:#8c795d;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  margin:10px 0;
+}
+.price {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:26px;
+  margin-top:18px;
+}
+.discover {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:14px;
 }
 
-.page-progress span {
+.story {
+  background:#080807;
+  border-block:1px solid rgba(198,148,67,.15);
+}
+.story-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.story-image {
+  border:1px solid var(--gold-dark);
+  padding:14px;
+}
+.story-image img {
+  width:100%;
+  max-height:570px;
+  object-fit:contain;
+}
+.story-text small {
+  color:var(--gold);
+  letter-spacing:4px;
+}
+.story-text h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(38px,5vw,55px);
+  font-weight:400;
+}
+.story-text p { line-height:2; }
 
-  display: block;
-
-  width: 0;
-  height: 100%;
-
+.custom-box {
+  min-height:400px;
+  border:1px solid var(--gold-dark);
+  padding:65px;
+  display:flex;
+  align-items:center;
   background:
-    linear-gradient(
-      90deg,
-      var(--orange),
-      var(--violet)
-    );
-
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.header {
-
-  position: fixed;
-
-  z-index: 1000;
-
-  top: 0;
-  left: 0;
-  right: 0;
-
-  height: 88px;
-
-  background:
-    rgba(255,255,255,.93);
-
-  backdrop-filter: blur(20px);
-
-  border-bottom:
-    1px solid rgba(70,30,75,.07);
-
-  transition:
-    height .3s,
-    box-shadow .3s;
-
-}
-
-.header.scrolled {
-
-  height: 72px;
-
-  box-shadow:
-    0 15px 45px rgba(30,10,35,.08);
-
-}
-
-.nav {
-
-  height: 100%;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 24px;
-
-}
-
-.logo {
-
-  width: 185px;
-
-  flex-shrink: 0;
-
-}
-
-.logo img {
-
-  width: 100%;
-  height: 58px;
-
-  object-fit: contain;
-
-  object-position: left center;
-
-}
-
-.nav-links {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 20px;
-
-  margin-left: auto;
-
-}
-
-.nav-links a {
-
-  position: relative;
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: .045em;
-
-  text-transform: uppercase;
-
-}
-
-.nav-links a:not(.review-header)::after {
-
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  bottom: -8px;
-
-  width: 100%;
-  height: 2px;
-
-  background: var(--orange);
-
-  transform: scaleX(0);
-
-  transform-origin: left;
-
-  transition: .25s;
-
-}
-
-.nav-links a:hover::after {
-  transform: scaleX(1);
-}
-
-.review-header {
-
-  padding: 10px 14px;
-
-  border-radius: 999px;
-
-  color: var(--violet-dark);
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--orange),
-      var(--orange-light)
-    );
-
-  white-space: nowrap;
-
-}
-
-.phone-header {
-
-  flex-shrink: 0;
-
-  padding: 13px 18px;
-
-  border:
-    1px solid rgba(246,164,40,.55);
-
-  border-radius: 12px;
-
-  color: white;
-
-  background: var(--violet-deep);
-
-  font-size: 13px;
-
-  font-weight: 800;
-
-}
-
-.menu-button {
-
-  display: none;
-
-  width: 46px;
-  height: 46px;
-
-  border: none;
-
-  background: transparent;
-
-}
-
-.menu-button span {
-
-  display: block;
-
-  width: 26px;
-  height: 2px;
-
-  margin: 6px auto;
-
-  background: var(--violet-dark);
-
-}
-
-
-/* =========================================================
-   BOUTONS
-========================================================= */
-
-.btn {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 13px;
-
-  padding: 16px 24px;
-
-  border: none;
-
-  border-radius: 12px;
-
-  font-weight: 800;
-
-  transition:
-    transform .3s,
-    box-shadow .3s;
-
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.btn-primary {
-
-  color: white;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--violet),
-      var(--violet-light)
-    );
-
-  box-shadow:
-    0 16px 38px rgba(142,45,130,.26);
-
-}
-
-.btn-primary strong {
-  color: var(--orange-light);
-}
-
-.btn-outline {
-
-  color: var(--text);
-
-  background: white;
-
-  border:
-    1px solid #d9d0d9;
-
-}
-
-.btn-white {
-
-  color: var(--violet-dark) !important;
-
-  background: white !important;
-
-  border:
-    1px solid rgba(255,255,255,.5);
-
-  box-shadow:
-    0 13px 32px rgba(0,0,0,.10);
-
-}
-
-
-/* =========================================================
-   ACCUEIL
-========================================================= */
-
-.hero {
-
-  position: relative;
-
-  min-height: 900px;
-
-  padding:
-    155px 0 55px;
-
-  overflow: hidden;
-
-  background:
-
-    radial-gradient(
-      circle at 85% 15%,
-      rgba(181,55,158,.18),
-      transparent 30%
-    ),
-
-    radial-gradient(
-      circle at 4% 82%,
-      rgba(246,164,40,.10),
-      transparent 28%
-    ),
-
-    linear-gradient(
-      180deg,
-      #ffffff,
-      #fbf8fb
-    );
-
-}
-
-.hero-grid-bg {
-
-  position: absolute;
-
-  inset: 0;
-
-  opacity: .23;
-
-  background-image:
-
-    linear-gradient(
-      rgba(142,45,130,.05) 1px,
-      transparent 1px
-    ),
-
-    linear-gradient(
-      90deg,
-      rgba(142,45,130,.05) 1px,
-      transparent 1px
-    );
-
-  background-size: 56px 56px;
-
-  mask-image:
-    linear-gradient(
-      to bottom,
-      black,
-      transparent 88%
-    );
-
-}
-
-.hero-layout {
-
-  position: relative;
-
-  z-index: 2;
-
-  display: grid;
-
-  grid-template-columns:
-    1.02fr .98fr;
-
-  gap: 52px;
-
-  align-items: center;
-
-}
-
-
-/* =========================================================
-   TEXTE ACCUEIL
-========================================================= */
-
-.hero-copy {
-
-  position: relative;
-
-  z-index: 4;
-
-}
-
-.eyebrow,
-.section-label {
-
-  color: var(--violet);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: .135em;
-
-  text-transform: uppercase;
-
-}
-
-.hero h1 {
-
-  margin:
-    22px 0 26px;
-
-  max-width: 730px;
-
-  font-family:
-    "Manrope",
-    sans-serif;
-
-  font-size:
-    clamp(
-      58px,
-      6.3vw,
-      91px
-    );
-
-  line-height: .98;
-
-  letter-spacing: -.06em;
-
-}
-
-.hero h1 span {
-  color: var(--violet);
-}
-
-.hero-description {
-
-  max-width: 670px;
-
-  color: #615a63;
-
-  font-size: 18px;
-
-  line-height: 1.8;
-
-}
-
-.hero-buttons {
-
-  display: flex;
-
-  gap: 14px;
-
-  margin-top: 34px;
-
-}
-
-.hero-trust {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 34px;
-
-  margin-top: 37px;
-
-}
-
-.hero-trust div {
-
-  display: grid;
-
-  gap: 4px;
-
-}
-
-.hero-trust strong {
-
-  font-family: "Manrope";
-
-  font-size: 17px;
-
-}
-
-.hero-trust span {
-
-  color: #7b727d;
-
-  font-size: 11px;
-
-}
-
-
-/* =========================================================
-   VISUEL MONSIEUR TAHRATI
-========================================================= */
-
-.hero-visual {
-
-  position: relative;
-
-  min-height: 655px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-}
-
-
-/* halo arrière */
-
-.portrait-halo {
-
-  position: absolute;
-
-  width: 570px;
-  height: 570px;
-
-  top: 40px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  border-radius: 50%;
-
-  background:
-
-    radial-gradient(
-      circle,
-      rgba(255,255,255,.95) 0%,
-      rgba(255,255,255,.75) 50%,
-      rgba(142,45,130,.15) 51%,
-      rgba(142,45,130,.05) 69%,
-      transparent 70%
-    );
-
-}
-
-
-/* cercle violet supplémentaire */
-
-.portrait-halo::before {
-
-  content: "";
-
-  position: absolute;
-
-  inset: -17px;
-
-  border:
-    15px solid rgba(142,45,130,.10);
-
-  border-radius: 50%;
-
-}
-
-
-/* cadre principal */
-
-.portrait-frame {
-
-  position: relative;
-
-  z-index: 3;
-
-  width: 520px;
-  height: 625px;
-
-  margin-top: 15px;
-
-  overflow: hidden;
-
-  border:
-    8px solid white;
-
-  border-radius:
-    270px 270px 35px 35px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #eaddea,
-      white
-    );
-
-  box-shadow:
-    0 36px 85px rgba(45,16,49,.22);
-
-  transition:
-    transform .7s
-    cubic-bezier(.2,.7,.2,1);
-
-}
-
-.hero-visual:hover
-.portrait-frame {
-
-  transform:
-    translateY(-4px)
-    scale(1.012);
-
-}
-
-.portrait-frame img {
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  object-position:
-    center center;
-
-  transition:
-    transform .8s
-    cubic-bezier(.2,.7,.2,1);
-
-}
-
-.hero-visual:hover
-.portrait-frame img {
-
-  transform: scale(1.025);
-
-}
-
-
-/* =========================================================
-   QUALITÉS AUTOUR
-========================================================= */
-
-.quality {
-
-  position: absolute;
-
-  z-index: 7;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 9px;
-
-  padding:
-    12px 18px;
-
-  border:
-    1px solid rgba(142,45,130,.10);
-
-  border-radius: 15px;
-
-  color: #27202b;
-
-  background:
-    rgba(255,255,255,.96);
-
-  backdrop-filter:
-    blur(15px);
-
-  box-shadow:
-    0 16px 42px rgba(35,12,42,.13);
-
-  font-family: "Manrope";
-
-  font-size: 15px;
-
-  font-weight: 700;
-
-  animation:
-    floating 6s
-    ease-in-out
-    infinite;
-
-}
-
-.quality b {
-
-  color: var(--orange);
-
-  font-size: 18px;
-
-}
-
-.q1 {
-
-  left: -15px;
-  top: 105px;
-
-}
-
-.q2 {
-
-  right: -14px;
-  top: 150px;
-
-  animation-delay: -1s;
-
-}
-
-.q3 {
-
-  left: -30px;
-  top: 305px;
-
-  animation-delay: -2s;
-
-}
-
-.q4 {
-
-  right: -14px;
-  top: 385px;
-
-  animation-delay: -3s;
-
-}
-
-.q5 {
-
-  left: 25px;
-  bottom: 40px;
-
-  animation-delay: -4s;
-
-}
-
-
-@keyframes floating {
-
-  50% {
-
-    transform:
-      translateY(-9px);
-
-  }
-
-}
-
-
-/* =========================================================
-   GOOGLE / CHIFFRES
-========================================================= */
-
-.hero-proof {
-
-  position: relative;
-
-  z-index: 5;
-
-  display: grid;
-
-  grid-template-columns:
-    1.4fr
-    repeat(3,1fr);
-
-  margin-top: 48px;
-
-  overflow: hidden;
-
-  border:
-    1px solid #eee7ee;
-
-  border-radius: 24px;
-
-  background: white;
-
-  box-shadow: var(--shadow);
-
-}
-
-.hero-proof > * {
-
-  min-height: 115px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  padding:
-    24px 28px;
-
-}
-
-.hero-proof > * + * {
-
-  border-left:
-    1px solid var(--line);
-
-}
-
-.google {
-
-  color: #4285f4;
-
-  font-size: 21px;
-
-  font-weight: 800;
-
-}
-
-.stars {
-
-  color: #f5a623;
-
-  letter-spacing: 2px;
-
-}
-
-.google-score strong {
-  font-size: 25px;
-}
-
-.google-score small {
-  color: var(--muted);
-}
-
-.proof-stat strong {
-
-  color: var(--violet);
-
-  font-family: "Manrope";
-
-  font-size: 31px;
-
-}
-
-.proof-stat span {
-
-  color: var(--muted);
-
-  font-size: 11px;
-
-}
-
-
-/* =========================================================
-   CLIENTS / PARTENAIRES
-========================================================= */
-
-.clients {
-
-  width: 100%;
-
-  padding: 45px 0 38px;
-
-  overflow: hidden;
-
-  background: white;
-
-  border-bottom:
-    1px solid var(--line);
-
-}
-
-
-/* Titre affiché UNE SEULE FOIS */
-
-.clients-title {
-
-  margin:
-    0 0 28px;
-
-  text-align: center;
-
-  color: var(--violet);
-
-  font-size: 13px;
-
-  font-weight: 800;
-
-  letter-spacing: .14em;
-
-  text-transform: uppercase;
-
-}
-
-
-/* Zone de défilement sur toute la largeur */
-
-.marquee {
-
-  position: relative;
-
-  width: 100vw;
-
-  overflow: hidden;
-
-  left: 50%;
-
-  transform: translateX(-50%);
-
-}
-
-
-/* Petit fondu sur les côtés */
-
-.marquee::before,
-.marquee::after {
-
-  content: "";
-
-  position: absolute;
-
-  z-index: 3;
-
-  top: 0;
-  bottom: 0;
-
-  width: 70px;
-
-  pointer-events: none;
-
-}
-
-.marquee::before {
-
-  left: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      white,
-      transparent
-    );
-
-}
-
-.marquee::after {
-
-  right: 0;
-
-  background:
-    linear-gradient(
-      270deg,
-      white,
-      transparent
-    );
-
-}
-
-
-/* Bande contenant les logos */
-
-.marquee-track {
-
-  display: flex;
-
-  align-items: center;
-
-  width: max-content;
-
-  animation:
-    marquee 24s
-    linear infinite;
-
-  will-change: transform;
-
-}
-
-
-/* Image des partenaires plus grande */
-
-.marquee img {
-
-  display: block;
-
-  width: auto;
-
-  height: 155px;
-
-  max-width: none;
-
-  flex-shrink: 0;
-
-  object-fit: contain;
-
-}
-
-
-/* Pause lorsque la souris passe dessus */
-
-.marquee:hover
-.marquee-track {
-
-  animation-play-state: paused;
-
-}
-
-
-/* Défilement parfaitement continu */
-
-@keyframes marquee {
-
-  from {
-
-    transform:
-      translateX(0);
-
-  }
-
-  to {
-
-    transform:
-      translateX(-50%);
-
-  }
-
-}
-
-
-/* TABLETTE */
-
-@media(max-width:900px) {
-
-  .marquee img {
-
-    height: 135px;
-
-  }
-
-}
-
-
-/* MOBILE */
-
-@media(max-width:720px) {
-
-  .clients {
-
-    padding:
-      35px 0 30px;
-
-  }
-
-  .clients-title {
-
-    margin-bottom: 20px;
-
-    font-size: 11px;
-
-  }
-
-  .marquee img {
-
-    height: 115px;
-
-  }
-
-  .marquee-track {
-
-    animation-duration: 18s;
-
-  }
-
-  .marquee::before,
-  .marquee::after {
-
-    width: 30px;
-
-  }
-
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-.section {
-
-  padding:
-    105px 0;
-
-}
-
-.section-head {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: flex-end;
-
-  gap: 60px;
-
-  margin-bottom: 45px;
-
-}
-
-.section-head > div {
-  max-width: 680px;
-}
-
-.section-head > p {
-
-  max-width: 450px;
-
-  color: var(--muted);
-
-  line-height: 1.75;
-
-}
-
-h2 {
-
-  margin:
-    10px 0;
-
-  font-family:
-    "Manrope";
-
-  font-size:
-    clamp(
-      38px,
-      4vw,
-      58px
-    );
-
-  line-height: 1.03;
-
-  letter-spacing: -.045em;
-
-}
-
-
-/* =========================================================
-   SERVICES
-========================================================= */
-
-.services {
-
-  background:
-    linear-gradient(
-      180deg,
-      white,
-      #fbf7fb
-    );
-
-}
-
-.service-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(12,minmax(0,1fr));
-
-  grid-auto-rows: 260px;
-
-  gap: 16px;
-
-}
-
-.service-card {
-
-  position: relative;
-
-  display: flex;
-
-  align-items: flex-end;
-
-  overflow: hidden;
-
-  padding: 0;
-
-  border: none;
-
-  border-radius: 26px;
-
-  color: white;
-
-  background: var(--violet-dark);
-
-  text-align: left;
-
-  box-shadow:
-    0 18px 45px rgba(34,13,39,.09);
-
-  transition:
-    transform .4s,
-    box-shadow .4s;
-
-}
-
-.service-card:hover {
-
-  transform: translateY(-7px);
-
-  box-shadow:
-    0 30px 75px rgba(40,13,46,.18);
-
-}
-
-.service-card img {
-
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  object-position: center;
-
-  transition:
-    transform .7s
-    cubic-bezier(.2,.7,.2,1),
-    filter .45s;
-
-}
-
-.service-card:hover img {
-
-  transform: scale(1.06);
-
-  filter:
-    saturate(1.07)
-    contrast(1.03);
-
-}
-
-.service-shade {
-
-  position: absolute;
-
-  z-index: 1;
-
-  inset: 0;
-
-  background:
-
-    linear-gradient(
-      to top,
-      rgba(18,5,23,.96),
-      rgba(38,10,42,.50) 43%,
-      transparent 78%
-    ),
-
-    linear-gradient(
-      135deg,
-      rgba(142,45,130,.13),
-      transparent 55%
-    );
-
-}
-
-.service-content {
-
-  position: relative;
-
-  z-index: 2;
-
-  width: 100%;
-
-  padding:
-    27px 28px;
-
-}
-
-.service-content small {
-
-  display: block;
-
-  margin-bottom: 8px;
-
-  color: var(--orange);
-
-  font-size: 10px;
-
-  font-weight: 800;
-
-  letter-spacing: .12em;
-
-}
-
-.service-content strong {
-
-  display: block;
-
-  font-family: "Manrope";
-
-  font-size: 24px;
-
-  line-height: 1.08;
-
-}
-
-.service-content em {
-
-  display: block;
-
-  max-width: 430px;
-
-  margin-top: 9px;
-
-  color: #e6dce7;
-
-  font-size: 12px;
-
-  font-style: normal;
-
-  line-height: 1.5;
-
-}
-
-.service-content b {
-
-  display: inline-block;
-
-  margin-top: 13px;
-
-  color: white;
-
-  font-size: 11px;
-
-  transition: .3s;
-
-}
-
-.service-card:hover
-.service-content b {
-
-  color: var(--orange-light);
-
-  transform: translateX(5px);
-
-}
-
-.service-main {
-
-  grid-column: span 5;
-
-  grid-row: span 2;
-
-}
-
-.service-security {
-  grid-column: span 3;
-}
-
-.service-network {
-  grid-column: span 4;
-}
-
-.service-climate {
-  grid-column: span 7;
-}
-
-.service-gate {
-  grid-column: span 6;
-}
-
-.service-home {
-  grid-column: span 6;
-}
-
-.service-main
-.service-content strong {
-
-  font-size: 31px;
-
-}
-
-
-/* =========================================================
-   MARQUES
-========================================================= */
-
-.brands {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  gap: 30px;
-
-  margin-top: 30px;
-
-  padding:
-    25px 27px;
-
-  border:
-    1px solid var(--line);
-
-  border-radius: 22px;
-
-  background:
-    linear-gradient(
-      135deg,
-      white,
-      #faf4fa
-    );
-
-  box-shadow:
-    0 15px 45px rgba(40,15,46,.05);
-
-}
-
-.brands-title {
-
-  display: grid;
-
-  gap: 4px;
-
-}
-
-.brands-title span {
-
-  color: var(--violet);
-
-  font-size: 9px;
-
-  font-weight: 800;
-
-  letter-spacing: .12em;
-
-  text-transform: uppercase;
-
-}
-
-.brands-title strong {
-
-  font-family: "Manrope";
-
-  font-size: 17px;
-
-}
-
-.brands-list {
-
-  display: flex;
-
-  justify-content: flex-end;
-
-  flex-wrap: wrap;
-
-  gap: 9px;
-
-}
-
-.brands-list b {
-
-  padding:
-    11px 14px;
-
-  border:
-    1px solid #e4dae5;
-
-  border-radius: 10px;
-
-  background: white;
-
-  font-size: 11px;
-
-  box-shadow:
-    0 7px 20px rgba(38,15,43,.04);
-
-}
-
-
-/* =========================================================
-   ENTREPRISE
-========================================================= */
-
-.company {
-
-  overflow: hidden;
-
-  color: white;
-
-  background:
-
-    radial-gradient(
-      circle at 85% 45%,
-      rgba(246,164,40,.15),
-      transparent 30%
-    ),
-
-    linear-gradient(
-      115deg,
-      #140919,
-      #2a1135 60%,
-      #4b164d
-    );
-
-}
-
-.company-layout {
-
-  display: grid;
-
-  grid-template-columns:
-    .9fr 1.1fr;
-
-  gap: 55px;
-
-  align-items: center;
-
-}
-
-.company .section-label {
-  color: var(--orange);
-}
-
-.company p {
-
-  color: #d2c6d5;
-
-  line-height: 1.75;
-
-}
-
-.values {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3,1fr);
-
-  gap: 14px;
-
-  margin-top: 35px;
-
-}
-
-.values div {
-
-  padding-top: 18px;
-
-  border-top:
-    1px solid rgba(255,255,255,.15);
-
-}
-
-.values strong {
-
-  display: block;
-
-  color: var(--orange);
-
-  font-family: "Manrope";
-
-  font-size: 19px;
-
-}
-
-.values span {
-
-  color: #c9bdcd;
-
-  font-size: 11px;
-
-}
-
-.van {
-
-  position: relative;
-
-  min-height: 430px;
-
-  display: flex;
-
-  align-items: center;
-
-}
-
-.van::before {
-
-  content: "";
-
-  position: absolute;
-
-  width: 530px;
-  height: 310px;
-
-  right: 0;
-  bottom: 20px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(246,164,40,.24),
-      rgba(142,45,130,.15),
-      transparent 70%
-    );
-
-}
-
-.van img {
-
-  position: relative;
-
-  z-index: 2;
-
-  width: 100%;
-
-  max-height: 420px;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(
-      0 35px 55px rgba(0,0,0,.42)
-    );
-
-}
-
-
-/* =========================================================
-   MÉTHODE
-========================================================= */
-
-.steps {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(4,1fr);
-
-  gap: 1px;
-
-  overflow: hidden;
-
-  border:
-    1px solid var(--line);
-
-  border-radius: 24px;
-
-  background: var(--line);
-
-}
-
-.step {
-
-  min-height: 270px;
-
-  padding: 30px 27px;
-
-  background: white;
-
-}
-
-.step b {
-
-  color: #ded2df;
-
-  font-family: "Manrope";
-
-  font-size: 40px;
-
-}
-
-.step h3 {
-
-  margin:
-    30px 0 10px;
-
-  font-family: "Manrope";
-
-}
-
-.step p {
-
-  color: var(--muted);
-
-  font-size: 13px;
-
-  line-height: 1.65;
-
-}
-
-
-/* =========================================================
-   ÉQUIPE
-========================================================= */
-
-.team {
-
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff,
-      #faf6fb
-    );
-
-}
-
-.team-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3,minmax(0,1fr));
-
-  gap: 18px;
-
-}
-
-.team-card {
-
-  position: relative;
-
-  display: grid;
-
-  grid-template-rows:
-    minmax(350px,1fr)
-    auto;
-
-  min-height: 520px;
-
-  overflow: hidden;
-
-  padding: 0;
-
-  border:
-    1px solid #e7dde7;
-
-  border-radius: 26px;
-
-  color: var(--text);
-
-  background: white;
-
-  text-align: left;
-
-  box-shadow:
-    0 18px 50px rgba(39,15,48,.09);
-
-  transition:
-    box-shadow .35s,
-    transform .35s,
-    border-color .35s;
-
-}
-
-.team-card:hover {
-
-  transform:
-    translateY(-7px);
-
-  border-color:
-    rgba(142,45,130,.28);
-
-  box-shadow:
-    0 30px 75px rgba(39,15,48,.18);
-
-}
-
-.team-featured {
-
-  grid-column: span 2;
-
-  grid-template-columns:
-    1.05fr .95fr;
-
-  grid-template-rows: none;
-
-  min-height: 530px;
-
-}
-
-.team-photo {
-
-  position: relative;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: flex-end;
-
-  overflow: hidden;
-
-  background:
-
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(246,164,40,.16),
-      transparent 28%
-    ),
-
-    linear-gradient(
-      145deg,
-      #f7eff7,
-      #eaddea 45%,
-      #fff
-    );
-
-}
-
-.team-photo::after {
-
-  content: "";
-
-  position: absolute;
-
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-
-  height: 25%;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      ellipse,
-      rgba(142,45,130,.16),
-      transparent 68%
-    );
-
-  filter: blur(12px);
-
-}
-
-.team-photo img {
-
-  position: relative;
-
-  z-index: 2;
-
-  width: 100%;
-  height: 100%;
-
-  padding:
-    10px 8px 0;
-
-  object-fit: contain;
-
-  object-position:
-    center bottom;
-
-  transition:
-    .65s cubic-bezier(.2,.7,.2,1);
-
-}
-
-.team-card:hover
-.team-photo img {
-
-  transform:
-    translateY(-4px)
-    scale(1.025);
-
-}
-
-.team-info {
-
-  position: relative;
-
-  z-index: 3;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  padding:
-    24px 25px;
-
-  background: white;
-
-}
-
-.team-info small {
-
-  color: var(--violet);
-
-  font-size: 9px;
-
-  font-weight: 800;
-
-  letter-spacing: .12em;
-
-  text-transform: uppercase;
-
-}
-
-.team-info strong {
-
-  margin-top: 8px;
-
-  font-family: "Manrope";
-
-  font-size: 24px;
-
-}
-
-.team-info em {
-
-  margin-top: 6px;
-
-  color: var(--muted);
-
-  font-size: 12px;
-
-  font-style: normal;
-
-}
-
-.team-info b {
-
-  margin-top: 18px;
-
-  color: var(--orange);
-
-  font-size: 11px;
-
-}
-
-.team-featured
-.team-info {
-
-  color: white;
-
-  background:
-    linear-gradient(
-      145deg,
-      #24102e,
-      #5b1b58
-    );
-
-}
-
-.team-featured
-.team-info small {
-  color: var(--orange);
-}
-
-.team-featured
-.team-info strong {
-  font-size: 37px;
-}
-
-.team-featured
-.team-info em {
-  color: #e4d8e5;
-}
-
-.team-placeholder {
-
-  display: none;
-
-  position: absolute;
-
-  inset: 0;
-
-  place-items: center;
-
-  padding: 20px;
-
-  color: var(--violet);
-
-  text-align: center;
-
-  font-weight: 800;
-
-}
-
-
-/* =========================================================
-   AVIS
-========================================================= */
-
-.reviews {
-
-  color: white;
-
-  background:
-
-    radial-gradient(
-      circle at 80% 25%,
-      rgba(142,45,130,.28),
-      transparent 30%
-    ),
-
-    var(--violet-deep);
-
-}
-
-.reviews
-.section-label {
-  color: var(--orange);
-}
-
-.review-heading {
-
-  display: flex;
-
-  align-items: flex-end;
-
-  justify-content: space-between;
-
-  gap: 30px;
-
-  margin-bottom: 40px;
-
-}
-
-.review-heading > div {
-  max-width: 650px;
-}
-
-
-/* IMPORTANT : évite le carré blanc sans texte */
-
-.review-evaluate {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  min-width: 230px;
-  min-height: 58px;
-
-  padding:
-    15px 25px;
-
-  border:
-    1px solid rgba(255,255,255,.35);
-
-  border-radius: 15px;
-
-  color: #2b0d34 !important;
-
-  background: white !important;
-
-  font-size: 15px;
-
-  font-weight: 800;
-
-  box-shadow:
-    0 15px 35px rgba(0,0,0,.17);
-
-  transition: .3s;
-
-}
-
-.review-evaluate:hover {
-
-  transform:
-    translateY(-3px);
-
-  box-shadow:
-    0 20px 45px rgba(0,0,0,.23);
-
-}
-
-.review-slider {
-
-  position: relative;
-
-  min-height: 330px;
-
-  overflow: hidden;
-
-  border:
-    1px solid rgba(255,255,255,.10);
-
-  border-radius: 28px;
-
-  background:
-    rgba(255,255,255,.06);
-
-}
-
-.review {
-
-  position: absolute;
-
-  inset: 0;
-
-  padding:
-    55px 90px;
-
-  opacity: 0;
-
-  transform:
-    translateX(40px);
-
-  pointer-events: none;
-
-  transition: .55s;
-
-}
-
-.review.active {
-
-  opacity: 1;
-
-  transform: none;
-
-  pointer-events: auto;
-
-}
-
-.review p {
-
-  max-width: 850px;
-
-  font-family: "Manrope";
-
-  font-size: 26px;
-
-  line-height: 1.45;
-
-}
-
-.review strong {
-
-  display: block;
-
-  margin-top: 20px;
-
-}
-
-.review small {
-  color: #bbaebf;
-}
-
-.review-arrow {
-
-  position: absolute;
-
-  z-index: 5;
-
-  top: 50%;
-
-  width: 45px;
-  height: 45px;
-
-  border:
-    1px solid rgba(255,255,255,.2);
-
-  border-radius: 50%;
-
-  color: white;
-
-  background:
-    rgba(255,255,255,.08);
-
-  transform:
-    translateY(-50%);
-
-  font-size: 25px;
-
-}
-
-.prev {
-  left: 20px;
-}
-
-.next {
-  right: 20px;
-}
-
-
-/* =========================================================
-   RECRUTEMENT
-========================================================= */
-
-.recruitment {
-
-  color: white;
-
-  background:
-
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(246,164,40,.12),
-      transparent 26%
-    ),
-
-    linear-gradient(
-      135deg,
-      #230d2a,
-      #601d5c
-    );
-
-}
-
-.recruit-layout {
-
-  display: grid;
-
-  grid-template-columns:
-    .8fr 1.2fr;
-
-  gap: 60px;
-
-  align-items: start;
-
-}
-
-.recruit-copy
-.section-label {
-  color: var(--orange);
-}
-
-.recruit-copy p {
-
-  color: #d8cadb;
-
-  line-height: 1.7;
-
-}
-
-.recruit-copy ul {
-
-  padding: 0;
-
-  margin:
-    30px 0;
-
-  list-style: none;
-
-}
-
-.recruit-copy li {
-  margin: 13px 0;
-}
-
-.recruit-copy li::before {
-
-  content: "✓";
-
-  margin-right: 10px;
-
-  color: var(--orange);
-
-}
-
-.form-box,
-.contact-form {
-
-  padding: 30px;
-
-  border-radius: 25px;
-
-  color: var(--text);
-
-  background: white;
-
-  box-shadow:
-    0 40px 100px rgba(0,0,0,.22);
-
-}
-
-.form-header {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  font-weight: 800;
-
-}
-
-.form-progress {
-
-  width: 100%;
-  height: 5px;
-
-  margin:
-    15px 0 30px;
-
-  overflow: hidden;
-
-  border-radius: 10px;
-
-  background: #eee8ef;
-
-}
-
-.form-progress span {
-
-  display: block;
-
-  width: 25%;
-  height: 100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--orange),
-      var(--violet)
-    );
-
-  transition: .4s;
-
-}
-
-.form-step {
-  display: none;
-}
-
-.form-step.active {
-
-  display: block;
-
-  animation:
-    formAppear .4s ease;
-
-}
-
-@keyframes formAppear {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(15px);
-
-  }
-
-}
-
-.form-step h3,
-.contact-form h3 {
-
-  margin:
-    0 0 20px;
-
-  font-family: "Manrope";
-
-  font-size: 27px;
-
-}
-
-label {
-
-  display: grid;
-
-  gap: 7px;
-
-  margin-bottom: 15px;
-
-  font-size: 11px;
-
-  font-weight: 700;
-
-}
-
-input,
-select,
-textarea {
-
-  width: 100%;
-
-  padding: 14px;
-
-  border:
-    1px solid #ded5df;
-
-  border-radius: 10px;
-
-  outline: none;
-
-  background: white;
-
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-
-  border-color: var(--violet);
-
-  box-shadow:
-    0 0 0 4px rgba(142,45,130,.08);
-
-}
-
-textarea {
-  resize: vertical;
-}
-
-.field-two {
-
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 14px;
-
-}
-
-.choice-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 10px;
-
-}
-
-.choice {
-  margin: 0;
-}
-
-.choice input {
-
-  position: absolute;
-
-  opacity: 0;
-
-}
-
-.choice span {
-
-  display: block;
-
-  padding: 14px;
-
-  border:
-    1px solid #ddd2dd;
-
-  border-radius: 11px;
-
-  cursor: pointer;
-
-  text-align: center;
-
-}
-
-.choice input:checked + span {
-
-  color: var(--violet);
-
-  border-color: var(--violet);
-
-  background: #f7edf6;
-
-}
-
-.checkbox {
-
-  display: flex;
-
-  gap: 10px;
-
-  align-items: flex-start;
-
-}
-
-.checkbox input {
-
-  width: 18px;
-
-}
-
-.form-buttons {
-
-  display: flex;
-
-  justify-content: flex-end;
-
-  gap: 10px;
-
-  margin-top: 20px;
-
-}
-
-.back-button {
-
-  color: var(--text);
-
-  background: white;
-
-  border:
-    1px solid var(--line);
-
-}
-
-#backButton {
-  visibility: hidden;
-}
-
-#submitButton {
-  display: none;
-}
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.contact {
-  background: #f6f1f6;
-}
-
-.contact-layout {
-
-  display: grid;
-
-  grid-template-columns:
-    .9fr 1.1fr;
-
-  gap: 55px;
-
-}
-
-.contact-copy > p {
-
-  color: var(--muted);
-
-  line-height: 1.7;
-
-}
-
-.contact-links {
-
-  display: grid;
-
-  gap: 10px;
-
-  margin-top: 30px;
-
-}
-
-.contact-links a {
-
-  display: grid;
-
-  gap: 4px;
-
-  padding:
-    17px 19px;
-
-  border:
-    1px solid var(--line);
-
-  border-radius: 14px;
-
-  background: white;
-
-  transition: .3s;
-
-}
-
-.contact-links a:hover {
-  transform: translateX(7px);
-}
-
-.contact-links small {
-
-  color: var(--violet);
-
-  font-size: 9px;
-
-  font-weight: 800;
-
-  text-transform: uppercase;
-
-}
-
-.contact-form {
-
-  border:
-    1px solid var(--line);
-
-  box-shadow: var(--shadow);
-
-}
-
-
-/* =========================================================
-   MODALES
-========================================================= */
-
-.modal {
-
-  position: fixed;
-
-  z-index: 3000;
-
-  inset: 0;
-
-  display: none;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 22px;
-
-}
-
-.modal.open {
-  display: flex;
-}
-
-.modal-background {
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    rgba(12,5,16,.78);
-
-  backdrop-filter: blur(12px);
-
-}
-
-.modal-window {
-
-  position: relative;
-
-  z-index: 2;
-
-  width:
-    min(920px,100%);
-
-  max-height:
-    calc(100vh - 45px);
-
-  overflow: auto;
-
-  border-radius: 28px;
-
-  background: white;
-
-  box-shadow:
-    0 40px 120px rgba(0,0,0,.4);
-
-  animation:
-    modalAppear .3s ease;
-
-}
-
-@keyframes modalAppear {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(20px)
-      scale(.98);
-
-  }
-
-}
-
-.modal-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    .95fr 1.05fr;
-
-}
-
-.modal-image {
-
-  min-height: 520px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  overflow: hidden;
-
-  background:
-    linear-gradient(
-      145deg,
-      #f2e6f2,
-      #fff
-    );
-
-}
-
-.modal-image img {
-
-  width: 100%;
-  height: 520px;
-
-  object-fit: contain;
-
-}
-
-.service-modal
-.modal-image img {
-
-  object-fit: cover;
-
-}
-
-.modal-content {
-
-  padding: 42px;
-
-}
-
-.modal-content h3 {
-
-  margin:
-    8px 0 16px;
-
-  font-family: "Manrope";
-
-  font-size: 34px;
-
-  line-height: 1.1;
-
-}
-
-.modal-content p {
-
-  color: var(--muted);
-
-  line-height: 1.7;
-
-}
-
-.modal-content ul {
-
-  padding-left: 20px;
-
-  color: #504753;
-
-  line-height: 1.75;
-
-}
-
-.modal-close {
-
-  position: absolute;
-
-  z-index: 5;
-
-  top: 15px;
-  right: 15px;
-
-  width: 43px;
-  height: 43px;
-
-  display: grid;
-
-  place-items: center;
-
-  border: none;
-
-  border-radius: 50%;
-
-  background: white;
-
-  box-shadow:
-    0 10px 30px rgba(0,0,0,.17);
-
-  font-size: 24px;
-
-}
-
-.team-meta {
-
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 12px;
-
-  margin:
-    22px 0;
-
-}
-
-.team-meta div {
-
-  padding: 15px;
-
-  border-radius: 14px;
-
-  background: #f8f2f8;
-
-}
-
-.team-meta small {
-
-  display: block;
-
-  color: var(--violet);
-
-  font-size: 9px;
-
-  font-weight: 800;
-
-  text-transform: uppercase;
-
-}
-
-.team-meta strong {
-
-  display: block;
-
-  margin-top: 5px;
-
-  font-family: "Manrope";
-
-}
-
-
-/* =========================================================
-   RÉSEAUX SOCIAUX
-========================================================= */
-
-.socials {
-
-  position: fixed;
-
-  z-index: 850;
-
-  top: 50%;
-  right: 17px;
-
-  display: grid;
-
-  gap: 7px;
-
-  padding: 7px;
-
-  transform:
-    translateY(-50%);
-
-  border-radius: 40px;
-
-  background: white;
-
-  box-shadow:
-    0 15px 40px rgba(30,10,35,.18);
-
-}
-
-.social {
-
-  width: 42px;
-  height: 42px;
-
-  display: grid;
-
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: #f4eef4;
-
-  transition:
-    transform .3s,
-    background .3s;
-
-}
-
-.social:hover {
-
-  transform: scale(1.12);
-
-  background: #f0e5ef;
-
-}
-
-.social svg {
-
-  display: block;
-
-  width: 21px;
-  height: 21px;
-
-}
-
-.social-google {
-
-  color: #4285f4;
-
-  font-size: 20px;
-
-  font-weight: 800;
-
-}
-
-.social-instagram {
-  color: var(--violet);
-}
-
-.social-facebook {
-  color: var(--violet);
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
+    linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),
+    url("naissance.jpg") center/cover;
+}
+.custom-content { max-width:650px; }
+.custom-content h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:48px;
+  font-weight:400;
+}
+.custom-content p { line-height:2; }
+
+.contact { text-align:center; }
+.contact h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:48px;
+  font-weight:400;
+}
+.contact p { line-height:1.9; }
 
 footer {
-
-  padding:
-    65px 0 25px;
-
-  color: #d7cad9;
-
-  background: #100716;
-
+  padding:55px 5% 25px;
+  border-top:1px solid var(--gold-dark);
+  background:#030303;
 }
-
 .footer-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    1.3fr .7fr 1fr;
-
-  gap: 45px;
-
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:50px;
 }
-
 .footer-logo {
-
-  width: 190px;
-
-  padding: 5px;
-
-  border-radius: 10px;
-
-  background: white;
-
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:32px;
+  letter-spacing:4px;
 }
-
+.footer-links { display:grid;gap:12px; }
 footer h4 {
-  color: white;
+  color:var(--gold);
+  font-family:"Cormorant Garamond",serif;
+  letter-spacing:2px;
+}
+.socials { display:flex;gap:12px;flex-wrap:wrap; }
+.socials a {
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+  padding:12px;
+}
+.copyright {
+  text-align:center;
+  border-top:1px solid #302515;
+  padding-top:22px;
+  margin-top:45px;
+  font-size:12px;
 }
 
-footer p,
-footer a {
-
-  color: #ad9eb0;
-
-  font-size: 12px;
-
-  line-height: 1.7;
-
+/* MODALE OEUVRE */
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#000e;
+}
+.modal.active { display:flex; }
+.modal-content {
+  width:min(1100px,100%);
+  max-height:90vh;
+  overflow:auto;
+  display:grid;
+  grid-template-columns:48% 52%;
+  border:1px solid var(--gold-dark);
+  background:#0b0a08;
+}
+.modal-media {
+  min-height:550px;
+  background:#000;
+}
+.modal-media img,
+.modal-media iframe {
+  width:100%;
+  height:100%;
+  min-height:550px;
+  object-fit:contain;
+  border:0;
+}
+.modal-info { padding:45px;position:relative; }
+.modal-info h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:50px;
+  font-weight:400;
+}
+.modal-info h3 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold);
+  font-size:24px;
+  font-weight:400;
+}
+.modal-info p { line-height:1.9;white-space:pre-line; }
+.modal-section {
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid #5c4528;
+}
+.close-modal {
+  position:absolute;
+  right:18px;
+  top:18px;
+  background:none;
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+  padding:8px 14px;
+  font-size:24px;
 }
 
-footer a {
-
-  display: block;
-
-  margin: 8px 0;
-
+/* FORMULAIRE */
+#commandeModal {
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:#000e;
+  padding:15px;
 }
-
-.footer-bottom {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  margin-top: 45px;
-
-  padding-top: 20px;
-
-  border-top:
-    1px solid rgba(255,255,255,.09);
-
-  color: #8f8094;
-
-  font-size: 11px;
-
+#commandeModal.active { display:flex; }
+.commande-panel {
+  position:relative;
+  width:min(760px,100%);
+  max-height:94vh;
+  overflow:auto;
+  padding:40px;
+  background:linear-gradient(145deg,#15120d,#050505);
+  border:1px solid var(--gold);
 }
-
-
-/* =========================================================
-   APPARITION AU SCROLL
-========================================================= */
-
-.reveal {
-
-  opacity: 0;
-
-  transform:
-    translateY(28px);
-
-  transition:
-
-    opacity .8s,
-
-    transform .8s
-    cubic-bezier(.2,.7,.2,1);
-
+.commande-panel h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:45px;
+  font-weight:400;
+  margin:10px 0 20px;
 }
-
-.reveal.visible {
-
-  opacity: 1;
-
-  transform: none;
-
+.commande-panel p { line-height:1.9;font-size:14px; }
+.commande-close {
+  position:absolute;
+  right:14px;
+  top:14px;
+  background:none;
+  color:var(--gold-light);
+  border:1px solid var(--gold-dark);
+  padding:7px 13px;
+  font-size:24px;
 }
-
-
-/* =========================================================
-   TABLETTE
-========================================================= */
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:25px;
+}
+.field { display:grid;gap:8px;min-width:0; }
+.field.full { grid-column:1/-1; }
+.field label { color:var(--gold-light);font-size:12px; }
+.field input,.field textarea,.field select {
+  width:100%;
+  padding:13px;
+  min-height:46px;
+  border:1px solid #73532c;
+  background:#0b0a08;
+  color:var(--cream);
+  font-size:15px;
+}
+.field textarea { min-height:110px;resize:vertical; }
+.form-note {
+  padding:20px;
+  margin:22px 0;
+  border:1px solid #73532c;
+  line-height:1.9;
+  font-size:13px;
+}
+.consent {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+.submit {
+  width:100%;
+  padding:16px;
+  background:var(--gold);
+  color:#050505;
+  border:0;
+  font-weight:600;
+}
+.submit:disabled { opacity:.55; }
+#commandeStatus {
+  margin-top:18px;
+  line-height:1.8;
+  font-size:13px;
+  white-space:pre-line;
+}
+#photoPreview {
+  display:none;
+  max-height:230px;
+  object-fit:contain;
+  margin-top:10px;
+}
 
 @media(max-width:1100px) {
-
-  .nav-links {
-    display: none;
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .hero { grid-template-columns:1fr; }
+  .hero-image { min-height:450px;height:55vh; }
+  .story-layout { grid-template-columns:1fr; }
+  .modal-content { grid-template-columns:1fr; }
+  .modal-media,.modal-media img,.modal-media iframe {
+    min-height:350px;
+    max-height:450px;
   }
-
-  .menu-button {
-    display: block;
-  }
-
-  .phone-header {
-    margin-left: auto;
-  }
-
-  .nav-links.open {
-
-    position: fixed;
-
-    top: 72px;
-    left: 0;
-    right: 0;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: flex-start;
-
-    padding: 30px;
-
-    background: white;
-
-    box-shadow:
-      0 30px 70px rgba(20,10,25,.15);
-
-  }
-
-  .hero-layout {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .hero-copy {
-
-    text-align: center;
-
-  }
-
-  .hero-description {
-    margin: auto;
-  }
-
-  .hero-buttons,
-  .hero-trust {
-
-    justify-content: center;
-
-  }
-
-  .hero-visual {
-
-    width: 100%;
-
-    max-width: 680px;
-
-    min-height: 650px;
-
-    margin: auto;
-
-  }
-
-  .hero-proof {
-
-    grid-template-columns:
-      1fr 1fr;
-
-  }
-
-  .company-layout,
-  .recruit-layout,
-  .contact-layout {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .service-grid {
-
-    grid-template-columns:
-      repeat(2,1fr);
-
-    grid-auto-rows: 300px;
-
-  }
-
-  .service-card,
-  .service-main,
-  .service-security,
-  .service-network,
-  .service-climate,
-  .service-gate,
-  .service-home {
-
-    grid-column: span 1;
-    grid-row: span 1;
-
-  }
-
-  .service-main {
-    grid-column: span 2;
-  }
-
-  .brands {
-
-    flex-direction: column;
-
-    align-items: flex-start;
-
-  }
-
-  .brands-list {
-
-    justify-content: flex-start;
-
-  }
-
-  .team-grid {
-
-    grid-template-columns:
-      1fr 1fr;
-
-  }
-
-  .team-featured {
-
-    grid-column: span 2;
-
-  }
-
-  .steps {
-
-    grid-template-columns:
-      1fr 1fr;
-
-  }
-
 }
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:720px) {
-
-  .container {
-
-    width:
-      calc(100% - 28px);
-
+@media(max-width:850px) {
+  .navbar { min-height:75px; }
+  .menu-toggle { display:block; }
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#080807;
+    flex-direction:column;
   }
-
-  .header {
-    height: 72px;
-  }
-
-  .logo {
-    width: 145px;
-  }
-
-  .phone-header {
-    display: none;
-  }
-
-  .hero {
-
-    min-height: auto;
-
-    padding:
-      100px 0 45px;
-
-  }
-
-  .hero-layout {
-
-    display: flex;
-
-    flex-direction: column;
-
-  }
-
-  .hero-copy {
-
-    order: 2;
-
-    text-align: center;
-
-  }
-
-  .hero-visual {
-
-    order: 1;
-
-    min-height: 500px;
-
-    margin-bottom: 10px;
-
-  }
-
-  .portrait-halo {
-
-    width: 410px;
-    height: 410px;
-
-    top: 45px;
-
-  }
-
-  .portrait-frame {
-
-    width: min(94vw,390px);
-    height: 470px;
-
-    margin-top: 8px;
-
-    border-width: 6px;
-
-    border-radius:
-      210px 210px 27px 27px;
-
-  }
-
-  .portrait-frame img {
-
-    object-position:
-      center center;
-
-  }
-
-  .quality {
-
-    padding:
-      8px 10px;
-
-    font-size: 10px;
-
-  }
-
-  .quality b {
-    font-size: 13px;
-  }
-
-  .q1 {
-
-    left: 0;
-    top: 65px;
-
-  }
-
-  .q2 {
-
-    right: 0;
-    top: 105px;
-
-  }
-
-  .q3 {
-
-    left: 0;
-    top: 250px;
-
-  }
-
-  .q4 {
-
-    right: 0;
-    top: 315px;
-
-  }
-
-  .q5 {
-
-    left: 15px;
-    bottom: 25px;
-
-  }
-
-  .hero h1 {
-
-    font-size: 47px;
-
-  }
-
-  .hero-description {
-
-    font-size: 15px;
-
-  }
-
-  .hero-buttons {
-
-    flex-direction: column;
-
-  }
-
-  .hero-trust {
-
-    display: grid;
-
-    grid-template-columns:
-      1fr 1fr;
-
-    gap: 18px;
-
-  }
-
-  .hero-proof {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .hero-proof > * + * {
-
-    border-left: none;
-
-    border-top:
-      1px solid var(--line);
-
-  }
-
-  .section {
-
-    padding:
-      75px 0;
-
-  }
-
-  .section-head {
-    display: block;
-  }
-
-  .service-grid {
-
-    grid-template-columns: 1fr;
-
-    grid-auto-rows: auto;
-
-  }
-
-  .service-card,
-  .service-main,
-  .service-security,
-  .service-network,
-  .service-climate,
-  .service-gate,
-  .service-home {
-
-    grid-column: 1;
-
-    grid-row: auto;
-
-    min-height: 290px;
-
-  }
-
-  .service-main
-  .service-content strong {
-
-    font-size: 25px;
-
-  }
-
-  .brands {
-    padding: 20px;
-  }
-
-  .team-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .team-featured {
-
-    grid-column: 1;
-
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    grid-template-rows:
-      minmax(390px,auto)
-      auto;
-
-    min-height: 0;
-
-  }
-
-  .team-card {
-
-    min-height: 0;
-
-    grid-template-rows:
-      minmax(390px,auto)
-      auto;
-
-  }
-
-  .team-photo {
-
-    min-height: 390px;
-
-  }
-
-  .team-photo img {
-
-    height: 390px;
-
-    object-fit: contain;
-
-    object-position:
-      center bottom;
-
-  }
-
-  .team-featured
-  .team-info strong {
-
-    font-size: 29px;
-
-  }
-
-  .steps {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .review-heading {
-
-    display: block;
-
-  }
-
-  .review-evaluate {
-
-    width: 100%;
-
-    margin-top: 25px;
-
-  }
-
-  .review {
-
-    padding:
-      45px 32px;
-
-  }
-
-  .review p {
-
-    font-size: 18px;
-
-  }
-
-  .review-arrow {
-    display: none;
-  }
-
-  .field-two,
-  .choice-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .modal-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .modal-image {
-
-    min-height: 280px;
-
-  }
-
-  .modal-image img {
-
-    height: auto;
-
-    max-height: 55vh;
-
-    object-fit: contain;
-
-  }
-
-  .service-modal
-  .modal-image img {
-
-    width: 100%;
-    height: 300px;
-
-    object-fit: cover;
-
-  }
-
-  .modal-content {
-
-    padding:
-      28px 22px;
-
-  }
-
-  .team-meta {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .socials {
-
-    top: auto;
-
-    right: 10px;
-    bottom: 15px;
-
-    display: flex;
-
-    transform: none;
-
-  }
-
-  .footer-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .footer-bottom {
-    display: block;
-  }
-
+  nav.active { display:flex; }
+  .footer-grid { grid-template-columns:1fr; }
 }
-
-
-/* =========================================================
-   PETIT MOBILE
-========================================================= */
-
-@media(max-width:440px) {
-
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  .hero-visual {
-    min-height: 445px;
-  }
-
-  .portrait-frame {
-
-    width: min(92vw,350px);
-    height: 425px;
-
-  }
-
-  .portrait-halo {
-
-    width: 360px;
-    height: 360px;
-
-  }
-
-  .quality {
-
-    font-size: 9px;
-
-    padding:
-      7px 9px;
-
-  }
-
-  .q3 {
-    top: 225px;
-  }
-
-  .q4 {
-    top: 275px;
-  }
-
-  .hero-trust {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .team-photo,
-  .team-photo img {
-
-    min-height: 340px;
-
-    height: 340px;
-
-  }
-
+@media(max-width:620px) {
+  .gallery { grid-template-columns:1fr; }
+  .art-image { height:430px; }
+  .hero-text { padding:65px 6%; }
+  .hero-image { height:360px;min-height:360px; }
+  .container { padding:65px 0; }
+  .custom-box { padding:30px; }
+  .custom-content h2 { font-size:36px; }
+  .modal-info { padding:45px 22px 25px; }
+  .modal-info h2 { font-size:38px; }
+  .commande-panel { padding:55px 20px 25px; }
+  .form-grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
 }
-
-
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+  <div class="navbar">
+    <a href="#accueil">
+      <span class="logo-main">PETER ANTS</span>
+      <span class="logo-small">Créations de Fourmis</span>
+    </a>
 
-<div class="page-progress">
-  <span></span>
-</div>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false">☰</button>
 
-
-<!-- =========================================================
-     HEADER
-========================================================= -->
-
-<header
-  class="header"
-  id="top"
->
-
-<div class="container nav">
-
-
-<a
-  href="#accueil"
-  class="logo"
->
-
-<img
-  src="logo-egt.png"
-  alt="Logo EGT Tahrati"
->
-
-</a>
-
-
-<nav class="nav-links">
-
-
-<a href="#accueil">
-Accueil
-</a>
-
-
-<a href="#entreprise">
-À propos
-</a>
-
-
-<a href="#services">
-Services
-</a>
-
-
-<a href="#equipe">
-Notre équipe
-</a>
-
-
-<a href="#avis">
-Avis
-</a>
-
-
-<a href="#recrutement">
-EGT recrute
-</a>
-
-
-<a href="#contact">
-Contact
-</a>
-
-
-<a
-  class="review-header"
-  href="https://search.google.com/local/writereview?placeid=ChIJIVqOoHfB9EcRzVAehUyg7SQ"
-  target="_blank"
-  rel="noopener"
->
-
-★ Noter notre prestation
-
-</a>
-
-
-</nav>
-
-
-<a
-  class="phone-header"
-  href="tel:+33472378357"
->
-
-☎ 04 72 37 83 57
-
-</a>
-
-
-<button
-  class="menu-button"
-  type="button"
-  aria-label="Ouvrir le menu"
->
-
-<span></span>
-<span></span>
-<span></span>
-
-</button>
-
-
-</div>
-
+    <nav id="navigation">
+      <a href="#accueil">Accueil</a>
+      <a href="#collection">Collection</a>
+      <a href="#apropos">À propos</a>
+      <a href="#sur-mesure">Sur mesure</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
-
-
 
 <main>
 
-
-<!-- =========================================================
-     ACCUEIL
-========================================================= -->
-
-<section
-  class="hero"
-  id="accueil"
->
-
-
-<div class="hero-grid-bg"></div>
-
-
-<div class="container hero-layout">
-
-
-<!-- TEXTE -->
-
-
-<div class="hero-copy reveal">
-
-
-<p class="eyebrow">
-
-Électricité générale • Sécurité • Climatisation • Réseaux • Automatismes
-
-</p>
-
-
-<h1>
-
-Votre électricien
-
-<br>
-
-<span>
-de confiance
-</span>
-
-<br>
-
-à Bron depuis
-
-<br>
-
-2003.
-
-</h1>
-
-
-<p class="hero-description">
-
-EGT Tahrati accompagne
-les particuliers,
-professionnels,
-régies et bailleurs sociaux
-dans leurs projets techniques
-avec exigence,
-proximité et réactivité.
-
-</p>
-
-
-<div class="hero-buttons">
-
-
-<a
-  class="btn btn-primary"
-  href="#contact"
->
-
-Demander un devis
-
-<strong>
-→
-</strong>
-
-</a>
-
-
-<a
-  class="btn btn-outline"
-  href="tel:+33472378357"
->
-
-☎ Appeler maintenant
-
-</a>
-
-
-</div>
-
-
-<div class="hero-trust">
-
-
-<div>
-
-<strong>
-+20 ans
-</strong>
-
-<span>
-d'expérience
-</span>
-
-</div>
-
-
-<div>
-
-<strong>
-Depuis 2003
-</strong>
-
-<span>
-à Bron
-</span>
-
-</div>
-
-
-<div>
-
-<strong>
-Équipe qualifiée
-</strong>
-
-<span>
-expertise de terrain
-</span>
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- VISUEL -->
-
-
-<div class="hero-visual reveal">
-
-
-<div class="portrait-halo"></div>
-
-
-<div class="portrait-frame">
-
-
-<img
-  src="monsieur-tahrati.jpg"
-  alt="Monsieur Tahrati, gérant EGT Tahrati"
->
-
-
-</div>
-
-
-<div class="quality q1">
-
-<b>✓</b>
-Expertise
-
-</div>
-
-
-<div class="quality q2">
-
-<b>✓</b>
-Clarté
-
-</div>
-
-
-<div class="quality q3">
-
-<b>✓</b>
-Réactivité
-
-</div>
-
-
-<div class="quality q4">
-
-<b>✓</b>
-Fiabilité
-
-</div>
-
-
-<div class="quality q5">
-
-<b>✓</b>
-Qualité
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- GOOGLE / STATS -->
-
-
-<div class="container hero-proof reveal">
-
-
-<a
-  class="google-score"
-  href="https://search.google.com/local/writereview?placeid=ChIJIVqOoHfB9EcRzVAehUyg7SQ"
-  target="_blank"
-  rel="noopener"
->
-
-
-<span class="google">
-Google
-</span>
-
-
-<span class="stars">
-★★★★★
-</span>
-
-
-<strong>
-4,7 / 5
-</strong>
-
-
-<small>
-Avis Google
-</small>
-
-
-</a>
-
-
-
-<div class="proof-stat">
-
-
-<strong
-  class="counter"
-  data-value="20"
->
-0
-</strong>
-
-
-<span>
-+ années d'expérience
-</span>
-
-
-</div>
-
-
-
-<div class="proof-stat">
-
-
-<strong>
-2003
-</strong>
-
-
-<span>
-année de création
-</span>
-
-
-</div>
-
-
-
-<div class="proof-stat">
-
-
-<strong>
-6
-</strong>
-
-
-<span>
-domaines d'expertise
-</span>
-
-
-</div>
-
-
-</div>
-
-
+<section class="hero" id="accueil">
+  <div class="hero-text">
+    <span class="eyebrow" id="heroLabel">CRÉATIONS ARTISTIQUES</span>
+    <h1 id="heroTitre">PETER<br>ANTS</h1>
+    <h2 id="heroSousTitre">L'ART EN MINUSCULE</h2>
+    <p id="heroDescription">
+      Des fourmis sculptées et mises en scène dans des
+      univers miniatures inspirés de notre quotidien.
+    </p>
+    <a class="gold-button" href="#collection">
+      Découvrir la collection
+    </a>
+  </div>
+
+  <div class="hero-image">
+    <img id="heroImage" src="guide.jpg"
+         alt="Création artistique Peter Ants">
+  </div>
 </section>
 
+<section id="collection">
+  <div class="container">
+    <div class="heading">
+      <small>Galerie artistique</small>
+      <h2 id="collectionTitre">LES CRÉATIONS</h2>
+      <p id="collectionDescription">
+        Entrez dans l'univers de Peter Ants.
+        Cliquez sur une œuvre pour découvrir son histoire.
+      </p>
+    </div>
 
-
-<!-- =========================================================
-     CLIENTS / PARTENAIRES
-========================================================= -->
-
-<section class="clients">
-
-
-<p class="section-label clients-title">
-
-Ils nous ont fait confiance
-
-</p>
-
-
-<div class="marquee">
-
-
-<div class="marquee-track">
-
-
-<!-- PREMIÈRE COPIE -->
-
-<img
-  src="clients-egt.jpg"
-  alt="Partenaires et clients EGT Tahrati"
->
-
-
-<!-- DEUXIÈME COPIE POUR LE DÉFILEMENT CONTINU -->
-
-<img
-  src="clients-egt.jpg"
-  alt=""
-  aria-hidden="true"
->
-
-
-</div>
-
-
-</div>
-
-
+    <div class="gallery" id="paGallery">
+      <p>Chargement des créations...</p>
+    </div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     SERVICES
-========================================================= -->
-
-<section
-  class="section services"
-  id="services"
->
-
-
-<div class="container">
-
-
-<div class="section-head reveal">
-
-
-<div>
-
-
-<p class="section-label">
-
-Nos domaines d'expertise
-
-</p>
-
-
-<h2>
-
-Des solutions complètes
-
-<br>
-
-pour tous vos projets.
-
-</h2>
-
-
-</div>
-
-
-<p>
-
-Cliquez sur une intervention
-pour découvrir le détail
-des prestations proposées
-par EGT Tahrati.
-
-</p>
-
-
-</div>
-
-
-
-<div class="service-grid">
-
-
-<!-- 01 -->
-
-
-<button
-  class="service-card service-main service-trigger reveal"
-  data-service="renovation"
-  type="button"
->
-
-
-<img
-  src="renovation-electrique.jpg"
-  alt="Rénovation électrique"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-ÉLECTRICITÉ
-</small>
-
-
-<strong>
-
-Rénovation & mise aux normes
-
-</strong>
-
-
-<em>
-
-Tableaux électriques,
-installations et sécurisation.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-
-<!-- 02 -->
-
-
-<button
-  class="service-card service-security service-trigger reveal"
-  data-service="securite"
-  type="button"
->
-
-
-<img
-  src="securite-controle-acces.jpg"
-  alt="Sécurité et contrôle d'accès"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-SÉCURITÉ
-</small>
-
-
-<strong>
-Contrôle d'accès
-</strong>
-
-
-<em>
-
-Caméras,
-digicodes,
-badges et interphones.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-
-<!-- 03 -->
-
-
-<button
-  class="service-card service-network service-trigger reveal"
-  data-service="reseaux"
-  type="button"
->
-
-
-<img
-  src="reseaux-informatiques.jpg"
-  alt="Réseaux informatiques"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-RÉSEAUX
-</small>
-
-
-<strong>
-
-Installations informatiques
-
-</strong>
-
-
-<em>
-
-Câblage,
-RJ45 et baies réseau.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-
-<!-- 04 -->
-
-
-<button
-  class="service-card service-climate service-trigger reveal"
-  data-service="climatisation"
-  type="button"
->
-
-
-<img
-  src="climatisation.jpg"
-  alt="Climatisation"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-CONFORT
-</small>
-
-
-<strong>
-Climatisation
-</strong>
-
-
-<em>
-
-Installation,
-entretien et dépannage.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-
-<!-- 05 -->
-
-
-<button
-  class="service-card service-gate service-trigger reveal"
-  data-service="portail"
-  type="button"
->
-
-
-<img
-  src="automatismes-portail.jpg"
-  alt="Automatismes de portail"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-AUTOMATISMES
-</small>
-
-
-<strong>
-
-Automatismes de portail
-
-</strong>
-
-
-<em>
-
-Motorisation,
-commande et maintenance.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-
-<!-- 06 -->
-
-
-<button
-  class="service-card service-home service-trigger reveal"
-  data-service="domotique"
-  type="button"
->
-
-
-<img
-  src="domotique-chauffage.jpg"
-  alt="Domotique et chauffage"
->
-
-
-<span class="service-shade"></span>
-
-
-<span class="service-content">
-
-
-<small>
-DOMOTIQUE
-</small>
-
-
-<strong>
-
-Domotique & chauffage
-
-</strong>
-
-
-<em>
-
-Régulation,
-pilotage et confort connecté.
-
-</em>
-
-
-<b>
-Découvrir +
-</b>
-
-
-</span>
-
-
-</button>
-
-
-</div>
-
-
-
-<!-- MARQUES -->
-
-
-<div class="brands reveal">
-
-
-<div class="brands-title">
-
-
-<span>
-Matériel & partenaires
-</span>
-
-
-<strong>
-Des marques reconnues
-</strong>
-
-
-</div>
-
-
-<div class="brands-list">
-
-
-<b>HAGER</b>
-
-<b>LEGRAND</b>
-
-<b>SCHNEIDER ELECTRIC</b>
-
-<b>ATLANTIC</b>
-
-<b>BFT</b>
-
-<b>ACOVA</b>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
+<section class="story" id="apropos">
+  <div class="container story-layout">
+    <div class="story-image">
+      <img id="aproposImage" src="tank.jpg"
+           alt="L'univers Peter Ants">
+    </div>
+
+    <div class="story-text">
+      <small>L'UNIVERS PETER ANTS</small>
+      <h2 id="aproposTitre">
+        Des petites fourmis. De grandes histoires.
+      </h2>
+      <p id="aproposP1"></p>
+      <p id="aproposP2"></p>
+      <p id="aproposP3"></p>
+    </div>
+  </div>
 </section>
 
-
-
-<!-- =========================================================
-     ENTREPRISE
-========================================================= -->
-
-<section
-  class="section company"
-  id="entreprise"
->
-
-
-<div class="container company-layout">
-
-
-<div class="reveal">
-
-
-<p class="section-label">
-
-À propos d'EGT
-
-</p>
-
-
-<h2>
-
-Plus de 20 ans
-
-<br>
-
-d'engagement et de proximité.
-
-</h2>
-
-
-<p>
-
-Créée à Bron en 2003,
-EGT Tahrati accompagne
-particuliers,
-professionnels,
-régies et bailleurs sociaux
-dans leurs projets électriques
-et techniques.
-
-</p>
-
-
-<p>
-
-Qualité de réalisation,
-disponibilité,
-proximité et suivi
-sont au cœur de l'activité.
-
-</p>
-
-
-<div class="values">
-
-
-<div>
-
-<strong>
-Qualité
-</strong>
-
-<span>
-Travail propre et durable
-</span>
-
-</div>
-
-
-<div>
-
-<strong>
-Réactivité
-</strong>
-
-<span>
-Entreprise de proximité
-</span>
-
-</div>
-
-
-<div>
-
-<strong>
-Sécurité
-</strong>
-
-<span>
-Respect des installations
-</span>
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<div class="van reveal">
-
-
-<img
-  src="vehicule-egt.jpg"
-  alt="Véhicule EGT Tahrati"
->
-
-
-</div>
-
-
-</div>
-
-
+<section id="sur-mesure">
+  <div class="container">
+    <div class="custom-box" id="customBox">
+      <div class="custom-content">
+        <h2 id="surMesureTitre">
+          Une création unique pour vous
+        </h2>
+        <p id="surMesureDescription">
+          Peter Ants imagine des scènes de fourmis
+          personnalisées autour de votre univers.
+        </p>
+        <button class="gold-button" type="button"
+                id="ouvrirCommande">
+          Commander sur mesure
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
 
-
-
-<!-- =========================================================
-     MÉTHODE
-========================================================= -->
-
-<section class="section">
-
-
-<div class="container">
-
-
-<div class="section-head reveal">
-
-
-<div>
-
-
-<p class="section-label">
-
-Notre méthode
-
-</p>
-
-
-<h2>
-
-Un accompagnement
-
-<br>
-
-simple et efficace.
-
-</h2>
-
-
-</div>
-
-
-<p>
-
-De l'étude du besoin
-jusqu'au suivi de l'installation,
-EGT accompagne chaque projet
-de façon structurée.
-
-</p>
-
-
-</div>
-
-
-
-<div class="steps">
-
-
-<article class="step reveal">
-
-
-<b>
-01
-</b>
-
-
-<h3>
-Écoute & analyse
-</h3>
-
-
-<p>
-
-Compréhension du besoin,
-des contraintes
-et de l'environnement du projet.
-
-</p>
-
-
-</article>
-
-
-
-<article class="step reveal">
-
-
-<b>
-02
-</b>
-
-
-<h3>
-Étude & devis
-</h3>
-
-
-<p>
-
-Proposition adaptée
-et organisation claire
-de l'intervention.
-
-</p>
-
-
-</article>
-
-
-
-<article class="step reveal">
-
-
-<b>
-03
-</b>
-
-
-<h3>
-Réalisation
-</h3>
-
-
-<p>
-
-Intervention avec
-rigueur,
-organisation
-et professionnalisme.
-
-</p>
-
-
-</article>
-
-
-
-<article class="step reveal">
-
-
-<b>
-04
-</b>
-
-
-<h3>
-Suivi & maintenance
-</h3>
-
-
-<p>
-
-EGT reste disponible
-pour l'entretien
-et le suivi
-des équipements.
-
-</p>
-
-
-</article>
-
-
-</div>
-
-
-</div>
-
-
+<section id="contact">
+  <div class="container contact">
+    <h2 id="contactTitre">CONTACTER PETER ANTS</h2>
+    <p id="contactDescription">
+      Pour l'achat d'une œuvre, une création personnalisée
+      ou une demande d'information.
+    </p>
+    <a class="gold-button" id="contactEmail"
+       href="mailto:Lionel.cassis@free.fr">
+      Envoyer un e-mail
+    </a>
+  </div>
 </section>
-
-
-
-<!-- =========================================================
-     ÉQUIPE
-========================================================= -->
-
-<section
-  class="section team"
-  id="equipe"
->
-
-
-<div class="container">
-
-
-<div class="section-head reveal">
-
-
-<div>
-
-
-<p class="section-label">
-
-Notre équipe
-
-</p>
-
-
-<h2>
-
-Une équipe,
-
-<br>
-
-des profils complémentaires.
-
-</h2>
-
-
-</div>
-
-
-<p>
-
-Les photos sont affichées
-en entier pour éviter
-de couper les personnes.
-
-Cliquez sur un membre
-pour découvrir son profil.
-
-</p>
-
-
-</div>
-
-
-
-<div class="team-grid">
-
-
-<!-- TAHRATI -->
-
-
-<button
-
-class="team-card team-featured team-trigger reveal"
-
-data-name="M. Tahrati"
-
-data-experience="Plus de 20 ans d'expérience"
-
-data-speciality="Gérant • Électricité générale"
-
-type="button"
-
->
-
-
-<div class="team-photo">
-
-
-<img
-  src="monsieur-tahrati.jpg"
-  alt="Monsieur Tahrati"
->
-
-
-</div>
-
-
-<div class="team-info">
-
-
-<small>
-GÉRANT
-</small>
-
-
-<strong>
-M. Tahrati
-</strong>
-
-
-<em>
-
-Plus de 20 ans d'expérience
-
-</em>
-
-
-<b>
-Découvrir le profil →
-</b>
-
-
-</div>
-
-
-</button>
-
-
-
-<!-- EMERIC -->
-
-
-<button
-
-class="team-card team-trigger reveal"
-
-data-name="Emeric"
-
-data-experience="10 ans d'expérience"
-
-data-speciality="Prise de muscle"
-
-type="button"
-
->
-
-
-<div class="team-photo">
-
-
-<img
-
-src="equipe-emeric.jpg"
-
-alt="Emeric"
-
-onerror="
-this.style.display='none';
-this.nextElementSibling.style.display='grid';
-"
-
->
-
-
-<span class="team-placeholder">
-
-Ajoutez
-equipe-emeric.jpg
-
-</span>
-
-
-</div>
-
-
-<div class="team-info">
-
-
-<small>
-ÉQUIPE EGT
-</small>
-
-
-<strong>
-Emeric
-</strong>
-
-
-<em>
-10 ans d'expérience
-</em>
-
-
-<b>
-Découvrir le profil →
-</b>
-
-
-</div>
-
-
-</button>
-
-
-
-<!-- THOMAS -->
-
-
-<button
-
-class="team-card team-trigger reveal"
-
-data-name="Thomas"
-
-data-experience="5 ans d'expérience"
-
-data-speciality="Conduite de véhicule EGT"
-
-type="button"
-
->
-
-
-<div class="team-photo">
-
-
-<img
-
-src="equipe-thomas.jpg"
-
-alt="Thomas"
-
-onerror="
-this.style.display='none';
-this.nextElementSibling.style.display='grid';
-"
-
->
-
-
-<span class="team-placeholder">
-
-Ajoutez
-equipe-thomas.jpg
-
-</span>
-
-
-</div>
-
-
-<div class="team-info">
-
-
-<small>
-ÉQUIPE EGT
-</small>
-
-
-<strong>
-Thomas
-</strong>
-
-
-<em>
-5 ans d'expérience
-</em>
-
-
-<b>
-Découvrir le profil →
-</b>
-
-
-</div>
-
-
-</button>
-
-
-
-<!-- CHLOÉ -->
-
-
-<button
-
-class="team-card team-trigger reveal"
-
-data-name="Chloé"
-
-data-experience="7 ans d'expérience"
-
-data-speciality="Dormir"
-
-type="button"
-
->
-
-
-<div class="team-photo">
-
-
-<img
-
-src="equipe-chloe.jpg"
-
-alt="Chloé"
-
-onerror="
-this.style.display='none';
-this.nextElementSibling.style.display='grid';
-"
-
->
-
-
-<span class="team-placeholder">
-
-Ajoutez
-equipe-chloe.jpg
-
-</span>
-
-
-</div>
-
-
-<div class="team-info">
-
-
-<small>
-ÉQUIPE EGT
-</small>
-
-
-<strong>
-Chloé
-</strong>
-
-
-<em>
-7 ans d'expérience
-</em>
-
-
-<b>
-Découvrir le profil →
-</b>
-
-
-</div>
-
-
-</button>
-
-
-
-<!-- TATIE -->
-
-
-<button
-
-class="team-card team-trigger reveal"
-
-data-name="Tatie"
-
-data-experience="50 ans d'expérience"
-
-data-speciality="Crier fort sur l'équipe"
-
-type="button"
-
->
-
-
-<div class="team-photo">
-
-
-<img
-
-src="equipe-tatie.jpg"
-
-alt="Tatie"
-
-onerror="
-this.style.display='none';
-this.nextElementSibling.style.display='grid';
-"
-
->
-
-
-<span class="team-placeholder">
-
-Ajoutez
-equipe-tatie.jpg
-
-</span>
-
-
-</div>
-
-
-<div class="team-info">
-
-
-<small>
-ÉQUIPE EGT
-</small>
-
-
-<strong>
-Tatie
-</strong>
-
-
-<em>
-50 ans d'expérience
-</em>
-
-
-<b>
-Découvrir le profil →
-</b>
-
-
-</div>
-
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-<!-- =========================================================
-     AVIS
-========================================================= -->
-
-<section
-  class="section reviews"
-  id="avis"
->
-
-
-<div class="container">
-
-
-<div class="review-heading reveal">
-
-
-<div>
-
-
-<p class="section-label">
-Avis clients
-</p>
-
-
-<h2>
-Ils parlent de nous.
-</h2>
-
-
-</div>
-
-
-
-<a
-
-class="review-evaluate"
-
-href="https://search.google.com/local/writereview?placeid=ChIJIVqOoHfB9EcRzVAehUyg7SQ"
-
-target="_blank"
-
-rel="noopener"
-
->
-
-Évaluer nous
-
-</a>
-
-
-</div>
-
-
-
-<div class="review-slider reveal">
-
-
-<button
-  class="review-arrow prev"
-  type="button"
->
-
-‹
-
-</button>
-
-
-
-<article class="review active">
-
-
-<div class="stars">
-★★★★★
-</div>
-
-
-<p>
-
-« Très professionnel,
-communication claire
-et travaux réalisés
-avec sérieux. »
-
-</p>
-
-
-<strong>
-Einar Z.
-</strong>
-
-
-<small>
-Client EGT
-</small>
-
-
-</article>
-
-
-
-<article class="review">
-
-
-<div class="stars">
-★★★★★
-</div>
-
-
-<p>
-
-« Équipe professionnelle
-et très agréable.
-Travail réalisé
-avec succès. »
-
-</p>
-
-
-<strong>
-Alexandre V.
-</strong>
-
-
-<small>
-Client EGT
-</small>
-
-
-</article>
-
-
-
-<article class="review">
-
-
-<div class="stars">
-★★★★★
-</div>
-
-
-<p>
-
-« Recherche de panne complexe,
-problème résolu.
-Entreprise sérieuse
-et compétente. »
-
-</p>
-
-
-<strong>
-Alain P.
-</strong>
-
-
-<small>
-Client EGT
-</small>
-
-
-</article>
-
-
-
-<button
-  class="review-arrow next"
-  type="button"
->
-
-›
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-<!-- =========================================================
-     RECRUTEMENT
-========================================================= -->
-
-<section
-  class="section recruitment"
-  id="recrutement"
->
-
-
-<div class="container recruit-layout">
-
-
-<div class="recruit-copy reveal">
-
-
-<p class="section-label">
-
-EGT recrute
-
-</p>
-
-
-<h2>
-
-Rejoignez
-
-<br>
-
-l'équipe EGT.
-
-</h2>
-
-
-<p>
-
-Électricien,
-technicien,
-apprenti
-ou profil polyvalent ?
-
-Présentez votre candidature
-en quelques étapes.
-
-</p>
-
-
-<ul>
-
-<li>
-Entreprise locale
-</li>
-
-<li>
-Missions variées
-</li>
-
-<li>
-Particuliers et professionnels
-</li>
-
-<li>
-Équipe de terrain
-</li>
-
-</ul>
-
-
-<a
-  href="mailto:contact@egt-tahrati.fr?subject=Candidature EGT Tahrati"
->
-
-Envoyer directement un e-mail →
-
-</a>
-
-
-</div>
-
-
-
-<form
-
-class="form-box reveal"
-
-id="recruitForm"
-
-action="https://formsubmit.co/contact@egt-tahrati.fr"
-
-method="POST"
-
-enctype="multipart/form-data"
-
->
-
-
-<input
-  type="hidden"
-  name="_subject"
-  value="Nouvelle candidature - Site EGT Tahrati"
->
-
-
-<input
-  type="hidden"
-  name="_captcha"
-  value="false"
->
-
-
-<input
-  type="hidden"
-  name="_template"
-  value="table"
->
-
-
-
-<div class="form-header">
-
-
-<span>
-Votre candidature
-</span>
-
-
-<strong id="stepText">
-Étape 1 / 4
-</strong>
-
-
-</div>
-
-
-<div class="form-progress">
-
-<span id="formProgress"></span>
-
-</div>
-
-
-
-<!-- ÉTAPE 1 -->
-
-
-<div class="form-step active">
-
-
-<h3>
-Parlons de vous.
-</h3>
-
-
-<div class="field-two">
-
-
-<label>
-
-Prénom
-
-<input
-  required
-  name="Prénom"
->
-
-</label>
-
-
-<label>
-
-Nom
-
-<input
-  required
-  name="Nom"
->
-
-</label>
-
-
-</div>
-
-
-<label>
-
-E-mail
-
-<input
-  required
-  type="email"
-  name="Email"
->
-
-</label>
-
-
-<label>
-
-Téléphone
-
-<input
-  required
-  type="tel"
-  name="Téléphone"
->
-
-</label>
-
-
-</div>
-
-
-
-<!-- ÉTAPE 2 -->
-
-
-<div class="form-step">
-
-
-<h3>
-Quel poste recherchez-vous ?
-</h3>
-
-
-<div class="choice-grid">
-
-
-<label class="choice">
-
-<input
-  required
-  type="radio"
-  name="Poste"
-  value="Électricien"
->
-
-<span>
-Électricien
-</span>
-
-</label>
-
-
-<label class="choice">
-
-<input
-  type="radio"
-  name="Poste"
-  value="Technicien"
->
-
-<span>
-Technicien
-</span>
-
-</label>
-
-
-<label class="choice">
-
-<input
-  type="radio"
-  name="Poste"
-  value="Apprenti"
->
-
-<span>
-Apprenti
-</span>
-
-</label>
-
-
-<label class="choice">
-
-<input
-  type="radio"
-  name="Poste"
-  value="Autre"
->
-
-<span>
-Autre
-</span>
-
-</label>
-
-
-</div>
-
-
-<label>
-
-Expérience
-
-<select name="Expérience">
-
-<option>
-Débutant
-</option>
-
-<option>
-1 à 3 ans
-</option>
-
-<option>
-3 à 5 ans
-</option>
-
-<option>
-Plus de 5 ans
-</option>
-
-</select>
-
-</label>
-
-
-</div>
-
-
-
-<!-- ÉTAPE 3 -->
-
-
-<div class="form-step">
-
-
-<h3>
-Votre profil technique.
-</h3>
-
-
-<label>
-
-Diplômes / habilitations / spécialités
-
-<textarea
-  name="Qualifications"
-  rows="5"
-></textarea>
-
-</label>
-
-
-<div class="field-two">
-
-
-<label>
-
-Permis B
-
-<select name="Permis B">
-
-<option>
-Oui
-</option>
-
-<option>
-Non
-</option>
-
-<option>
-En cours
-</option>
-
-</select>
-
-</label>
-
-
-<label>
-
-Disponibilité
-
-<input
-  name="Disponibilité"
-  placeholder="Immédiate, 1 mois..."
->
-
-</label>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- ÉTAPE 4 -->
-
-
-<div class="form-step">
-
-
-<h3>
-Dernière étape.
-</h3>
-
-
-<label>
-
-Pourquoi souhaitez-vous rejoindre EGT ?
-
-<textarea
-  required
-  name="Motivation"
-  rows="5"
-></textarea>
-
-</label>
-
-
-<label>
-
-Votre CV
-
-<input
-  type="file"
-  name="CV"
-  accept=".pdf,.doc,.docx"
->
-
-</label>
-
-
-<label class="checkbox">
-
-<input
-  required
-  type="checkbox"
-  name="Consentement"
-  value="Oui"
->
-
-<span>
-
-J'accepte que mes informations
-soient utilisées
-pour traiter ma candidature.
-
-</span>
-
-</label>
-
-
-</div>
-
-
-
-<div class="form-buttons">
-
-
-<button
-  type="button"
-  class="btn back-button"
-  id="backButton"
->
-
-Retour
-
-</button>
-
-
-<button
-  type="button"
-  class="btn btn-primary"
-  id="nextButton"
->
-
-Continuer →
-
-</button>
-
-
-<button
-  type="submit"
-  class="btn btn-primary"
-  id="submitButton"
->
-
-Envoyer ma candidature →
-
-</button>
-
-
-</div>
-
-
-</form>
-
-
-</div>
-
-
-</section>
-
-
-
-<!-- =========================================================
-     CONTACT
-========================================================= -->
-
-<section
-  class="section contact"
-  id="contact"
->
-
-
-<div class="container contact-layout">
-
-
-<div class="contact-copy reveal">
-
-
-<p class="section-label">
-Contact
-</p>
-
-
-<h2>
-
-Un projet,
-
-<br>
-
-un besoin technique ?
-
-</h2>
-
-
-<p>
-
-Contactez EGT Tahrati
-pour étudier votre projet
-et obtenir une réponse adaptée.
-
-</p>
-
-
-<div class="contact-links">
-
-
-<a href="tel:+33472378357">
-
-<small>
-Téléphone
-</small>
-
-<strong>
-04 72 37 83 57
-</strong>
-
-</a>
-
-
-<a href="tel:+33660616104">
-
-<small>
-Mobile
-</small>
-
-<strong>
-06 60 61 61 04
-</strong>
-
-</a>
-
-
-<a href="mailto:contact@egt-tahrati.fr">
-
-<small>
-E-mail
-</small>
-
-<strong>
-contact@egt-tahrati.fr
-</strong>
-
-</a>
-
-
-<a
-
-href="https://www.google.com/maps/search/?api=1&query=6+All%C3%A9e+des+Sorbiers+69500+Bron"
-
-target="_blank"
-
-rel="noopener"
-
->
-
-<small>
-Adresse
-</small>
-
-<strong>
-
-6 Allée des Sorbiers
-
-<br>
-
-69500 Bron
-
-</strong>
-
-</a>
-
-
-</div>
-
-
-</div>
-
-
-
-<form
-
-class="contact-form reveal"
-
-action="https://formsubmit.co/contact@egt-tahrati.fr"
-
-method="POST"
-
->
-
-
-<input
-  type="hidden"
-  name="_subject"
-  value="Nouvelle demande de devis - Site EGT"
->
-
-
-<input
-  type="hidden"
-  name="_captcha"
-  value="false"
->
-
-
-<input
-  type="hidden"
-  name="_template"
-  value="table"
->
-
-
-<h3>
-Demander un devis
-</h3>
-
-
-<div class="field-two">
-
-
-<label>
-
-Nom
-
-<input
-  required
-  name="Nom"
->
-
-</label>
-
-
-<label>
-
-Téléphone
-
-<input
-  required
-  type="tel"
-  name="Téléphone"
->
-
-</label>
-
-
-</div>
-
-
-<label>
-
-E-mail
-
-<input
-  required
-  type="email"
-  name="Email"
->
-
-</label>
-
-
-<label>
-
-Votre besoin
-
-<select name="Prestation">
-
-<option>
-Rénovation électrique
-</option>
-
-<option>
-Sécurité & contrôle d'accès
-</option>
-
-<option>
-Climatisation
-</option>
-
-<option>
-Réseaux informatiques
-</option>
-
-<option>
-Automatismes de portail
-</option>
-
-<option>
-Domotique & chauffage
-</option>
-
-<option>
-Autre
-</option>
-
-</select>
-
-</label>
-
-
-<label>
-
-Message
-
-<textarea
-  required
-  name="Message"
-  rows="5"
-></textarea>
-
-</label>
-
-
-<button
-  type="submit"
-  class="btn btn-primary"
->
-
-Envoyer ma demande →
-
-</button>
-
-
-</form>
-
-
-</div>
-
-
-</section>
-
 
 </main>
 
-
-
-<!-- =========================================================
-     MODALE SERVICE
-========================================================= -->
-
-<div
-  class="modal service-modal"
-  id="serviceModal"
->
-
-
-<div
-  class="modal-background service-close"
-></div>
-
-
-<div class="modal-window">
-
-
-<button
-  class="modal-close service-close"
-  type="button"
->
-
-×
-
-</button>
-
-
-<div class="modal-grid">
-
-
-<div class="modal-image">
-
-
-<img
-  id="serviceModalImage"
-  src="renovation-electrique.jpg"
-  alt=""
->
-
-
-</div>
-
-
-<div class="modal-content">
-
-
-<p
-  class="section-label"
-  id="serviceModalCategory"
->
-
-Prestation
-
-</p>
-
-
-<h3 id="serviceModalTitle"></h3>
-
-
-<p id="serviceModalText"></p>
-
-
-<ul id="serviceModalList"></ul>
-
-
-<a
-  class="btn btn-primary service-close"
-  href="#contact"
->
-
-Demander un devis
-
-<strong>
-→
-</strong>
-
-</a>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- =========================================================
-     MODALE ÉQUIPE
-========================================================= -->
-
-<div
-  class="modal"
-  id="teamModal"
->
-
-
-<div
-  class="modal-background team-close"
-></div>
-
-
-<div class="modal-window">
-
-
-<button
-  class="modal-close team-close"
-  type="button"
->
-
-×
-
-</button>
-
-
-<div class="modal-grid">
-
-
-<div class="modal-image">
-
-
-<img
-  id="teamModalImage"
-  src="monsieur-tahrati.jpg"
-  alt=""
->
-
-
-</div>
-
-
-<div class="modal-content">
-
-
-<p class="section-label">
-
-Notre équipe
-
-</p>
-
-
-<h3 id="teamModalName"></h3>
-
-
-<p>
-
-Membre de l'équipe
-EGT Tahrati.
-
-</p>
-
-
-<div class="team-meta">
-
-
-<div>
-
-<small>
-Expérience
-</small>
-
-<strong id="teamModalExperience"></strong>
-
-</div>
-
-
-<div>
-
-<small>
-Spécialité
-</small>
-
-<strong id="teamModalSpeciality"></strong>
-
-</div>
-
-
-</div>
-
-
-<a
-  class="btn btn-primary team-close"
-  href="#contact"
->
-
-Contacter EGT
-
-<strong>
-→
-</strong>
-
-</a>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- =========================================================
-     ICÔNES SOCIALES
-========================================================= -->
-
-<div class="socials">
-
-
-<!-- GOOGLE -->
-
-<a
-
-class="social social-google"
-
-href="https://search.google.com/local/writereview?placeid=ChIJIVqOoHfB9EcRzVAehUyg7SQ"
-
-target="_blank"
-
-rel="noopener"
-
-aria-label="Avis Google"
-
->
-
-G
-
-</a>
-
-
-
-<!-- INSTAGRAM : VRAIE ICÔNE SVG -->
-
-<a
-
-class="social social-instagram"
-
-href="https://www.google.com/search?q=site%3Ainstagram.com+%22EGT+TAHRATI%22"
-
-target="_blank"
-
-rel="noopener"
-
-aria-label="Instagram"
-
->
-
-<svg
-  viewBox="0 0 24 24"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
-
-<rect
-  x="3"
-  y="3"
-  width="18"
-  height="18"
-  rx="5"
-  stroke="currentColor"
-  stroke-width="2"
-/>
-
-<circle
-  cx="12"
-  cy="12"
-  r="4"
-  stroke="currentColor"
-  stroke-width="2"
-/>
-
-<circle
-  cx="17.5"
-  cy="6.5"
-  r="1.2"
-  fill="currentColor"
-/>
-
-</svg>
-
-</a>
-
-
-
-<!-- FACEBOOK -->
-
-<a
-
-class="social social-facebook"
-
-href="https://www.google.com/search?q=site%3Afacebook.com+%22EGT+TAHRATI%22"
-
-target="_blank"
-
-rel="noopener"
-
-aria-label="Facebook"
-
->
-
-<svg
-  viewBox="0 0 24 24"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
-
-<path
-  fill="currentColor"
-  d="M13.8 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.4-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.8v8h3.5z"
-/>
-
-</svg>
-
-</a>
-
-
-</div>
-
-
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
 <footer>
-
-
-<div class="container footer-grid">
-
-
-<div>
-
-
-<img
-  class="footer-logo"
-  src="logo-egt.png"
-  alt="EGT Tahrati"
->
-
-
-<p>
-
-Électricité générale
-à Bron depuis 2003.
-
-<br>
-
-Qualité,
-proximité
-et professionnalisme.
-
-</p>
-
-
-</div>
-
-
-<div>
-
-
-<h4>
-Navigation
-</h4>
-
-
-<a href="#services">
-Services
-</a>
-
-
-<a href="#equipe">
-Notre équipe
-</a>
-
-
-<a href="#avis">
-Avis
-</a>
-
-
-<a href="#recrutement">
-EGT recrute
-</a>
-
-
-</div>
-
-
-<div>
-
-
-<h4>
-Coordonnées
-</h4>
-
-
-<a href="tel:+33472378357">
-
-04 72 37 83 57
-
-</a>
-
-
-<a href="tel:+33660616104">
-
-06 60 61 61 04
-
-</a>
-
-
-<a href="mailto:contact@egt-tahrati.fr">
-
-contact@egt-tahrati.fr
-
-</a>
-
-
-<p>
-
-6 Allée des Sorbiers
-
-<br>
-
-69500 Bron
-
-</p>
-
-
-</div>
-
-
-</div>
-
-
-<div class="container footer-bottom">
-
-
-<span>
-
-©
-<span id="year"></span>
-EGT Tahrati
-
-</span>
-
-
-<span>
-Tous droits réservés
-</span>
-
-
-<a href="#top">
-Retour en haut ↑
-</a>
-
-
-</div>
-
-
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">PETER ANTS</div>
+      <p id="footerDescription">
+        Des œuvres miniatures qui racontent
+        de grandes histoires.
+      </p>
+    </div>
+
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#collection">Collection</a>
+        <a href="#apropos">À propos</a>
+        <a href="#sur-mesure">Sur mesure</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Réseaux sociaux</h4>
+      <div class="socials" id="socialLinks"></div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> Peter Ants.
+    Tous droits réservés.
+  </div>
+  <!-- INFORMATIONS LEGALES PETER ANTS -->
+  <style>
+    .pa-legal{max-width:1400px;margin:35px auto 0;border-top:1px solid #302515;padding-top:15px;font-size:12px;line-height:1.9}
+    .pa-legal details{border-bottom:1px solid #302515;padding:10px 0}
+    .pa-legal summary{color:#d8b576;cursor:pointer;font-weight:500;list-style-position:inside}
+    .pa-legal details p{margin:12px 0;color:#c9bdab}
+    .pa-legal h5{font-size:13px;color:#e2b86a;margin:15px 0 5px}
+    .pa-legal a{text-decoration:underline;text-underline-offset:3px}
+    .pa-legal-credit{text-align:center;color:#9c8b73;font-size:11px;margin:20px 0 0}
+  </style>
+  <div class="pa-legal">
+    <details id="mentions-legales">
+      <summary>Mentions légales</summary>
+      <h5>Éditeur et directeur de la publication</h5>
+      <p>Lionel Franc, entrepreneur individuel (EI), sous le régime de la micro-entreprise, exerçant sous le nom Peter Ants.<br>
+      Adresse professionnelle : 45 avenue du Maréchal Foch, 13260 Cassis, France.<br>
+      SIRET : [À COMPLÉTER AVEC LE VÉRITABLE NUMÉRO].<br>
+      Immatriculation RNE / RCS si applicable : [À COMPLÉTER].<br>
+      Téléphone : <a href="tel:+33615138972">06 15 13 89 72</a><br>
+      E-mail : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a><br>
+      TVA non applicable, art. 293 B du CGI (sous réserve du bénéfice effectif de la franchise en base).</p>
+      <h5>Hébergement</h5>
+      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
+      Téléphone : +1 415 448 6673.<br>
+      Site : <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>.</p>
+      <h5>Création du site et propriété intellectuelle</h5>
+      <p>Conception et réalisation : EAH Conformité. Les œuvres, photographies, textes et autres contenus protégés appartiennent à leurs titulaires respectifs. Toute reproduction ou utilisation non autorisée est interdite, sauf exceptions légales. Les dimensions et mises en situation sont indicatives ; les caractéristiques exactes peuvent être confirmées auprès de l’artiste.</p>
+    </details>
+    <details id="confidentialite">
+      <summary>Politique de confidentialité et traceurs</summary>
+      <p>Responsable du traitement : Lionel Franc EI (Peter Ants), aux coordonnées indiquées dans les mentions légales.</p>
+      <p>Le formulaire recueille le nom, le prénom, l’adresse électronique, le téléphone, les informations sur le projet et, facultativement, une photographie. Les champs obligatoires permettent d’étudier et de traiter votre demande ; à défaut, celle-ci peut ne pas être traitée. Les données servent à répondre, préparer un devis, échanger sur la création et, le cas échéant, exécuter la commande. Base légale : mesures précontractuelles à votre demande et exécution du contrat ; obligations légales pour les documents comptables. La photo est facultative ; ne transmettez pas de données sensibles ni de photos de tiers sans autorisation.</p>
+      <p>Les données sont destinées à l’artiste et aux prestataires techniques nécessaires (GitHub et services Google Apps Script, Sheets et Drive). Ces prestataires peuvent traiter des données hors de l’Espace économique européen ; les garanties applicables doivent être vérifiées auprès d’eux. Durées de conservation des demandes, photos et données clients : [À PRÉCISER SELON LA POLITIQUE EFFECTIVEMENT APPLIQUÉE]. Les pièces comptables sont conservées conformément aux obligations légales.</p>
+      <p>Vous disposez, dans les conditions du RGPD, de droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, selon la base légale applicable. Pour les exercer : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a>. Vous pouvez saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
+      <p>Le site utilise un stockage local pour faciliter le chargement de la collection, des polices Google Fonts et peut intégrer des vidéos YouTube. Ces services externes peuvent recevoir des données techniques et utiliser des traceurs. Les traitements et l’éventuel recueil du consentement préalable pour les traceurs non nécessaires doivent être vérifiés avant publication.</p>
+    </details>
+    <details id="conditions-vente">
+      <summary>Informations commerciales et médiation</summary>
+      <p>Le formulaire sur mesure constitue une demande de contact et d’étude du projet, et non une commande ferme ni un paiement. Avant toute vente, les caractéristiques, le prix total, les frais, les modalités de règlement et de livraison, les délais ainsi que les conditions de vente doivent être communiqués au client.</p>
+      <p>Pour les contrats conclus à distance, le consommateur bénéficie en principe d’un délai de rétractation de 14 jours à compter de la réception du bien. Ce droit ne s’applique pas aux biens confectionnés selon ses spécifications ou nettement personnalisés (article L.221-28, 3° du Code de la consommation). Le caractère artistique ou unique d’une œuvre ne suffit pas à lui seul à exclure ce droit. Les garanties légales applicables restent dues. Les CGV définitives et le formulaire type de rétractation doivent être complétés si les ventes sont conclues à distance.</p>
+      <h5>Médiateur de la consommation</h5>
+      <p>Après une réclamation écrite préalable auprès de Peter Ants restée sans solution, le consommateur peut saisir gratuitement le médiateur conventionné compétent.<br>
+      Nom : [À COMPLÉTER]<br>
+      Adresse postale : [À COMPLÉTER]<br>
+      Site internet : [À COMPLÉTER].</p>
+    </details>
+    <p class="pa-legal-credit">Site créé par EAH Conformité.</p>
+  </div>
 </footer>
 
+<!-- MODALE DES OEUVRES -->
+<div class="modal" id="antModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div class="modal-media">
+      <img id="modalImage" alt="">
+      <iframe id="modalVideo" title="Vidéo de l'œuvre"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+              style="display:none"></iframe>
+    </div>
 
+    <div class="modal-info">
+      <button class="close-modal" id="fermerOeuvre"
+              aria-label="Fermer">×</button>
+
+      <small id="modalNumber"></small>
+      <h2 id="modalTitle"></h2>
+      <p id="modalSubtitle"></p>
+      <div class="price" id="modalPrice"></div>
+
+      <div class="modal-section">
+        <h3>L'histoire de l'œuvre</h3>
+        <p id="modalStory"></p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Le parallèle avec notre vie</h3>
+        <p id="modalParallel"></p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Le message</h3>
+        <p id="modalMessage"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAIRE SUR MESURE -->
+<div id="commandeModal" role="dialog"
+     aria-modal="true" aria-labelledby="commandeTitre">
+  <div class="commande-panel">
+    <button class="commande-close" id="fermerCommande"
+            type="button" aria-label="Fermer">×</button>
+
+    <small class="eyebrow">PETER ANTS · CRÉATION UNIQUE</small>
+
+    <h2 id="commandeTitre">
+      Imaginez votre œuvre sur mesure
+    </h2>
+
+    <p>
+      Chaque œuvre Peter Ants est une création unique.
+      Partagez votre univers, votre histoire et vos envies
+      pour permettre à l'artiste de trouver une première
+      inspiration.
+    </p>
+
+    <form id="commandeForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="paNom">Nom *</label>
+          <input id="paNom" name="nom"
+                 maxlength="100" required
+                 autocomplete="family-name">
+        </div>
+
+        <div class="field">
+          <label for="paPrenom">Prénom *</label>
+          <input id="paPrenom" name="prenom"
+                 maxlength="100" required
+                 autocomplete="given-name">
+        </div>
+
+        <div class="field">
+          <label for="paEmail">E-mail *</label>
+          <input id="paEmail" name="email"
+                 type="email" maxlength="200"
+                 required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="paTelephone">Téléphone *</label>
+          <input id="paTelephone" name="telephone"
+                 type="tel" maxlength="40"
+                 required autocomplete="tel">
+        </div>
+
+        <div class="field full">
+          <label for="paTheme">Thème de l'œuvre *</label>
+          <select id="paTheme" name="theme" required>
+            <option value="">Choisir un thème</option>
+            <option>Profession / Métier</option>
+            <option>Passion / Sport</option>
+            <option>Famille / Naissance</option>
+            <option>Amour / Amitié</option>
+            <option>Souvenir / Événement</option>
+            <option>Humour / Scène de vie</option>
+            <option>Entreprise / Cadeau professionnel</option>
+            <option>Autre création personnalisée</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="paMessage">
+            Message ou symbolique de l'œuvre *
+          </label>
+          <textarea id="paMessage" name="message"
+            maxlength="3000" required
+            placeholder="Quelle histoire ou quel message souhaitez-vous transmettre ?"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="paDetails">
+            Détails particuliers
+          </label>
+          <textarea id="paDetails" name="details"
+            maxlength="5000"
+            placeholder="Décor, objets, personnages, couleurs, ambiance, position des fourmis..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="paDimensions">
+            Dimensions souhaitées
+          </label>
+          <input id="paDimensions" name="dimensions"
+                 maxlength="300"
+                 placeholder="Ex. : 30 × 20 × 20 cm, ou à définir">
+        </div>
+
+        <div class="field full">
+          <label for="paPhoto">
+            Photo d'inspiration (facultatif)
+          </label>
+          <input id="paPhoto" name="photo"
+                 type="file"
+                 accept="image/jpeg,image/png,image/webp">
+          <small>JPG, PNG ou WebP — 5 Mo maximum.</small>
+          <img id="photoPreview" alt="Aperçu de la photo">
+        </div>
+      </div>
+
+      <div class="form-note">
+        <strong style="color:#e2b86a">
+          Et après votre demande ?
+        </strong>
+        <p>
+          Peter Ants vous contactera personnellement pour
+          discuter de votre projet, approfondir vos idées
+          et définir les modalités de réalisation, les
+          dimensions, le tarif et les délais.
+        </p>
+        <p>
+          Ces informations permettront à l'artiste d'avoir
+          une première inspiration. Cette demande est
+          sans engagement.
+        </p>
+      </div>
+
+      <p style="font-size:11px;line-height:1.8;color:#b7aa98">
+        Lionel Franc EI (Peter Ants) traite les informations saisies pour étudier votre demande et vous recontacter. Les champs marqués d'un astérisque sont nécessaires ; la photo reste facultative. Vous pouvez exercer vos droits à l'adresse Lionel.cassis@free.fr. Consultez la politique de confidentialité dans le pied de page.
+      </p>
+      <label class="consent">
+        <input type="checkbox" id="paConsentement" required>
+        <span>
+          J'accepte que mes informations et ma photo
+          éventuelle soient utilisées par Peter Ants
+          pour étudier ma demande et me recontacter.
+        </span>
+      </label>
+
+      <button class="submit" id="envoyerCommande"
+              type="submit">
+        ENVOYER MON PROJET
+      </button>
+
+      <div id="commandeStatus" role="status"
+           aria-live="polite"></div>
+    </form>
+  </div>
+</div>
 
 <script>
+"use strict";
 
+/* ================= CONFIGURATION ================= */
 
-/* =========================================================
-   MENU
-========================================================= */
+const PA_API_URL =
+  "https://script.google.com/macros/s/AKfycbwpdGw6ixQDogd9ExhtTKapJak36jHMvwy3-laDbsfD_qz9dYupR32-h3vz5dSejPJOnw/exec";
 
-const header =
-document.querySelector(".header");
+const PA = {
+  creations: [],
+  byId: {},
+  loaded: false
+};
 
+const $ = id => document.getElementById(id);
 
-const navigation =
-document.querySelector(".nav-links");
+function paImageUrl(value) {
+  const url = String(value || "").trim();
+  if (!url) return "";
 
-
-const menuButton =
-document.querySelector(".menu-button");
-
-
-const pageProgress =
-document.querySelector(".page-progress span");
-
-
-menuButton.addEventListener(
-  "click",
-  () => {
-
-
-    navigation
-    .classList
-    .toggle("open");
-
-
-    document.body
-    .classList
-    .toggle("menu-open");
-
-
-  }
-);
-
-
-document
-.querySelectorAll(".nav-links a")
-.forEach(
-  link => {
-
-
-    link.addEventListener(
-      "click",
-      () => {
-
-
-        navigation
-        .classList
-        .remove("open");
-
-
-        document.body
-        .classList
-        .remove("menu-open");
-
-
-      }
-    );
-
-
-  }
-);
-
-
-
-/* =========================================================
-   SCROLL
-========================================================= */
-
-function updateScroll() {
-
-
-  header
-  .classList
-  .toggle(
-
-    "scrolled",
-
-    window.scrollY > 20
-
+  const match = url.match(
+    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/
   );
 
+  if (match) {
+    return "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(match[1]) + "&sz=w1600";
+  }
 
-  const maximum =
+  return url;
+}
 
-    document
-    .documentElement
-    .scrollHeight
+function paVideoUrl(value) {
+  const url = String(value || "").trim();
+  if (!url) return "";
 
-    -
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
 
-    window.innerHeight;
+  if (!match) return "";
+
+  return "https://www.youtube-nocookie.com/embed/" +
+    match[1];
+}
+
+function paText(id, value) {
+  if (value == null || value === "") return;
+  const el = $(id);
+  if (el) el.textContent = String(value);
+}
+
+function paImage(id, value) {
+  if (!value) return;
+  const el = $(id);
+  if (el) el.src = paImageUrl(value);
+}
+
+function paConfig(config, key) {
+  const entry = config && config[key];
+  return entry ? entry.texte || "" : "";
+}
+
+function paConfigImage(config, key) {
+  const entry = config && config[key];
+  return entry ? entry.image || "" : "";
+}
+
+/* ================= JSONP ================= */
+
+function paChargerDonnees() {
+  const callbackName =
+    "PA_JSONP_" + Date.now() + "_" +
+    Math.floor(Math.random() * 100000);
+
+  const script = document.createElement("script");
+  let completed = false;
+
+  const timeout = setTimeout(() => {
+    finish(new Error("Délai de chargement dépassé."));
+  }, 20000);
+
+  function finish(error) {
+    if (completed) return;
+    completed = true;
+
+    clearTimeout(timeout);
+    script.remove();
+    delete window[callbackName];
+
+    if (error) {
+      console.error("Peter Ants :", error);
+      $("paGallery").textContent =
+        "Impossible de charger les créations. Veuillez réessayer ultérieurement.";
+    }
+  }
+
+  window[callbackName] = function(data) {
+    if (!data || data.success !== true) {
+      finish(new Error("Réponse API invalide."));
+      return;
+    }
+
+    try {
+      PA.creations = Array.isArray(data.creations)
+        ? data.creations : [];
+
+      PA.byId = {};
+
+      PA.creations.forEach(item => {
+        PA.byId[item.id] = item;
+      });
+
+      paAfficherCreations();
+      paAppliquerConfiguration(data);
+      PA.loaded = true;
+
+      finish();
+    } catch (error) {
+      finish(error);
+    }
+  };
+
+  script.onerror = function() {
+    finish(new Error("Script JSONP inaccessible."));
+  };
+
+  script.src = PA_API_URL +
+    "?callback=" + encodeURIComponent(callbackName) +
+    "&t=" + Date.now();
+
+  document.head.appendChild(script);
+}
+
+/* ================= GALERIE ================= */
+
+function paAfficherCreations() {
+  const gallery = $("paGallery");
+  gallery.replaceChildren();
+
+  if (!PA.creations.length) {
+    gallery.textContent =
+      "Aucune création active actuellement.";
+    return;
+  }
+
+  PA.creations.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "art-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label",
+      "Découvrir " + (item.title || "l'œuvre"));
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "art-image";
+
+    const img = document.createElement("img");
+    img.src = paImageUrl(item.image) || "naissance.jpg";
+    img.alt = item.title || "Œuvre Peter Ants";
+    img.loading = index < 4 ? "eager" : "lazy";
+
+    const number = document.createElement("span");
+    number.className = "art-number";
+    number.textContent =
+      item.number || "ŒUVRE " +
+      String(index + 1).padStart(2, "0");
+
+    imageBox.append(img, number);
+
+    const info = document.createElement("div");
+    info.className = "art-info";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title || "";
+
+    const subtitle = document.createElement("div");
+    subtitle.className = "art-subtitle";
+    subtitle.textContent = item.subtitle || "";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = item.price || "";
+
+    const discover = document.createElement("div");
+    discover.className = "discover";
+    discover.textContent = "Découvrir l'œuvre";
+
+    info.append(title, subtitle, price, discover);
+    card.append(imageBox, info);
+
+    card.addEventListener("click", () => {
+      paOuvrirOeuvre(item.id);
+    });
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        paOuvrirOeuvre(item.id);
+      }
+    });
+
+    gallery.appendChild(card);
+  });
+}
+
+/* ================= CONFIGURATION SHEETS ================= */
+
+function paAppliquerConfiguration(data) {
+  const accueil = data.accueil || {};
+  const apropos = data.apropos || {};
+  const parametres = data.parametres || {};
+
+  paText("heroLabel", paConfig(accueil, "HERO_LABEL"));
+  paText("heroTitre", paConfig(accueil, "HERO_TITRE"));
+  paText("heroSousTitre",
+    paConfig(accueil, "HERO_SOUS_TITRE"));
+  paText("heroDescription",
+    paConfig(accueil, "HERO_DESCRIPTION"));
+  paImage("heroImage",
+    paConfigImage(accueil, "HERO_IMAGE"));
+
+  paText("collectionTitre",
+    paConfig(accueil, "COLLECTION_TITRE"));
+  paText("collectionDescription",
+    paConfig(accueil, "COLLECTION_DESCRIPTION"));
+
+  paText("aproposTitre", paConfig(apropos, "TITRE"));
+  paText("aproposP1", paConfig(apropos, "PARAGRAPHE_1"));
+  paText("aproposP2", paConfig(apropos, "PARAGRAPHE_2"));
+  paText("aproposP3", paConfig(apropos, "PARAGRAPHE_3"));
+  paImage("aproposImage",
+    paConfigImage(apropos, "IMAGE"));
+
+  paText("surMesureTitre",
+    paConfig(apropos, "SUR_MESURE_TITRE"));
+  paText("surMesureDescription",
+    paConfig(apropos, "SUR_MESURE_DESCRIPTION"));
+
+  const customImage =
+    paConfigImage(apropos, "SUR_MESURE_IMAGE");
+
+  if (customImage) {
+    $("customBox").style.backgroundImage =
+      "linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),url(" +
+      JSON.stringify(paImageUrl(customImage)) + ")";
+  }
+
+  paText("contactTitre",
+    paConfig(parametres, "CONTACT_TITRE"));
+  paText("contactDescription",
+    paConfig(parametres, "CONTACT_DESCRIPTION"));
+  paText("footerDescription",
+    paConfig(parametres, "FOOTER_DESCRIPTION"));
+
+  const email = paConfig(parametres, "EMAIL_CONTACT");
+  if (email) {
+    $("contactEmail").href = "mailto:" + email;
+  }
+
+  const socials = $("socialLinks");
+  socials.replaceChildren();
+
+  [
+    ["INSTAGRAM", "Instagram"],
+    ["FACEBOOK", "Facebook"],
+    ["GOOGLE", "Google"]
+  ].forEach(([key, label]) => {
+    const url = paConfig(parametres, key);
+
+    if (!/^https:\/\//i.test(url)) return;
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    socials.appendChild(link);
+  });
+}
+
+/* ================= FICHE OEUVRE ================= */
+
+function paOuvrirOeuvre(id) {
+  const item = PA.byId[id];
+  if (!item) return;
+
+  paText("modalNumber", item.number);
+  paText("modalTitle", item.title);
+  paText("modalSubtitle", item.subtitle);
+  paText("modalPrice", item.price);
+  paText("modalStory", item.story);
+  paText("modalParallel", item.parallel);
+  paText("modalMessage", item.message);
+
+  const img = $("modalImage");
+  const video = $("modalVideo");
+  const videoUrl = paVideoUrl(item.video);
+
+  if (videoUrl) {
+    img.style.display = "none";
+    video.style.display = "block";
+    video.src = videoUrl;
+  } else {
+    video.src = "";
+    video.style.display = "none";
+    img.style.display = "block";
+    img.src = paImageUrl(item.image);
+    img.alt = item.title || "";
+  }
+
+  $("antModal").classList.add("active");
+  document.body.classList.add("locked");
+  $("fermerOeuvre").focus();
+}
+
+function paFermerOeuvre() {
+  $("antModal").classList.remove("active");
+  $("modalVideo").src = "";
+  document.body.classList.remove("locked");
+}
+
+$("fermerOeuvre").addEventListener("click", paFermerOeuvre);
+
+$("antModal").addEventListener("click", event => {
+  if (event.target === $("antModal")) {
+    paFermerOeuvre();
+  }
+});
+
+/* ================= FORMULAIRE ================= */
+
+let paSending = false;
+let paPreviewUrl = "";
+
+function paOuvrirCommande() {
+  $("commandeModal").classList.add("active");
+  document.body.classList.add("locked");
+  $("paNom").focus();
+}
+
+function paFermerCommande() {
+  if (paSending) return;
+  $("commandeModal").classList.remove("active");
+  document.body.classList.remove("locked");
+}
+
+$("ouvrirCommande").addEventListener(
+  "click", paOuvrirCommande
+);
+
+$("fermerCommande").addEventListener(
+  "click", paFermerCommande
+);
+
+$("commandeModal").addEventListener("click", event => {
+  if (event.target === $("commandeModal")) {
+    paFermerCommande();
+  }
+});
+
+$("paPhoto").addEventListener("change", event => {
+  const file = event.target.files[0];
+  const preview = $("photoPreview");
+
+  if (paPreviewUrl) {
+    URL.revokeObjectURL(paPreviewUrl);
+    paPreviewUrl = "";
+  }
+
+  preview.style.display = "none";
+
+  if (!file) return;
+
+  if (![
+    "image/jpeg", "image/png", "image/webp"
+  ].includes(file.type) || file.size > 5 * 1024 * 1024) {
+    event.target.value = "";
+    $("commandeStatus").textContent =
+      "Photo invalide. JPG, PNG ou WebP, 5 Mo maximum.";
+    return;
+  }
+
+  paPreviewUrl = URL.createObjectURL(file);
+  preview.src = paPreviewUrl;
+  preview.style.display = "block";
+});
+
+function paLirePhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      resolve({ photoBase64: "", photoMime: "" });
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      resolve({
+        photoBase64:
+          String(reader.result).split(",")[1] || "",
+        photoMime: file.type
+      });
+    };
+
+    reader.onerror = () => {
+      reject(new Error("Impossible de lire la photo."));
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+$("commandeForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const form = $("commandeForm");
+  if (paSending || !form.reportValidity()) return;
+
+  paSending = true;
+
+  const button = $("envoyerCommande");
+  const status = $("commandeStatus");
+
+  button.disabled = true;
+  button.textContent = "ENVOI EN COURS...";
+  status.style.color = "#e2b86a";
+  status.textContent = "Transmission de votre projet...";
+
+  try {
+    const photo = await paLirePhoto(
+      $("paPhoto").files[0] || null
+    );
+
+    const payload = {
+      nom: $("paNom").value.trim(),
+      prenom: $("paPrenom").value.trim(),
+      email: $("paEmail").value.trim(),
+      telephone: $("paTelephone").value.trim(),
+      theme: $("paTheme").value,
+      message: $("paMessage").value.trim(),
+      details: $("paDetails").value.trim(),
+      dimensions: $("paDimensions").value.trim(),
+      photoBase64: photo.photoBase64,
+      photoMime: photo.photoMime
+    };
+
+    /*
+      POST simple vers Apps Script.
+      no-cors ne permet pas de lire la réponse serveur.
+    */
+    await fetch(PA_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=UTF-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    status.textContent =
+      "Votre projet a été transmis au service Peter Ants. " +
+      "La confirmation de son enregistrement n'est pas " +
+      "disponible automatiquement. " +
+      "Pour toute question : Lionel.cassis@free.fr.";
+
+  } catch (error) {
+    console.error(error);
+    status.style.color = "#ffb0a0";
+    status.textContent =
+      "La transmission a échoué. Veuillez réessayer.";
+  } finally {
+    paSending = false;
+    button.disabled = false;
+    button.textContent = "ENVOYER MON PROJET";
+  }
+});
+
+/* ================= NAVIGATION ================= */
+
+$("menuToggle").addEventListener("click", () => {
+  const nav = $("navigation");
+  const active = nav.classList.toggle("active");
+  $("menuToggle").setAttribute(
+    "aria-expanded", String(active)
+  );
+});
+
+document.querySelectorAll("#navigation a")
+  .forEach(link => {
+    link.addEventListener("click", () => {
+      $("navigation").classList.remove("active");
+      $("menuToggle").setAttribute(
+        "aria-expanded", "false"
+      );
+    });
+  });
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+
+  if ($("commandeModal").classList.contains("active")) {
+    paFermerCommande();
+  } else if ($("antModal").classList.contains("active")) {
+    paFermerOeuvre();
+  }
+});
+
+$("year").textContent = new Date().getFullYear();
 
 
-  const percentage =
+/* ==============================================
+   PETER ANTS V5
+   CHARGEMENT MULTIPLATEFORME
+   IPHONE / SAFARI / ANDROID / TABLETTE / PC
+   ============================================== */
 
-    maximum > 0
+var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V6";
+var PA_SECOURS_URL = "./creations-secours.json";
 
-    ?
+var paEnCours = false;
+var paLiveLoaded = false;
 
-    window.scrollY
-    /
-    maximum
-    *
-    100
+/* ==============================================
+   COMPATIBILITE SAFARI
+   ============================================== */
 
-    :
+if (!Element.prototype.replaceChildren) {
 
-    0;
+  Element.prototype.replaceChildren = function() {
 
+    while (this.firstChild) {
+      this.removeChild(this.firstChild);
+    }
 
-  pageProgress
-  .style
-  .width =
+    for (var i = 0; i < arguments.length; i++) {
+      this.appendChild(arguments[i]);
+    }
 
-    percentage + "%";
-
+  };
 
 }
 
+/* ==============================================
+   IDENTIFICATION DES IMAGES
+   ============================================== */
 
-window.addEventListener(
+function paDriveId(value) {
 
-  "scroll",
+  var url = String(value || "").trim();
 
-  updateScroll,
-
-  {
-    passive: true
+  if (!/drive\.google\.com|googleusercontent\.com/i.test(url)) {
+    return "";
   }
 
-);
+  var match = url.match(
+    /\/(?:file\/d|d)\/([A-Za-z0-9_-]+)/
+  );
 
+  if (!match) {
 
-updateScroll();
-
-
-
-/* =========================================================
-   APPARITION
-========================================================= */
-
-const revealObserver =
-
-new IntersectionObserver(
-
-  entries => {
-
-
-    entries.forEach(
-      entry => {
-
-
-        if(
-          entry.isIntersecting
-        ) {
-
-
-          entry
-          .target
-          .classList
-          .add("visible");
-
-
-        }
-
-
-      }
+    match = url.match(
+      /[?&]id=([A-Za-z0-9_-]+)/
     );
 
-
-  },
-
-  {
-    threshold: .11
   }
 
-);
-
-
-document
-.querySelectorAll(".reveal")
-.forEach(
-  element => {
-
-
-    revealObserver
-    .observe(element);
-
-
-  }
-);
-
-
-
-/* =========================================================
-   COMPTEUR
-========================================================= */
-
-const counterObserver =
-
-new IntersectionObserver(
-
-  entries => {
-
-
-    entries.forEach(
-      entry => {
-
-
-        if(
-          !entry.isIntersecting
-        ) {
-
-          return;
-
-        }
-
-
-        const element =
-          entry.target;
-
-
-        const target =
-          Number(
-            element.dataset.value
-          );
-
-
-        let value = 0;
-
-
-        const timer =
-
-        setInterval(
-          () => {
-
-
-            value++;
-
-
-            element.textContent =
-              value;
-
-
-            if(
-              value >= target
-            ) {
-
-
-              clearInterval(timer);
-
-
-            }
-
-
-          },
-
-          45
-
-        );
-
-
-        counterObserver
-        .unobserve(element);
-
-
-      }
-    );
-
-
-  },
-
-  {
-    threshold: .6
-  }
-
-);
-
-
-document
-.querySelectorAll(".counter")
-.forEach(
-  counter => {
-
-
-    counterObserver
-    .observe(counter);
-
-
-  }
-);
-
-
-
-/* =========================================================
-   DONNÉES SERVICES
-========================================================= */
-
-const services = {
-
-
-renovation: {
-
-
-  category:
-    "Électricité",
-
-
-  title:
-    "Rénovation électrique & mise aux normes",
-
-
-  image:
-    "renovation-electrique.jpg",
-
-
-  text:
-
-    "EGT Tahrati intervient sur les installations électriques existantes afin de les moderniser, les sécuriser et les adapter aux besoins du bâtiment.",
-
-
-  details: [
-
-    "Rénovation des tableaux électriques",
-
-    "Mise aux normes des installations",
-
-    "Création et modification de circuits",
-
-    "Installation de prises et éclairages",
-
-    "Diagnostic et recherche de panne",
-
-    "Rénovation complète ou partielle"
-
-  ]
-
-
-},
-
-
-
-securite: {
-
-
-  category:
-    "Sécurité",
-
-
-  title:
-    "Sécurité & contrôle d'accès",
-
-
-  image:
-    "securite-controle-acces.jpg",
-
-
-  text:
-
-    "Des équipements permettant de contrôler les accès, identifier les visiteurs et renforcer la sécurité des bâtiments.",
-
-
-  details: [
-
-    "Caméras de vidéosurveillance",
-
-    "Digicodes",
-
-    "Badges et lecteurs d'accès",
-
-    "Portiers vidéo",
-
-    "Interphones",
-
-    "Alarmes intrusion"
-
-  ]
-
-
-},
-
-
-
-climatisation: {
-
-
-  category:
-    "Confort",
-
-
-  title:
-    "Climatisation",
-
-
-  image:
-    "climatisation.jpg",
-
-
-  text:
-
-    "Installation et entretien de solutions de climatisation adaptées aux logements et espaces professionnels.",
-
-
-  details: [
-
-    "Étude des besoins",
-
-    "Installation des unités",
-
-    "Mise en service",
-
-    "Réglages",
-
-    "Entretien",
-
-    "Diagnostic et dépannage"
-
-  ]
-
-
-},
-
-
-
-reseaux: {
-
-
-  category:
-    "Réseaux",
-
-
-  title:
-    "Réseaux informatiques",
-
-
-  image:
-    "reseaux-informatiques.jpg",
-
-
-  text:
-
-    "Installation d'infrastructures réseau fiables et organisées pour les environnements professionnels.",
-
-
-  details: [
-
-    "Câblage informatique",
-
-    "Prises RJ45",
-
-    "Baies de brassage",
-
-    "Switchs",
-
-    "Organisation du câblage",
-
-    "Infrastructure réseau"
-
-  ]
-
-
-},
-
-
-
-portail: {
-
-
-  category:
-    "Automatismes",
-
-
-  title:
-    "Automatismes de portail",
-
-
-  image:
-    "automatismes-portail.jpg",
-
-
-  text:
-
-    "Motorisation et automatisation des accès afin d'améliorer le confort, la sécurité et la facilité d'utilisation.",
-
-
-  details: [
-
-    "Portails battants",
-
-    "Portails coulissants",
-
-    "Motorisation",
-
-    "Télécommandes",
-
-    "Maintenance",
-
-    "Dépannage des automatismes"
-
-  ]
-
-
-},
-
-
-
-domotique: {
-
-
-  category:
-    "Domotique",
-
-
-  title:
-    "Domotique & chauffage",
-
-
-  image:
-    "domotique-chauffage.jpg",
-
-
-  text:
-
-    "Solutions de commande et de régulation permettant d'améliorer le confort et le pilotage des équipements.",
-
-
-  details: [
-
-    "Chauffage électrique",
-
-    "Thermostats",
-
-    "Régulation",
-
-    "Commandes intelligentes",
-
-    "Pilotage des équipements",
-
-    "Solutions connectées"
-
-  ]
-
+  return match ? match[1] : "";
 
 }
 
+paImageUrl = function(value) {
+
+  var url = String(value || "").trim();
+
+  if (!url) return "";
+
+  var id = paDriveId(url);
+
+  if (id) {
+
+    return "https://lh3.googleusercontent.com/d/" +
+      encodeURIComponent(id) + "=w1200";
+
+  }
+
+  if (/^javascript:|^data:/i.test(url)) {
+    return "";
+  }
+
+  return url;
 
 };
 
+/* ==============================================
+   CHARGEMENT DES IMAGES AVEC SECOURS
+   ============================================== */
 
+function paChargerImage(img, value, largeur, eager) {
 
-/* =========================================================
-   MODALE SERVICES
-========================================================= */
+  var url = String(value || "").trim();
+  var id = paDriveId(url);
+  var sources = [];
 
-const serviceModal =
-document.getElementById("serviceModal");
+  largeur = largeur || 1200;
 
+  if (id) {
 
-const serviceModalImage =
-document.getElementById("serviceModalImage");
+    sources.push(
+      "https://lh3.googleusercontent.com/d/" +
+      encodeURIComponent(id) +
+      "=w" + largeur
+    );
 
+    sources.push(
+      "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(id) +
+      "&sz=w" + largeur
+    );
 
-const serviceModalCategory =
-document.getElementById("serviceModalCategory");
+    if (url && sources.indexOf(url) === -1) {
+      sources.push(url);
+    }
 
+  } else if (paImageUrl(url)) {
 
-const serviceModalTitle =
-document.getElementById("serviceModalTitle");
+    sources.push(paImageUrl(url));
 
+  }
 
-const serviceModalText =
-document.getElementById("serviceModalText");
+  var tentative = 0;
 
+  img.setAttribute("decoding", "async");
 
-const serviceModalList =
-document.getElementById("serviceModalList");
+  img.setAttribute(
+    "loading",
+    eager ? "eager" : "lazy"
+  );
 
+  img.setAttribute(
+    "referrerpolicy",
+    "no-referrer"
+  );
 
-function openService(name) {
+  img.onerror = function() {
 
+    tentative++;
 
-  const service =
-    services[name];
+    if (tentative < sources.length) {
 
+      img.src = sources[tentative];
 
-  if(
-    !service
-  ) {
+    } else {
+
+      img.onerror = null;
+      img.removeAttribute("src");
+
+      img.alt =
+        "Photo temporairement indisponible";
+
+    }
+
+  };
+
+  if (sources.length) {
+
+    img.src = sources[0];
+
+  } else {
+
+    img.onerror = null;
+    img.removeAttribute("src");
+    img.alt = "Photo non disponible";
+
+  }
+
+}
+
+/* Images de présentation */
+
+paImage = function(id, value) {
+
+  var img = $(id);
+
+  if (img && value) {
+
+    paChargerImage(img, value, 1600, true);
+
+  }
+
+};
+
+/* ==============================================
+   AFFICHAGE DES OEUVRES
+   ============================================== */
+
+paAfficherCreations = function() {
+
+  var gallery = $("paGallery");
+
+  gallery.innerHTML = "";
+
+  if (!PA.creations.length) {
+
+    gallery.textContent =
+      "Aucune création active actuellement.";
 
     return;
 
   }
 
+  var fragment =
+    document.createDocumentFragment();
 
-  serviceModalImage.src =
-    service.image;
+  PA.creations.forEach(function(item, index) {
 
+    var card =
+      document.createElement("article");
 
-  serviceModalCategory
-  .textContent =
-    service.category;
+    card.className = "art-card";
+    card.tabIndex = 0;
 
+    card.setAttribute("role", "button");
 
-  serviceModalTitle
-  .textContent =
-    service.title;
+    card.setAttribute(
+      "aria-label",
+      "Découvrir " + (item.title || "l'œuvre")
+    );
 
+    var imageBox =
+      document.createElement("div");
 
-  serviceModalText
-  .textContent =
-    service.text;
+    imageBox.className = "art-image";
 
+    var img =
+      document.createElement("img");
 
-  serviceModalList
-  .innerHTML =
+    img.alt =
+      item.title || "Œuvre Peter Ants";
 
-    service
-    .details
-    .map(
+    paChargerImage(
+      img,
+      item.image,
+      1000,
+      index < 4
+    );
 
-      item =>
-      `<li>${item}</li>`
+    var number =
+      document.createElement("span");
 
-    )
-    .join("");
+    number.className = "art-number";
 
+    number.textContent =
+      item.number ||
+      "ŒUVRE " +
+      ("0" + (index + 1)).slice(-2);
 
-  serviceModal
-  .classList
-  .add("open");
+    imageBox.appendChild(img);
+    imageBox.appendChild(number);
 
+    var info =
+      document.createElement("div");
 
-  document.body
-  .classList
-  .add("modal-open");
+    info.className = "art-info";
 
+    var title =
+      document.createElement("h3");
 
-}
+    title.textContent = item.title || "";
 
+    var subtitle =
+      document.createElement("div");
 
-function closeService() {
+    subtitle.className = "art-subtitle";
 
+    subtitle.textContent =
+      item.subtitle || "";
 
-  serviceModal
-  .classList
-  .remove("open");
+    var price =
+      document.createElement("div");
 
+    price.className = "price";
+    price.textContent = item.price || "";
 
-  document.body
-  .classList
-  .remove("modal-open");
+    var discover =
+      document.createElement("div");
 
+    discover.className = "discover";
+    discover.textContent =
+      "Découvrir l'œuvre";
 
-}
+    info.appendChild(title);
+    info.appendChild(subtitle);
+    info.appendChild(price);
+    info.appendChild(discover);
 
+    card.appendChild(imageBox);
+    card.appendChild(info);
 
-document
-.querySelectorAll(".service-trigger")
-.forEach(
-  element => {
-
-
-    element
-    .addEventListener(
+    card.addEventListener(
       "click",
-      () => {
-
-
-        openService(
-          element.dataset.service
-        );
-
-
+      function() {
+        paOuvrirOeuvre(item.id);
       }
     );
 
+    card.addEventListener(
+      "keydown",
+      function(event) {
 
-  }
-);
-
-
-document
-.querySelectorAll(".service-close")
-.forEach(
-  element => {
-
-
-    element
-    .addEventListener(
-      "click",
-      closeService
-    );
-
-
-  }
-);
-
-
-
-/* =========================================================
-   ÉQUIPE
-========================================================= */
-
-const teamModal =
-document.getElementById("teamModal");
-
-
-const teamModalImage =
-document.getElementById("teamModalImage");
-
-
-const teamModalName =
-document.getElementById("teamModalName");
-
-
-const teamModalExperience =
-document.getElementById("teamModalExperience");
-
-
-const teamModalSpeciality =
-document.getElementById("teamModalSpeciality");
-
-
-document
-.querySelectorAll(".team-trigger")
-.forEach(
-  card => {
-
-
-    card
-    .addEventListener(
-      "click",
-      () => {
-
-
-        const image =
-          card.querySelector("img");
-
-
-        if(
-          image
-          &&
-          image.style.display !== "none"
+        if (
+          event.key === "Enter" ||
+          event.key === " "
         ) {
 
+          event.preventDefault();
 
-          teamModalImage
-          .style
-          .display =
-            "block";
-
-
-          teamModalImage.src =
-            image.src;
-
+          paOuvrirOeuvre(item.id);
 
         }
-
-
-        else {
-
-
-          teamModalImage
-          .style
-          .display =
-            "none";
-
-
-        }
-
-
-        teamModalName
-        .textContent =
-          card.dataset.name;
-
-
-        teamModalExperience
-        .textContent =
-          card.dataset.experience;
-
-
-        teamModalSpeciality
-        .textContent =
-          card.dataset.speciality;
-
-
-        teamModal
-        .classList
-        .add("open");
-
-
-        document.body
-        .classList
-        .add("modal-open");
-
 
       }
     );
 
+    fragment.appendChild(card);
 
-  }
-);
+  });
 
+  gallery.appendChild(fragment);
 
-function closeTeam() {
+};
 
+/* ==============================================
+   FICHES DES OEUVRES
+   ============================================== */
 
-  teamModal
-  .classList
-  .remove("open");
+paOuvrirOeuvre = function(id) {
 
+  var item = PA.byId[id];
 
-  document.body
-  .classList
-  .remove("modal-open");
+  if (!item) return;
 
+  $("modalNumber").textContent =
+    item.number || "";
 
-}
+  $("modalTitle").textContent =
+    item.title || "";
 
+  $("modalSubtitle").textContent =
+    item.subtitle || "";
 
-document
-.querySelectorAll(".team-close")
-.forEach(
-  element => {
+  $("modalPrice").textContent =
+    item.price || "";
 
+  $("modalStory").textContent =
+    item.story || "";
 
-    element
-    .addEventListener(
-      "click",
-      closeTeam
+  $("modalParallel").textContent =
+    item.parallel || "";
+
+  $("modalMessage").textContent =
+    item.message || "";
+
+  var img = $("modalImage");
+  var video = $("modalVideo");
+
+  var videoUrl = paVideoUrl(item.video);
+
+  img.onerror = null;
+
+  if (videoUrl) {
+
+    img.style.display = "none";
+
+    video.style.display = "block";
+    video.src = videoUrl;
+
+  } else {
+
+    video.src = "about:blank";
+    video.style.display = "none";
+
+    img.style.display = "block";
+    img.alt = item.title || "";
+
+    paChargerImage(
+      img,
+      item.image,
+      1600,
+      true
     );
 
-
   }
-);
 
+  $("antModal").classList.add("active");
 
+  document.body.classList.add("locked");
 
-/* =========================================================
-   AVIS
-========================================================= */
+  $("fermerOeuvre").focus();
 
-const reviews =
-[
-  ...document
-  .querySelectorAll(".review")
-];
+};
 
+/* ==============================================
+   VERIFICATION DES DONNEES
+   ============================================== */
 
-let currentReview = 0;
+function paDonneesValides(data) {
 
+  return Boolean(
 
-function showReview(index) {
+    data &&
+    data.success === true &&
+    Array.isArray(data.creations)
 
-
-  reviews
-  .forEach(
-    (
-      review,
-      reviewIndex
-    ) => {
-
-
-      review
-      .classList
-      .toggle(
-
-        "active",
-
-        reviewIndex === index
-
-      );
-
-
-    }
   );
 
+}
 
-  currentReview =
-    index;
+function paAfficherDonnees(data) {
 
+  if (!paDonneesValides(data)) {
+
+    throw new Error(
+      "Données de collection invalides."
+    );
+
+  }
+
+  PA.creations = data.creations;
+  PA.byId = Object.create(null);
+
+  PA.creations.forEach(function(item) {
+
+    PA.byId[item.id] = item;
+
+  });
+
+  paAfficherCreations();
+
+  PA.loaded = true;
+
+  try {
+
+    paAppliquerConfiguration(data);
+
+  } catch (error) {
+
+    console.warn(
+      "Configuration secondaire :",
+      error
+    );
+
+  }
 
 }
 
+/* ==============================================
+   CACHE LOCAL DU TELEPHONE
+   ============================================== */
 
-document
-.querySelector(".next")
-.addEventListener(
-  "click",
-  () => {
+function paSauvegarderCache(data) {
 
+  try {
 
-    showReview(
-
-      (
-        currentReview + 1
-      )
-
-      %
-
-      reviews.length
-
+    localStorage.setItem(
+      PA_CACHE_KEY,
+      JSON.stringify(data)
     );
 
+  } catch (error) {
+
+    console.warn(
+      "Cache local non disponible."
+    );
 
   }
-);
 
+}
 
-document
-.querySelector(".prev")
-.addEventListener(
-  "click",
-  () => {
+function paLireCache() {
 
+  try {
 
-    showReview(
+    var contenu =
+      localStorage.getItem(PA_CACHE_KEY);
 
-      (
-        currentReview
-        - 1
-        + reviews.length
-      )
+    if (!contenu) return null;
 
-      %
+    var data = JSON.parse(contenu);
 
-      reviews.length
+    if (paDonneesValides(data)) {
 
-    );
-
-
-  }
-);
-
-
-setInterval(
-  () => {
-
-
-    showReview(
-
-      (
-        currentReview + 1
-      )
-
-      %
-
-      reviews.length
-
-    );
-
-
-  },
-
-  6500
-);
-
-
-
-/* =========================================================
-   RECRUTEMENT
-========================================================= */
-
-const formSteps =
-[
-  ...document
-  .querySelectorAll(".form-step")
-];
-
-
-const backButton =
-document.getElementById("backButton");
-
-
-const nextButton =
-document.getElementById("nextButton");
-
-
-const submitButton =
-document.getElementById("submitButton");
-
-
-const stepText =
-document.getElementById("stepText");
-
-
-const formProgress =
-document.getElementById("formProgress");
-
-
-let currentStep = 0;
-
-
-function validateStep() {
-
-
-  const fields =
-
-    formSteps[currentStep]
-    .querySelectorAll(
-      "input,select,textarea"
-    );
-
-
-  for(
-    const field
-    of fields
-  ) {
-
-
-    if(
-      !field.checkValidity()
-    ) {
-
-
-      field.reportValidity();
-
-      return false;
-
+      return data;
 
     }
 
+  } catch (error) {
+
+    console.warn(
+      "Cache local inaccessible."
+    );
 
   }
 
-
-  return true;
-
+  return null;
 
 }
 
+/* ==============================================
+   REQUETE JSON COMPATIBLE SAFARI
+   ============================================== */
 
-function displayStep() {
+function paLireJSON(url, delai) {
 
+  return new Promise(function(resolve, reject) {
 
-  formSteps
-  .forEach(
-    (
-      step,
-      index
-    ) => {
+    var xhr = new XMLHttpRequest();
 
+    xhr.open("GET", url, true);
 
-      step
-      .classList
-      .toggle(
+    xhr.timeout = delai || 10000;
+    xhr.withCredentials = false;
 
-        "active",
+    xhr.onload = function() {
 
-        index === currentStep
+      if (
+        xhr.status < 200 ||
+        xhr.status >= 300
+      ) {
 
+        reject(
+          new Error("Erreur HTTP " + xhr.status)
+        );
+
+        return;
+
+      }
+
+      try {
+
+        var data =
+          JSON.parse(xhr.responseText);
+
+        if (!paDonneesValides(data)) {
+
+          throw new Error(
+            "Réponse JSON invalide"
+          );
+
+        }
+
+        resolve(data);
+
+      } catch (error) {
+
+        reject(error);
+
+      }
+
+    };
+
+    xhr.onerror = function() {
+
+      reject(
+        new Error("Connexion inaccessible")
       );
 
+    };
 
-    }
-  );
+    xhr.ontimeout = function() {
 
+      reject(
+        new Error("Délai de connexion dépassé")
+      );
 
-  stepText
-  .textContent =
+    };
 
-    `Étape ${currentStep + 1} / ${formSteps.length}`;
+    xhr.send();
 
-
-  formProgress
-  .style
-  .width =
-
-    (
-      (
-        currentStep + 1
-      )
-
-      /
-
-      formSteps.length
-
-      *
-
-      100
-    )
-
-    + "%";
-
-
-  backButton
-  .style
-  .visibility =
-
-    currentStep === 0
-
-    ?
-
-    "hidden"
-
-    :
-
-    "visible";
-
-
-  nextButton
-  .style
-  .display =
-
-    currentStep
-    ===
-    formSteps.length - 1
-
-    ?
-
-    "none"
-
-    :
-
-    "inline-flex";
-
-
-  submitButton
-  .style
-  .display =
-
-    currentStep
-    ===
-    formSteps.length - 1
-
-    ?
-
-    "inline-flex"
-
-    :
-
-    "none";
-
+  });
 
 }
 
+/* ==============================================
+   CONNEXION JSONP DE SECOURS
+   ============================================== */
 
-nextButton
-.addEventListener(
-  "click",
-  () => {
+function paConnexionJSONP() {
 
+  return new Promise(function(resolve, reject) {
 
-    if(
+    var callbackName =
+      "PA_CALLBACK_" +
+      Date.now() +
+      "_" +
+      Math.floor(Math.random() * 100000);
 
-      validateStep()
+    var script =
+      document.createElement("script");
 
-      &&
+    var completed = false;
 
-      currentStep
-      <
-      formSteps.length - 1
+    var timer = setTimeout(function() {
 
-    ) {
+      terminer(
+        new Error("Google ne répond pas")
+      );
 
+    }, 12000);
 
-      currentStep++;
+    function terminer(error, data) {
 
-      displayStep();
+      if (completed) return;
 
+      completed = true;
+
+      clearTimeout(timer);
+
+      if (script.parentNode) {
+
+        script.parentNode.removeChild(script);
+
+      }
+
+      window[callbackName] = function() {};
+
+      setTimeout(function() {
+
+        delete window[callbackName];
+
+      }, 60000);
+
+      if (error) {
+
+        reject(error);
+
+      } else {
+
+        resolve(data);
+
+      }
 
     }
 
+    window[callbackName] = function(data) {
 
-  }
-);
+      if (!paDonneesValides(data)) {
 
+        terminer(
+          new Error("Données Google invalides")
+        );
 
-backButton
-.addEventListener(
-  "click",
-  () => {
+        return;
 
+      }
 
-    if(
-      currentStep > 0
-    ) {
+      terminer(null, data);
 
+    };
 
-      currentStep--;
+    script.async = true;
 
-      displayStep();
+    script.onerror = function() {
 
+      terminer(
+        new Error("Connexion JSONP impossible")
+      );
+
+    };
+
+    script.src =
+      PA_API_URL +
+      "?callback=" +
+      encodeURIComponent(callbackName) +
+      "&t=" +
+      Date.now();
+
+    document.head.appendChild(script);
+
+  });
+
+}
+
+/* ==============================================
+   CHARGEMENT DU FICHIER GITHUB
+   ============================================== */
+
+function paChargerSecours() {
+
+  return paLireJSON(
+    "./creations-secours.json?v=" + Date.now(),
+    10000
+  )
+  .then(function(data) {
+
+    if (paLiveLoaded) return;
+
+    paAfficherDonnees(data);
+    paSauvegarderCache(data);
+
+  })
+  .catch(function(error) {
+
+    console.warn("Collection de secours :", error);
+
+  });
+
+}
+
+/* ==============================================
+   ACTUALISATION GOOGLE SHEETS
+   ============================================== */
+
+function paActualiserDepuisGoogle() {
+
+  return paLireJSON(
+
+    PA_API_URL +
+    "?t=" +
+    Date.now(),
+
+    10000
+
+  )
+
+  .catch(function() {
+
+    return paConnexionJSONP();
+
+  })
+
+  .then(function(data) {
+
+    paAfficherDonnees(data);
+
+    paLiveLoaded = true;
+
+    paSauvegarderCache(data);
+
+    console.log(
+      "Peter Ants : collection Google actualisée."
+    );
+
+  })
+
+  .catch(function(error) {
+
+    console.warn(
+      "Google indisponible. Collection conservée.",
+      error
+    );
+
+  });
+
+}
+
+/* ==============================================
+   MESSAGE DE SECOURS
+   ============================================== */
+
+function paAfficherErreur() {
+
+  if (PA.loaded) return;
+
+  var gallery = $("paGallery");
+
+  gallery.innerHTML = "";
+
+  var box =
+    document.createElement("div");
+
+  box.style.gridColumn = "1 / -1";
+  box.style.textAlign = "center";
+  box.style.padding = "35px";
+
+  var message =
+    document.createElement("p");
+
+  message.textContent =
+    "La collection est temporairement indisponible.";
+
+  var button =
+    document.createElement("button");
+
+  button.type = "button";
+  button.className = "gold-button";
+  button.textContent = "Actualiser la collection";
+
+  button.onclick = function() {
+
+    paChargerDonnees();
+
+  };
+
+  box.appendChild(message);
+  box.appendChild(button);
+
+  gallery.appendChild(box);
+
+}
+
+/* ==============================================
+   DEMARRAGE PRINCIPAL
+   ============================================== */
+
+paChargerDonnees = function() {
+
+  if (paEnCours) return;
+
+  paEnCours = true;
+  paLiveLoaded = false;
+
+  /* 1. Affichage immédiat du cache existant */
+
+  var cache = paLireCache();
+
+  if (cache && !PA.loaded) {
+
+    try {
+
+      paAfficherDonnees(cache);
+
+    } catch (error) {
+
+      console.warn(error);
 
     }
 
+  }
+
+  if (!PA.loaded) {
+
+    $("paGallery").textContent =
+      "Découverte de la collection Peter Ants...";
 
   }
-);
 
+  /* 2. Collection GitHub et Google en parallèle */
 
-displayStep();
+  Promise.all([
 
+    paChargerSecours(),
 
+    paActualiserDepuisGoogle()
 
-/* =========================================================
-   ESCAPE
-========================================================= */
+  ])
+
+  .then(function() {
+
+    paEnCours = false;
+
+    if (!PA.loaded) {
+
+      paAfficherErreur();
+
+    }
+
+  })
+
+  .catch(function(error) {
+
+    paEnCours = false;
+
+    console.warn(error);
+
+    if (!PA.loaded) {
+
+      paAfficherErreur();
+
+    }
+
+  });
+
+};
+
+/* Actualisation au retour de la connexion */
 
 window.addEventListener(
-  "keydown",
-  event => {
+  "online",
+  function() {
 
-
-    if(
-      event.key === "Escape"
-    ) {
-
-
-      closeService();
-
-      closeTeam();
-
-
-    }
-
+    paChargerDonnees();
 
   }
 );
 
+/* Lancement du site */
 
+if (document.readyState === "loading") {
 
-/* =========================================================
-   ANNÉE
-========================================================= */
+  document.addEventListener(
+    "DOMContentLoaded",
+    paChargerDonnees
+  );
 
-document
-.getElementById("year")
-.textContent =
+} else {
 
-  new Date()
-  .getFullYear();
+  paChargerDonnees();
 
+}
 
 </script>
 
+<!-- ========================================================
+     PETER ANTS — MODULE VISUALISATION DES DIMENSIONS V9
+     ======================================================== -->
+
+<style>
+
+#paDimensionsModule {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(198,148,67,.35);
+  color: #f3ede3;
+  font-family: Montserrat, Arial, sans-serif;
+  min-width: 0;
+}
+
+#paDimensionsModule[hidden] {
+  display: none !important;
+}
+
+#paDimensionsModule .pad-eyebrow {
+  display: block;
+  color: #c69443;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#paDimensionsModule .pad-title {
+  color: #e2b86a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+#paDimensionsModule .pad-description {
+  color: #a9a197;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.pad-measures {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pad-measure {
+  background: #14110d;
+  border: 1px solid #443521;
+  border-radius: 8px;
+  padding: 14px 5px;
+  text-align: center;
+}
+
+.pad-measure strong {
+  display: block;
+  color: #e2b86a;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.pad-measure small {
+  color: #b7aa98;
+  font-size: 10px;
+}
+
+.pad-tabs {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#paDimensionsModule .pad-tab {
+  background: #18140f;
+  border: 1px solid #493822;
+  border-radius: 6px;
+  padding: 12px 4px;
+  min-height: 45px;
+  font-family: inherit;
+  font-size: 10px;
+  color: #d7c6ac;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+#paDimensionsModule .pad-tab.active {
+  background: #c69443;
+  color: #100d08;
+  border-color: #e2b86a;
+  font-weight: 600;
+}
+
+.pad-visual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #443521;
+  border-radius: 10px;
+  background: radial-gradient(
+    ellipse at center,
+    #282016,
+    #0d0c0a
+  );
+}
+
+.pad-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.pad-caption {
+  font-size: 10px;
+  letter-spacing: .3px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 10px 12px;
+  color: #aa9b85;
+}
+
+.pad-weight {
+  margin-top: 12px;
+  padding: 12px;
+  text-align: center;
+  color: #e2b86a;
+  background: #15110d;
+  border: 1px solid #443521;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.pad-note {
+  text-align: center;
+  font-size: 10px;
+  color: #9c9387;
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+
+@media(max-width:600px) {
+
+  #paDimensionsModule .pad-title {
+    font-size: 28px;
+  }
+
+  .pad-measure strong {
+    font-size: 20px;
+  }
+
+  .pad-measure small {
+    font-size: 9px;
+  }
+
+  #paDimensionsModule .pad-tab {
+    font-size: 9px;
+    padding: 10px 3px;
+  }
+
+}
+
+</style>
+
+<script>
+
+(function() {
+
+"use strict";
+
+/* ==============================================
+   CONFIGURATION
+   ============================================== */
+
+var PAD_MEUBLE_H = 75;
+var PAD_MEUBLE_L = 120;
+
+var PAD_STATE = {
+  oeuvre: null,
+  mode: "interieur"
+};
+
+function padNombre(value) {
+
+  if (value === "" || value == null) {
+    return null;
+  }
+
+  var n = Number(
+    String(value).replace(",", ".")
+  );
+
+  return isFinite(n) && n > 0 ? n : null;
+
+}
+
+function padFormat(n) {
+
+  return Number(n).toLocaleString("fr-FR", {
+    maximumFractionDigits: 2
+  });
+
+}
+
+function padGet(id) {
+  return document.getElementById(id);
+}
+
+
+/* ==============================================
+   CREATION DU MODULE DANS LA FICHE OEUVRE
+   ============================================== */
+
+function padInstaller() {
+
+  if (padGet("paDimensionsModule")) {
+    return;
+  }
+
+  var info = document.querySelector(
+    "#antModal .modal-info"
+  );
+
+  if (!info) return;
+
+  var module = document.createElement("div");
+
+  module.id = "paDimensionsModule";
+  module.hidden = true;
+
+  module.innerHTML = `
+
+    <span class="pad-eyebrow">
+      PETER ANTS · À VOTRE ÉCHELLE
+    </span>
+
+    <h3 class="pad-title">
+      Les dimensions de l'œuvre
+    </h3>
+
+    <p class="pad-description">
+      Visualisez les proportions de cette création sur une table de référence.
+    </p>
+
+    <div class="pad-measures">
+
+      <div class="pad-measure">
+        <strong id="padLargeur">—</strong>
+        <small>Largeur · cm</small>
+      </div>
+
+      <div class="pad-measure">
+        <strong id="padProfondeur">—</strong>
+        <small>Profondeur · cm</small>
+      </div>
+
+      <div class="pad-measure">
+        <strong id="padHauteur">—</strong>
+        <small>Hauteur · cm</small>
+      </div>
+
+    </div>
+
+    
+
+    <div class="pad-visual">
+
+      <div id="padScene"></div>
+
+      <div class="pad-caption"
+           id="padCaption"></div>
+
+    </div>
+
+    <div id="padWeight"
+         class="pad-weight"
+         hidden></div>
+
+    <div class="pad-note">
+      Représentation indicative à échelle proportionnelle. La profondeur est indiquée séparément.
+    </div>
+
+  `;
+
+  info.appendChild(module);
+
+  var buttons = module.querySelectorAll(
+    "[data-pad-mode]"
+  );
+
+  for (var i = 0; i < buttons.length; i++) {
+
+    buttons[i].addEventListener(
+      "click",
+      function() {
+
+        PAD_STATE.mode =
+          this.getAttribute("data-pad-mode");
+
+        padDessiner();
+
+      }
+    );
+
+  }
+
+}
+
+
+/* ==============================================
+   OUTILS DE DESSIN SVG
+   ============================================== */
+
+function padSvg(content) {
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         viewBox="0 0 420 300"
+         role="img"
+         aria-label="Visualisation proportionnelle de l'œuvre">
+
+      <defs>
+
+        <linearGradient id="padGold"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f2d69f"/>
+          <stop offset="50%" stop-color="#c69443"/>
+          <stop offset="100%" stop-color="#765221"/>
+        </linearGradient>
+
+        <linearGradient id="padWood"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#604729"/>
+          <stop offset="50%" stop-color="#ab8653"/>
+          <stop offset="100%" stop-color="#604729"/>
+        </linearGradient>
+
+      </defs>
+
+      ${content}
+
+    </svg>
+  `;
+
+}
+
+function padTexte(x, y, texte, taille, couleur) {
+
+  return `
+    <text x="${x}"
+          y="${y}"
+          fill="${couleur || "#e2b86a"}"
+          font-size="${taille || 12}"
+          text-anchor="middle"
+          font-family="Arial,sans-serif">
+      ${texte}
+    </text>
+  `;
+
+}
+
+function padLigne(x1,y1,x2,y2,couleur) {
+
+  return `
+    <line x1="${x1}" y1="${y1}"
+          x2="${x2}" y2="${y2}"
+          stroke="${couleur || "#c69443"}"
+          stroke-width="1"/>
+  `;
+
+}
+
+function padHorizontal(x1,x2,y,texte) {
+
+  return padLigne(x1,y,x2,y)
+    + padLigne(x1,y-5,x1,y+5)
+    + padLigne(x2,y-5,x2,y+5)
+    + padTexte((x1+x2)/2,y+17,texte,12);
+
+}
+
+function padVertical(x,y1,y2,texte) {
+
+  var centre = (y1+y2)/2;
+
+  return padLigne(x,y1,x,y2)
+    + padLigne(x-5,y1,x+5,y1)
+    + padLigne(x-5,y2,x+5,y2)
+    + `
+      <text x="${x-9}" y="${centre}"
+            fill="#e2b86a"
+            font-size="12"
+            text-anchor="middle"
+            font-family="Arial,sans-serif"
+            transform="rotate(-90 ${x-9} ${centre})">
+        ${texte}
+      </text>
+    `;
+
+}
+
+
+/* ==============================================
+   MODE 1 — VOLUME EN 3D
+   ============================================== */
+
+/* Aperçu unique : fourmi sur une table à échelle commune. */
+function padFourmi(x,y,w,h) {
+  return `
+    <g id="padAntFallback" transform="translate(${x} ${y}) scale(${w/100} ${h/100})">
+      <defs>
+        <radialGradient id="paAntMetal" cx="30%" cy="20%" r="80%">
+          <stop offset="0" stop-color="#f9e3b1"/>
+          <stop offset=".36" stop-color="#cf9d50"/>
+          <stop offset=".72" stop-color="#815322"/>
+          <stop offset="1" stop-color="#402a15"/>
+        </radialGradient>
+      </defs>
+      <!-- Trois pattes de chaque côté, attachées au thorax. -->
+      <g fill="none" stroke="#67431e" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 49 L66 66 L86 84 L91 96"/>
+        <path d="M51 48 L47 68 L61 83 L67 96"/>
+        <path d="M46 49 L31 65 L11 79 L4 95"/>
+      </g>
+      <g fill="none" stroke="#cda05a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 50 L76 63 L78 83 L99 98"/>
+        <path d="M51 51 L54 75 L43 89 L34 99"/>
+        <path d="M45 51 L25 67 L22 84 L1 99"/>
+      </g>
+      <!-- Abdomen, pétiole, thorax et tête. -->
+      <ellipse cx="22" cy="39" rx="21" ry="17" transform="rotate(-15 22 39)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
+      <ellipse cx="42" cy="46" rx="7" ry="5" fill="url(#paAntMetal)"/>
+      <ellipse cx="52" cy="44" rx="12" ry="11" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
+      <ellipse cx="70" cy="35" rx="12" ry="13" transform="rotate(18 70 35)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
+      <ellipse cx="75" cy="31" rx="2.4" ry="3" fill="#17100a"/>
+      <!-- Deux antennes coudées. -->
+      <g fill="none" stroke="#d9b477" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 24 L76 12 L95 2"/>
+        <path d="M77 26 L87 17 L99 16"/>
+      </g>
+    </g>`;
+}
+function padInterieur(w,h,photo) {
+  var sol = 245;
+  var s = Math.min(290 / Math.max(120,w), 195/(75+h));
+  var mw = 120*s, mh = 75*s;
+  var mx = (420-mw)/2, my = sol-mh;
+  var ox = (420-w*s)/2, oy = my-h*s;
+  var content = `
+    <rect x="10" y="12" width="400" height="233" rx="6" fill="#28241e" opacity=".55"/>
+    <line x1="10" y1="${sol}" x2="410" y2="${sol}" stroke="#8a7658"/>
+    <ellipse cx="210" cy="${sol+1}" rx="${mw*.54}" ry="5" fill="#000" opacity=".28"/>
+    <rect x="${mx+6*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
+    <rect x="${mx+mw-11*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
+    <rect x="${mx+9*s}" y="${my+12*s}" width="${mw-18*s}" height="${3*s}" fill="#94734b"/>
+    <rect x="${mx}" y="${my}" width="${mw}" height="${4*s}" rx="1" fill="url(#padWood)" stroke="#ad8955" stroke-width=".6"/>
+    <ellipse cx="210" cy="${my}" rx="${Math.min(w*s*.46,mw*.48)}" ry="2.2" fill="#050505" opacity=".42"/>
+  `;
+  content += padFourmi(ox,oy,w*s,h*s);
+  content += `<image id="padPhotoOeuvre" x="${ox}" y="${oy}" width="${w*s}" height="${h*s}" preserveAspectRatio="xMidYMax meet"/>`;
+  content += padVertical(Math.max(18,ox-16),oy,my,padFormat(h)+" cm");
+  content += padHorizontal(ox,ox+w*s,Math.max(28,oy-13),padFormat(w)+" cm");
+  content += padTexte(210,18,"APERÇU SUR UNE TABLE",10,"#ad9a7f");
+  content += padTexte(210,sol+22,"Table de 120 × 75 cm",11,"#c6b89f");
+  padGet("padScene").innerHTML=padSvg(content);
+  if(photo){
+    try{
+      var url=new URL(String(photo).trim(),document.baseURI);
+      if(url.protocol==="https:" || url.protocol==="http:"){
+        var img=padGet("padPhotoOeuvre");
+        img.addEventListener("load",function(){
+          var fallback=padGet("padAntFallback");
+          if(fallback && img.isConnected) fallback.setAttribute("visibility","hidden");
+        },{once:true});
+        img.addEventListener("error",function(){
+          if(img.isConnected){img.removeAttribute("href");img.removeAttributeNS("http://www.w3.org/1999/xlink","href");}
+        },{once:true});
+        img.setAttribute("href",url.href);
+        img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",url.href);
+      }
+    }catch(error){console.warn("Peter Ants : photo dimensions invalide.",error);}
+  }
+  padGet("padCaption").textContent=w>120
+    ?"Attention : la création dépasse la largeur de la table."
+    :"Comparaison proportionnelle avec une table de 120 cm de large et 75 cm de haut.";
+}
+
+function padDessiner() {
+  var oeuvre=PAD_STATE.oeuvre;
+  if(!oeuvre || !oeuvre.dimensions) return;
+  var d=oeuvre.dimensions;
+  var largeur=padNombre(d.largeur);
+  var profondeur=padNombre(d.profondeur);
+  var hauteur=padNombre(d.hauteur);
+  if(!largeur || !profondeur || !hauteur) return;
+  padInterieur(largeur,hauteur,d.photo);
+}
+
+function padAfficher(oeuvre) {
+
+  padInstaller();
+
+  var module = padGet("paDimensionsModule");
+
+  if (!module) return;
+
+  module.hidden = true;
+
+  PAD_STATE.oeuvre = null;
+
+  if (!oeuvre || !oeuvre.dimensions) {
+    return;
+  }
+
+  var d = oeuvre.dimensions;
+
+  var largeur = padNombre(d.largeur);
+  var profondeur = padNombre(d.profondeur);
+  var hauteur = padNombre(d.hauteur);
+  var poids = padNombre(d.poids);
+
+  if (!largeur || !profondeur || !hauteur) {
+    return;
+  }
+
+  PAD_STATE.oeuvre = oeuvre;
+  PAD_STATE.mode = "interieur";
+
+  padGet("padLargeur").textContent =
+    padFormat(largeur);
+
+  padGet("padProfondeur").textContent =
+    padFormat(profondeur);
+
+  padGet("padHauteur").textContent =
+    padFormat(hauteur);
+
+  var weight = padGet("padWeight");
+
+  if (poids) {
+
+    weight.textContent =
+      "Poids de l'œuvre : " +
+      padFormat(poids) + " kg";
+
+    weight.hidden = false;
+
+  } else {
+
+    weight.textContent = "";
+    weight.hidden = true;
+
+  }
+
+  module.hidden = false;
+
+  padDessiner();
+
+}
+
+
+/* ==============================================
+   INTEGRATION AVEC LE SITE PETER ANTS EXISTANT
+   Compatible avec la version mobile actuelle
+   ============================================== */
+
+if (typeof paOuvrirOeuvre === "function") {
+
+  var PAD_OUVERTURE_ORIGINALE =
+    paOuvrirOeuvre;
+
+  paOuvrirOeuvre = function(id) {
+
+    var retour =
+      PAD_OUVERTURE_ORIGINALE.apply(
+        this,arguments
+      );
+
+    try {
+
+      if (typeof PA !== "undefined" && PA.byId) {
+
+        padAfficher(PA.byId[id]);
+
+      }
+
+    } catch(error) {
+
+      console.warn(
+        "Peter Ants — module dimensions :",
+        error
+      );
+
+    }
+
+    return retour;
+
+  };
+
+} else {
+
+  console.warn(
+    "Peter Ants : fonction d'ouverture introuvable."
+  );
+
+}
+
+padInstaller();
+
+})();
+
+</script>
+
+<!-- FIN DU MODULE DIMENSIONS PETER ANTS -->
 
 </body>
-
 </html>
+
+
+
+
+
