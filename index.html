@@ -3,2963 +3,2307 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Peter Ants - Créations artistiques de fourmis miniatures.">
-<title>Peter Ants | Créations de Fourmis</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101f31">
+<meta name="description" content="EGT Tahrati, entreprise d’électricité générale à Bron depuis 2003. Installation, rénovation, sécurité, climatisation et domotique.">
+<title>EGT Tahrati — Électricité générale & solutions techniques</title>
 
 <style>
-:root {
-  --black:#050505;
-  --panel:#11100d;
-  --gold:#c69443;
-  --gold-light:#e2b86a;
-  --gold-dark:#7c5524;
-  --cream:#e7dcc8;
-  --text:#c9bdab;
+:root{
+ --navy:#101f31;
+ --navy2:#192d43;
+ --ink:#17283b;
+ --muted:#566578;
+ --orange:#f5a13c;
+ --orange2:#ffb65c;
+ --paper:#f3f5f7;
+ --white:#fff;
+ --line:#dce3e9;
+ --radius:15px;
 }
 
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:#050505;
-  color:var(--text);
-  font-family:Montserrat,sans-serif;
-}
-body.locked { overflow:hidden; }
-a { color:inherit;text-decoration:none; }
-button,input,textarea,select { font:inherit; }
-button { cursor:pointer; }
-img { display:block;max-width:100%; }
-section { scroll-margin-top:100px; }
+*{box-sizing:border-box}
 
-header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:rgba(3,3,3,.95);
-  border-bottom:1px solid rgba(198,148,67,.25);
-  backdrop-filter:blur(12px);
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:95px;
 }
-.navbar {
-  width:min(1400px,94%);
-  min-height:90px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
+
+body{
+ margin:0;
+ color:var(--ink);
+ background:#fff;
+ font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.logo-main {
-  display:block;
-  font-family:"Cormorant Garamond",serif;
-  font-size:36px;
-  letter-spacing:5px;
-  color:var(--gold-light);
+
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+
+.wrap{
+ width:min(1180px,calc(100% - 48px));
+ margin:auto;
 }
-.logo-small {
-  font-family:"Cormorant Garamond",serif;
-  font-style:italic;
-  color:var(--gold);
-  letter-spacing:1px;
+
+.top{
+ background:#0b1725;
+ color:#d4dde7;
+ font-size:12px;
 }
-nav { display:flex;gap:30px; }
-nav a {
-  font-family:"Cormorant Garamond",serif;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:#d1b98d;
+
+.top .wrap{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ min-height:36px;
+ gap:12px;
 }
-nav a:hover { color:var(--gold-light); }
-.menu-toggle {
+
+.topright{display:flex;gap:25px}
+
+.header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+}
+
+.nav{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+ min-height:80px;
+}
+
+.brand{
+ display:flex;
+ gap:11px;
+ align-items:center;
+ line-height:1.15;
+ flex-shrink:0;
+}
+
+.mark{
+ width:45px;
+ height:45px;
+ background:var(--navy);
+ color:var(--orange);
+ border-radius:11px;
+ display:grid;
+ place-items:center;
+ position:relative;
+ overflow:hidden;
+ font-size:26px;
+}
+
+.mark img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:white;
+}
+
+.brand b{
+ font-size:21px;
+ letter-spacing:-.7px;
+}
+
+.brand small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1.4px;
+ margin-top:5px;
+}
+
+.links{
+ display:flex;
+ align-items:center;
+ gap:24px;
+ font-weight:650;
+ font-size:13px;
+}
+
+.links a:hover{color:#a75300}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ padding:13px 20px;
+ font-weight:750;
+ border:1px solid transparent;
+ border-radius:8px;
+ line-height:1.4;
+ text-align:center;
+ transition:background .15s,color .15s;
+}
+
+.primary{
+ background:var(--orange);
+ color:#152132;
+}
+
+.primary:hover{background:#ffc078}
+
+.darkbtn{
+ background:var(--navy);
+ color:white;
+}
+
+.outline{
+ border-color:#738294;
+ color:#fff;
+}
+
+.outline:hover{background:#ffffff15}
+
+.menubtn{
+ display:none;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:8px 13px;
+}
+
+/* ACCUEIL */
+
+.hero{
+ position:relative;
+ background:var(--navy);
+ color:white;
+ overflow:hidden;
+}
+
+.hero .wrap{
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ min-height:530px;
+ align-items:center;
+ gap:32px;
+}
+
+.hero-copy{
+ padding:65px 0;
+ max-width:620px;
+}
+
+.eyebrow{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ text-transform:uppercase;
+ letter-spacing:1.7px;
+ font-size:11px;
+ font-weight:800;
+ color:#a95a0a;
+ margin-bottom:15px;
+}
+
+.eyebrow:before{
+ content:"";
+ width:24px;
+ height:2px;
+ background:currentColor;
+}
+
+.hero .eyebrow,.dark .eyebrow{
+ color:var(--orange2);
+}
+
+h1{
+ font-size:clamp(39px,5vw,68px);
+ letter-spacing:-.055em;
+ line-height:1.04;
+ font-weight:800;
+ margin-bottom:22px;
+}
+
+h1 em{
+ font-style:normal;
+ color:var(--orange2);
+}
+
+.hero p{
+ color:#d1dce7;
+ font-size:17px;
+ max-width:530px;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:11px;
+ margin-top:28px;
+}
+
+.hero-art{
+ position:relative;
+ min-height:405px;
+ border:1px solid #3b5064;
+ border-radius:20px;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 70% 22%,#405975,#20374d 40%,#14263a);
+}
+
+.hero-art>svg{
+ position:absolute;
+ width:100%;
+ height:100%;
+ inset:0;
+}
+
+.hero-art img{
+ position:absolute;
+ inset:0;
+ height:100%;
+ width:100%;
+ object-fit:cover;
+}
+
+.hero-art:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#101f31b0,transparent 58%);
+ pointer-events:none;
+}
+
+.hero-tag{
+ position:absolute;
+ bottom:18px;
+ left:18px;
+ right:18px;
+ z-index:1;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:16px 18px;
+ border:1px solid #ffffff3d;
+ border-radius:10px;
+ background:#101f31e8;
+ color:white;
+}
+
+.hero-tag b{font-size:17px}
+
+.hero-tag small{
+ display:block;
+ color:#b9c9d8;
+ font-size:12px;
+}
+
+.hero-tag strong{
+ color:var(--orange2);
+ font-size:24px;
+}
+
+/* CHIFFRES CLES */
+
+.proof{
+ background:#fff;
+ border-bottom:1px solid var(--line);
+}
+
+.proof .wrap{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ padding:24px 0;
+}
+
+.proofitem{
+ padding:8px 20px;
+ border-right:1px solid var(--line);
+}
+
+.proofitem:first-child{padding-left:0}
+.proofitem:last-child{border:0}
+
+.proofitem b{
+ font-size:24px;
+ line-height:1.2;
+ display:block;
+ letter-spacing:-.7px;
+}
+
+.proofitem small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* SECTIONS */
+
+.section{padding:80px 0}
+.paper{background:var(--paper)}
+
+.heading{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:24px;
+ margin-bottom:30px;
+}
+
+.heading p{
+ max-width:420px;
+ color:var(--muted);
+ font-size:15px;
+}
+
+h2{
+ font-size:clamp(29px,4vw,47px);
+ line-height:1.13;
+ letter-spacing:-.04em;
+ font-weight:780;
+}
+
+h3{
+ font-size:19px;
+ line-height:1.3;
+ letter-spacing:-.3px;
+}
+
+/* PRESTATIONS */
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.service{
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ overflow:hidden;
+ background:#fff;
+ display:flex;
+ flex-direction:column;
+}
+
+.service-visual{
+ height:150px;
+ position:relative;
+ background:linear-gradient(125deg,#243d55,#101f31);
+ color:#a8bed1;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+}
+
+.service-visual:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(#ffffff0b 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+ background-size:25px 25px;
+}
+
+.service-visual>svg{
+ width:62px;
+ height:62px;
+ opacity:.8;
+}
+
+.service-visual img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.num{
+ position:absolute;
+ top:12px;
+ left:12px;
+ color:#fff;
+ background:#101f31df;
+ font-size:11px;
+ font-weight:800;
+ padding:5px 9px;
+ border-radius:5px;
+}
+
+.service-body{
+ padding:21px;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ align-items:start;
+}
+
+.service-body p,.team-body p{
+ color:var(--muted);
+ font-size:14px;
+ margin:9px 0 15px;
+}
+
+.more{
+ border:0;
+ background:none;
+ color:#9b4a00;
+ padding:0;
+ font-size:13px;
+ font-weight:800;
+ margin-top:auto;
+ text-align:left;
+}
+
+.more:hover{text-decoration:underline}
+
+.partnerline{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-top:30px;
+ color:#617081;
+ border-top:1px solid var(--line);
+ padding-top:25px;
+}
+
+.partnerline span{
+ font-size:11px;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ font-weight:700;
+}
+
+.partnerline b{
+ font-size:15px;
+ letter-spacing:.3px;
+}
+
+/* ENTREPRISE */
+
+.about{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.about-art{
+ position:relative;
+ min-height:335px;
+ border-radius:var(--radius);
+ background:var(--navy2);
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ color:#abc0d0;
+}
+
+.about-art>svg{
+ width:120px;
+ height:120px;
+}
+
+.about-art img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.about-copy p{
+ margin:17px 0;
+ color:var(--muted);
+}
+
+.checks{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ list-style:none;
+ padding:0;
+ margin:20px 0;
+}
+
+.checks li{
+ font-size:14px;
+ font-weight:650;
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
+.checks li:before{
+ content:"✓";
+ color:#905000;
+ background:#fff0d9;
+ border-radius:50%;
+ width:24px;
+ height:24px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+}
+
+/* EQUIPE */
+
+.team{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+
+.team-card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ overflow:hidden;
+}
+
+.portrait{
+ height:164px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#e5ebf1,#c8d4e0);
+ color:#536e86;
+ overflow:hidden;
+}
+
+.portrait svg{
+ width:110px;
+ height:110px;
+}
+
+.portrait img{
+ position:absolute;
+ inset:0;
+ height:100%;
+ width:100%;
+ object-fit:contain;
+ background:#e5ebf1;
+}
+
+.team-body{padding:18px}
+
+.role{
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.2px;
+ text-transform:uppercase;
+ color:#9b4a00;
+ margin-bottom:7px;
+ display:block;
+}
+
+.team-body p{margin-bottom:0}
+
+/* METHODE */
+
+.dark{
+ background:var(--navy);
+ color:white;
+}
+
+.dark .heading p{color:#bdcad8}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px;
+}
+
+.step{
+ padding:22px;
+ border:1px solid #3b4e62;
+ border-radius:12px;
+ background:#ffffff05;
+}
+
+.step strong{
+ color:var(--orange2);
+ font-size:29px;
+ display:block;
+ margin-bottom:17px;
+}
+
+.step p{
+ font-size:14px;
+ color:#bdcad8;
+ margin-top:10px;
+}
+
+/* AVIS */
+
+.reviews{
+ display:grid;
+ grid-template-columns:1fr auto;
+ align-items:center;
+ gap:25px;
+ padding:30px 34px;
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+}
+
+.reviews p{
+ color:var(--muted);
+ margin-top:8px;
+}
+
+.google{
+ font-size:23px;
+ letter-spacing:3px;
+ color:#a95b0c;
+}
+
+/* CONTACT */
+
+.contact-grid{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:36px;
+ align-items:start;
+}
+
+.contact-copy p{
+ margin:16px 0 26px;
+ color:var(--muted);
+}
+
+.contact-list{
+ display:grid;
+ gap:13px;
+}
+
+.contact-link{
+ background:white;
+ border:1px solid var(--line);
+ padding:14px 16px;
+ border-radius:9px;
+ display:flex;
+ gap:14px;
+ align-items:center;
+}
+
+.contact-link svg{
+ width:24px;
+ height:24px;
+ flex-shrink:0;
+ color:#9b4a00;
+}
+
+.contact-link small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.contact-link b{
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.form{
+ background:#fff;
+ border:1px solid var(--line);
+ padding:28px;
+ border-radius:var(--radius);
+}
+
+.form h3{margin-bottom:18px}
+
+.fields{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.field{
+ display:grid;
+ gap:5px;
+}
+
+.full{grid-column:1/-1}
+
+label{
+ font-weight:700;
+ font-size:12px;
+}
+
+input,textarea,select{
+ width:100%;
+ min-width:0;
+ border:1px solid #cbd4de;
+ background:#fafbfc;
+ color:var(--ink);
+ border-radius:7px;
+ padding:11px;
+}
+
+textarea{
+ min-height:104px;
+ resize:vertical;
+}
+
+.notice{
+ font-size:11px;
+ color:var(--muted);
+ margin:14px 0;
+}
+
+.form .btn{width:100%}
+
+.recruit{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:start;
+}
+
+.recruit p{
+ color:var(--muted);
+ margin:15px 0;
+}
+
+/* PIED DE PAGE */
+
+.footer{
+ background:#0b1725;
+ color:#c5d0dc;
+ padding:38px 0 22px;
+}
+
+.footgrid{
+ display:grid;
+ grid-template-columns:1.3fr 1fr 1fr;
+ gap:25px;
+}
+
+.footer .brand b{color:#fff}
+.footer .brand small{color:#b4c3d2}
+.footer p,.footer a{font-size:13px}
+
+.footer h3{
+ font-size:15px;
+ color:white;
+ margin-bottom:12px;
+}
+
+.footlinks{
+ display:grid;
+ gap:6px;
+ justify-items:start;
+}
+
+.footbottom{
+ border-top:1px solid #304153;
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ padding-top:18px;
+ margin-top:28px;
+ font-size:11px;
+}
+
+.footer button{
+ border:0;
+ background:none;
+ color:inherit;
+ padding:0;
+ text-decoration:underline;
+ font-size:inherit;
+}
+
+.mobile-call{display:none}
+
+/* FENETRES INTERACTIVES */
+
+.dialog{
+ width:min(600px,calc(100% - 30px));
+ border:0;
+ border-radius:16px;
+ padding:30px;
+ color:var(--ink);
+ box-shadow:0 12px 55px #0005;
+}
+
+.dialog::backdrop{
+ background:#0b1725b8;
+}
+
+.close{
+ float:right;
+ border:1px solid var(--line);
+ background:#fff;
+ border-radius:8px;
+ width:36px;
+ height:36px;
+ font-size:22px;
+ line-height:1;
+}
+
+.dialog h2{
+ font-size:30px;
+ margin:14px 40px 12px 0;
+}
+
+.dialog p{
+ margin:10px 0;
+ color:var(--muted);
+}
+
+.dialog ul{
+ padding-left:21px;
+ margin:14px 0 22px;
+}
+
+.dialog li{margin:6px 0}
+
+.hidden{display:none!important}
+
+.svg-defs{
+ position:absolute;
+ width:0;
+ height:0;
+ overflow:hidden;
+}
+
+.ic{
+ width:24px;
+ height:24px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.7;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+ outline:3px solid #e98620;
+ outline-offset:3px;
+}
+
+/* TABLETTES */
+
+@media(max-width:950px){
+ .links{gap:14px;font-size:12px}
+ .nav{gap:12px}
+ .nav>.btn{padding:11px}
+ .team{grid-template-columns:repeat(2,1fr)}
+ .hero .wrap{min-height:460px;gap:20px}
+ .hero-art{min-height:340px}
+ .steps{grid-template-columns:repeat(2,1fr)}
+}
+
+/* TELEPHONES */
+
+@media(max-width:760px){
+
+ .wrap{width:calc(100% - 32px)}
+ .top .wrap{min-height:31px}
+ .topright a:first-child{display:none}
+ .topright{gap:0}
+ .nav{min-height:65px}
+ .nav>.btn{display:none}
+ .menubtn{display:block}
+
+ .links{
   display:none;
-  border:0;
-  background:none;
-  color:var(--gold-light);
-  font-size:28px;
-}
-
-.hero {
-  display:grid;
-  grid-template-columns:45% 55%;
-  min-height:calc(100vh - 90px);
-}
-.hero-text {
-  padding:80px 8%;
-  display:flex;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:14px 20px;
   flex-direction:column;
-  justify-content:center;
-}
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-family:"Cormorant Garamond",serif;
-}
-.hero h1 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(65px,7vw,115px);
-  line-height:.9;
-  font-weight:500;
-  letter-spacing:5px;
-  margin:24px 0;
-}
-.hero h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:#dab471;
-  letter-spacing:5px;
-  font-weight:400;
-}
-.hero p { line-height:2;max-width:570px; }
-.hero-image {
-  min-height:600px;
-  background:#111;
-  position:relative;
-  overflow:hidden;
-}
-.hero-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-}
-.hero-image::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(to right,#050505,transparent 35%);
-  pointer-events:none;
-}
+  align-items:stretch;
+  gap:0;
+ }
 
-.gold-button {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  min-height:54px;
-  padding:12px 28px;
-  margin-top:28px;
-  width:fit-content;
-  border:1px solid var(--gold-dark);
-  background:transparent;
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:18px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.gold-button:hover {
-  background:var(--gold);
-  color:#050505;
-}
+ .links.open{display:flex}
+ .links a{padding:11px 6px;font-size:14px}
+ .hero .wrap{grid-template-columns:1fr;gap:0}
+ .hero-copy{padding:44px 0 27px}
+ .hero p{font-size:15px}
 
-.container {
-  width:min(1400px,92%);
-  margin:auto;
-  padding:90px 0;
-}
-.heading { text-align:center;margin-bottom:55px; }
-.heading small {
-  color:#9a753c;
-  letter-spacing:5px;
-  text-transform:uppercase;
-}
-.heading h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(42px,5vw,65px);
-  font-weight:400;
-  letter-spacing:4px;
-  margin:12px 0;
-}
-.heading p {
-  max-width:680px;
-  margin:20px auto;
-  line-height:1.9;
-  color:#988b79;
-}
+ .hero-art{
+  min-height:275px;
+  margin-bottom:25px;
+ }
 
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:20px;
-}
-.art-card {
-  border:1px solid rgba(198,148,67,.55);
-  background:linear-gradient(145deg,#16130e,#070706);
-  overflow:hidden;
-  cursor:pointer;
-  transition:transform .3s,border-color .3s;
-}
-.art-card:hover {
-  transform:translateY(-6px);
-  border-color:var(--gold-light);
-}
-.art-image {
-  height:390px;
-  position:relative;
-  background:#100e0a;
-}
-.art-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.art-number {
-  position:absolute;
-  top:15px;
-  left:15px;
+ .hero-tag{padding:12px}
+ .hero-tag b{font-size:14px}
+
+ .proof .wrap{
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:15px 0;
+ }
+
+ .proofitem{padding:8px 10px}
+ .proofitem:nth-child(2){border:0}
+ .proofitem:nth-child(3){padding-left:0}
+ .proofitem b{font-size:21px}
+
+ .section{padding:52px 0}
+ .heading{display:block;margin-bottom:22px}
+ .heading p{margin-top:10px}
+ .cards{grid-template-columns:repeat(2,1fr);gap:12px}
+ .service-visual{height:115px}
+ .service-body{padding:14px}
+ .service-body h3,.team-body h3{font-size:17px}
+ .service-body p,.team-body p{font-size:13px}
+
+ .about,.contact-grid,.recruit{
+  grid-template-columns:1fr;
+  gap:24px;
+ }
+
+ .about-art{min-height:235px}
+ .portrait{height:145px}
+ .team-body{padding:14px}
+ .reviews{grid-template-columns:1fr;padding:20px}
+ .reviews .btn{justify-self:start}
+ .form{padding:20px}
+ .footgrid{grid-template-columns:1fr 1fr}
+ .footgrid>div:first-child{grid-column:1/-1}
+
+ .mobile-call{
+  display:flex;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:90;
+  background:#fff;
+  padding:9px 12px max(9px,env(safe-area-inset-bottom));
+  gap:8px;
+  border-top:1px solid var(--line);
+ }
+
+ .mobile-call a{
+  flex:1;
+  font-size:13px;
   padding:10px;
-  background:#050505c9;
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-}
-.art-info {
-  padding:25px 15px;
-  text-align:center;
-}
-.art-info h3 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:27px;
-  font-weight:500;
-  margin:0;
-}
-.art-subtitle {
-  color:#8c795d;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:11px;
-  margin:10px 0;
-}
-.price {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:26px;
-  margin-top:18px;
-}
-.discover {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-top:14px;
+ }
+
+ .footer{padding-bottom:85px}
 }
 
-.story {
-  background:#080807;
-  border-block:1px solid rgba(198,148,67,.15);
-}
-.story-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:70px;
-  align-items:center;
-}
-.story-image {
-  border:1px solid var(--gold-dark);
-  padding:14px;
-}
-.story-image img {
-  width:100%;
-  max-height:570px;
-  object-fit:contain;
-}
-.story-text small {
-  color:var(--gold);
-  letter-spacing:4px;
-}
-.story-text h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(38px,5vw,55px);
-  font-weight:400;
-}
-.story-text p { line-height:2; }
-
-.custom-box {
-  min-height:400px;
-  border:1px solid var(--gold-dark);
-  padding:65px;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),
-    url("naissance.jpg") center/cover;
-}
-.custom-content { max-width:650px; }
-.custom-content h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:48px;
-  font-weight:400;
-}
-.custom-content p { line-height:2; }
-
-.contact { text-align:center; }
-.contact h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:48px;
-  font-weight:400;
-}
-.contact p { line-height:1.9; }
-
-footer {
-  padding:55px 5% 25px;
-  border-top:1px solid var(--gold-dark);
-  background:#030303;
-}
-.footer-grid {
-  max-width:1400px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
-  gap:50px;
-}
-.footer-logo {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:32px;
-  letter-spacing:4px;
-}
-.footer-links { display:grid;gap:12px; }
-footer h4 {
-  color:var(--gold);
-  font-family:"Cormorant Garamond",serif;
-  letter-spacing:2px;
-}
-.socials { display:flex;gap:12px;flex-wrap:wrap; }
-.socials a {
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-  padding:12px;
-}
-.copyright {
-  text-align:center;
-  border-top:1px solid #302515;
-  padding-top:22px;
-  margin-top:45px;
-  font-size:12px;
+@media(max-width:380px){
+ .wrap{width:calc(100% - 24px)}
+ .cards,.team,.fields{grid-template-columns:1fr}
+ .top .wrap{font-size:10px}
+ .checks{grid-template-columns:1fr}
+ .steps{gap:9px}
+ .step{padding:14px}
 }
 
-/* MODALE OEUVRE */
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:3000;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#000e;
-}
-.modal.active { display:flex; }
-.modal-content {
-  width:min(1100px,100%);
-  max-height:90vh;
-  overflow:auto;
-  display:grid;
-  grid-template-columns:48% 52%;
-  border:1px solid var(--gold-dark);
-  background:#0b0a08;
-}
-.modal-media {
-  min-height:550px;
-  background:#000;
-}
-.modal-media img,
-.modal-media iframe {
-  width:100%;
-  height:100%;
-  min-height:550px;
-  object-fit:contain;
-  border:0;
-}
-.modal-info { padding:45px;position:relative; }
-.modal-info h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:50px;
-  font-weight:400;
-}
-.modal-info h3 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold);
-  font-size:24px;
-  font-weight:400;
-}
-.modal-info p { line-height:1.9;white-space:pre-line; }
-.modal-section {
-  margin-top:22px;
-  padding-top:18px;
-  border-top:1px solid #5c4528;
-}
-.close-modal {
-  position:absolute;
-  right:18px;
-  top:18px;
-  background:none;
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-  padding:8px 14px;
-  font-size:24px;
-}
-
-/* FORMULAIRE */
-#commandeModal {
-  position:fixed;
-  inset:0;
-  z-index:5000;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  background:#000e;
-  padding:15px;
-}
-#commandeModal.active { display:flex; }
-.commande-panel {
-  position:relative;
-  width:min(760px,100%);
-  max-height:94vh;
-  overflow:auto;
-  padding:40px;
-  background:linear-gradient(145deg,#15120d,#050505);
-  border:1px solid var(--gold);
-}
-.commande-panel h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:45px;
-  font-weight:400;
-  margin:10px 0 20px;
-}
-.commande-panel p { line-height:1.9;font-size:14px; }
-.commande-close {
-  position:absolute;
-  right:14px;
-  top:14px;
-  background:none;
-  color:var(--gold-light);
-  border:1px solid var(--gold-dark);
-  padding:7px 13px;
-  font-size:24px;
-}
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:25px;
-}
-.field { display:grid;gap:8px;min-width:0; }
-.field.full { grid-column:1/-1; }
-.field label { color:var(--gold-light);font-size:12px; }
-.field input,.field textarea,.field select {
-  width:100%;
-  padding:13px;
-  min-height:46px;
-  border:1px solid #73532c;
-  background:#0b0a08;
-  color:var(--cream);
-  font-size:15px;
-}
-.field textarea { min-height:110px;resize:vertical; }
-.form-note {
-  padding:20px;
-  margin:22px 0;
-  border:1px solid #73532c;
-  line-height:1.9;
-  font-size:13px;
-}
-.consent {
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  font-size:12px;
-  line-height:1.8;
-  margin-bottom:20px;
-}
-.submit {
-  width:100%;
-  padding:16px;
-  background:var(--gold);
-  color:#050505;
-  border:0;
-  font-weight:600;
-}
-.submit:disabled { opacity:.55; }
-#commandeStatus {
-  margin-top:18px;
-  line-height:1.8;
-  font-size:13px;
-  white-space:pre-line;
-}
-#photoPreview {
-  display:none;
-  max-height:230px;
-  object-fit:contain;
-  margin-top:10px;
-}
-
-@media(max-width:1100px) {
-  .gallery { grid-template-columns:repeat(2,1fr); }
-  .hero { grid-template-columns:1fr; }
-  .hero-image { min-height:450px;height:55vh; }
-  .story-layout { grid-template-columns:1fr; }
-  .modal-content { grid-template-columns:1fr; }
-  .modal-media,.modal-media img,.modal-media iframe {
-    min-height:350px;
-    max-height:450px;
-  }
-}
-@media(max-width:850px) {
-  .navbar { min-height:75px; }
-  .menu-toggle { display:block; }
-  nav {
-    display:none;
-    position:absolute;
-    top:75px;
-    left:0;
-    right:0;
-    padding:25px;
-    background:#080807;
-    flex-direction:column;
-  }
-  nav.active { display:flex; }
-  .footer-grid { grid-template-columns:1fr; }
-}
-@media(max-width:620px) {
-  .gallery { grid-template-columns:1fr; }
-  .art-image { height:430px; }
-  .hero-text { padding:65px 6%; }
-  .hero-image { height:360px;min-height:360px; }
-  .container { padding:65px 0; }
-  .custom-box { padding:30px; }
-  .custom-content h2 { font-size:36px; }
-  .modal-info { padding:45px 22px 25px; }
-  .modal-info h2 { font-size:38px; }
-  .commande-panel { padding:55px 20px 25px; }
-  .form-grid { grid-template-columns:1fr; }
-  .field.full { grid-column:auto; }
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="navbar">
-    <a href="#accueil">
-      <span class="logo-main">PETER ANTS</span>
-      <span class="logo-small">Créations de Fourmis</span>
-    </a>
+<!-- ICONES SVG INTEGREES -->
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false">☰</button>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
 
-    <nav id="navigation">
-      <a href="#accueil">Accueil</a>
-      <a href="#collection">Collection</a>
-      <a href="#apropos">À propos</a>
-      <a href="#sur-mesure">Sur mesure</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<symbol id="bolt" viewBox="0 0 24 24">
+ <path d="M13 2 4 14h7l-1 8 10-13h-7z"/>
+</symbol>
+
+<symbol id="shield" viewBox="0 0 24 24">
+ <path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
+ <path d="m9 12 2 2 4-5"/>
+</symbol>
+
+<symbol id="network" viewBox="0 0 24 24">
+ <rect x="9" y="2" width="6" height="5" rx="1"/>
+ <rect x="2" y="17" width="6" height="5" rx="1"/>
+ <rect x="16" y="17" width="6" height="5" rx="1"/>
+ <path d="M12 7v5M5 17v-5h14v5"/>
+</symbol>
+
+<symbol id="air" viewBox="0 0 24 24">
+ <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>
+</symbol>
+
+<symbol id="gate" viewBox="0 0 24 24">
+ <path d="M3 21V4h3v17M18 21V4h3v17M6 8h12M6 18h12M10 8v10m4-10v10"/>
+</symbol>
+
+<symbol id="house" viewBox="0 0 24 24">
+ <path d="m2 11 10-8 10 8M5 10v11h14V10M10 21v-6h4v6"/>
+ <path d="M9 10a5 5 0 0 1 6 0m-4 2h2"/>
+</symbol>
+
+<symbol id="phone" viewBox="0 0 24 24">
+ <path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-3 2C10 20 4 14 3 6c0-2 0-3 2-3Z"/>
+</symbol>
+
+<symbol id="mail" viewBox="0 0 24 24">
+ <rect x="3" y="5" width="18" height="14" rx="2"/>
+ <path d="m3 7 9 6 9-6"/>
+</symbol>
+
+<symbol id="pin" viewBox="0 0 24 24">
+ <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+ <circle cx="12" cy="10" r="2.5"/>
+</symbol>
+
+<symbol id="truck" viewBox="0 0 24 24">
+ <path d="M2 5h13v13H2zM15 10h4l3 4v4h-7"/>
+ <circle cx="6" cy="19" r="2"/>
+ <circle cx="18" cy="19" r="2"/>
+</symbol>
+
+<symbol id="worker" viewBox="0 0 120 120">
+
+ <path fill="#d5e0e9" stroke="#536e86" stroke-width="2"
+ d="M15 115v-13c0-13 13-25 30-28l15 13 15-13c17 3 30 15 30 28v13z"/>
+
+ <path fill="#8098ac"
+ d="M33 87l9-10 8 13-3 25H32zm54 0-9-10-8 13 3 25h15z"/>
+
+ <path fill="#f2bd89" stroke="#536e86" stroke-width="2"
+ d="M42 56h36v23L60 90 42 79z"/>
+
+ <path fill="#e6b38b" stroke="#536e86" stroke-width="2"
+ d="M35 42c0-17 11-27 25-27s25 10 25 27v14c0 13-12 24-25 24S35 69 35 56z"/>
+
+ <path fill="#f5a13c" stroke="#536e86" stroke-width="2"
+ d="M32 43c0-17 11-29 28-29s28 12 28 29h5v7H27v-7z"/>
+
+ <path fill="none" stroke="#536e86" stroke-width="2"
+ d="M55 15v20m10-20v20"/>
+
+</symbol>
+
+<symbol id="manager" viewBox="0 0 120 120">
+
+ <path fill="#263e55"
+ d="M14 115v-15c0-15 18-25 32-28l14 13 14-13c14 3 32 13 32 28v15z"/>
+
+ <path fill="#f3f5f7"
+ d="m43 74 17 11 17-11-8 41H51z"/>
+
+ <path fill="#f5a13c"
+ d="m60 86 5 6-3 23h-4l-3-23z"/>
+
+ <path fill="#e6b38b" stroke="#536e86" stroke-width="2"
+ d="M35 42c0-19 10-29 25-29s25 10 25 29v14c0 13-12 24-25 24S35 69 35 56z"/>
+
+ <path fill="#263e55"
+ d="M34 43V31c0-13 11-23 27-23 14 0 26 9 26 23v12l-7-10c-16 0-25-5-32-10l-7 19z"/>
+
+</symbol>
+
+</defs>
+</svg>
+
+<!-- BARRE SUPERIEURE -->
+
+<div class="top">
+ <div class="wrap">
+  <span>BRON · MÉTROPOLE LYONNAISE</span>
+  <div class="topright">
+   <a href="mailto:contact@egt-tahrati.fr">contact@egt-tahrati.fr</a>
+   <a href="tel:+33472378357">04 72 37 83 57</a>
   </div>
+ </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<header class="header">
+<div class="wrap nav">
+
+ <a href="#accueil" class="brand">
+  <span class="mark">
+   <svg class="ic"><use href="#bolt"/></svg>
+   <img src="logo-egt.png" alt="Logo EGT" onerror="this.style.display='none'">
+  </span>
+  <span>
+   <b>EGT Tahrati</b>
+   <small>ÉLECTRICITÉ GÉNÉRALE</small>
+  </span>
+ </a>
+
+ <button type="button" class="menubtn"
+ aria-expanded="false" aria-controls="navlinks">
+ Menu ☰
+ </button>
+
+ <nav class="links" id="navlinks">
+  <a href="#accueil">Accueil</a>
+  <a href="#services">Expertises</a>
+  <a href="#entreprise">Entreprise</a>
+  <a href="#equipe">Équipe</a>
+  <a href="#avis">Avis</a>
+  <a href="#recrutement">Recrutement</a>
+  <a href="#contact">Contact</a>
+ </nav>
+
+ <a href="#contact" class="btn primary">
+ Demander un devis →
+ </a>
+
+</div>
 </header>
 
 <main>
 
+<!-- ACCUEIL -->
+
 <section class="hero" id="accueil">
-  <div class="hero-text">
-    <span class="eyebrow" id="heroLabel">CRÉATIONS ARTISTIQUES</span>
-    <h1 id="heroTitre">PETER<br>ANTS</h1>
-    <h2 id="heroSousTitre">L'ART EN MINUSCULE</h2>
-    <p id="heroDescription">
-      Des fourmis sculptées et mises en scène dans des
-      univers miniatures inspirés de notre quotidien.
+<div class="wrap">
+
+ <div class="hero-copy">
+
+  <span class="eyebrow">
+   Votre partenaire technique depuis 2003
+  </span>
+
+  <h1>
+   L’énergie de vos <em>projets.</em><br>
+   La maîtrise du métier.
+  </h1>
+
+  <p>
+   Électricité générale, sécurité et solutions techniques à Bron.
+   EGT Tahrati accompagne particuliers, professionnels et
+   gestionnaires immobiliers avec une approche de terrain.
+  </p>
+
+  <div class="actions">
+
+   <a class="btn primary" href="#contact">
+    Parlons de votre projet →
+   </a>
+
+   <a class="btn outline" href="tel:+33472378357">
+    <svg class="ic"><use href="#phone"/></svg>
+    Appeler EGT
+   </a>
+
+  </div>
+ </div>
+
+ <div class="hero-art">
+
+ <svg viewBox="0 0 520 420" aria-hidden="true">
+
+  <defs>
+   <pattern id="grid" width="30" height="30"
+   patternUnits="userSpaceOnUse">
+    <path d="M30 0H0V30" fill="none"
+    stroke="#ffffff" stroke-opacity=".07"/>
+   </pattern>
+  </defs>
+
+  <rect width="520" height="420" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#7f9cb6" stroke-width="1.5" opacity=".55">
+   <path d="M0 70h120l35 35h110l40-40h215M0 120h82l45 45h70m240 30h83M0 280h100l40-40h80m80 80h80l40-40h100"/>
+   <circle cx="120" cy="70" r="5"/>
+   <circle cx="305" cy="65" r="5"/>
+   <circle cx="100" cy="280" r="5"/>
+  </g>
+
+  <g transform="translate(164 36)">
+
+   <rect width="214" height="330" rx="18"
+   fill="#101f31" stroke="#a4b9ca" stroke-width="2"/>
+
+   <rect x="14" y="17" width="186" height="296"
+   rx="10" fill="#354d63"/>
+
+   <g fill="#dbe5ed">
+    <rect x="28" y="38" width="158" height="53" rx="5"/>
+    <rect x="28" y="108" width="158" height="53" rx="5"/>
+    <rect x="28" y="178" width="158" height="53" rx="5"/>
+   </g>
+
+   <g fill="#263c52">
+    <path d="M36 49h17v24H36zm28 0h17v24H64zm28 0h17v24H92zm28 0h17v24h-17zm28 0h17v24h-17z"/>
+    <path d="M36 119h17v24H36zm28 0h17v24H64zm28 0h17v24H92zm28 0h17v24h-17zm28 0h17v24h-17z"/>
+    <path d="M36 189h17v24H36zm28 0h17v24H64zm28 0h17v24H92zm28 0h17v24h-17zm28 0h17v24h-17z"/>
+   </g>
+
+   <g fill="#f5a13c">
+    <rect x="37" y="52" width="15" height="7" rx="2"/>
+    <rect x="93" y="122" width="15" height="7" rx="2"/>
+    <rect x="149" y="192" width="15" height="7" rx="2"/>
+   </g>
+
+   <g fill="none" stroke-width="3">
+    <path d="M48 91v8h124v9M60 161v8h105v9M43 231v42h132" stroke="#f5a13c"/>
+    <path d="M72 91v12h82v5M78 161v12h61v5M67 231v30h108" stroke="#6ab1e0"/>
+   </g>
+
+  </g>
+
+  <circle cx="408" cy="98" r="36" fill="#f5a13c"/>
+  <path d="m410 75-20 27h17l-3 20 22-29h-18z" fill="#101f31"/>
+
+ </svg>
+
+ <img
+ src="acceuil-egt-premium.jpg"
+ alt="Présentation de l’activité EGT Tahrati"
+ fetchpriority="high"
+ onerror="this.style.display='none'">
+
+ <div class="hero-tag">
+  <div>
+   <b>Des solutions de terrain</b>
+   <small>Installation · rénovation · maintenance</small>
+  </div>
+  <strong>EGT</strong>
+ </div>
+
+ </div>
+</div>
+</section>
+
+<!-- CHIFFRES CLES -->
+
+<div class="proof">
+<div class="wrap">
+
+ <div class="proofitem">
+  <b>Depuis 2003</b>
+  <small>Une entreprise de proximité</small>
+ </div>
+
+ <div class="proofitem">
+  <b>20+ ans</b>
+  <small>D’expérience de terrain</small>
+ </div>
+
+ <div class="proofitem">
+  <b>6 expertises</b>
+  <small>Pour vos installations</small>
+ </div>
+
+ <div class="proofitem">
+  <b>Bron & Lyon</b>
+  <small>Particuliers et professionnels</small>
+ </div>
+
+</div>
+</div>
+
+<!-- PRESTATIONS -->
+
+<section class="section paper" id="services">
+<div class="wrap">
+
+ <div class="heading">
+
+  <div>
+   <span class="eyebrow">Nos domaines d’intervention</span>
+   <h2>Un métier. Six expertises.</h2>
+  </div>
+
+  <p>
+   Des installations adaptées à votre bâtiment,
+   à vos équipements et à vos besoins du quotidien.
+  </p>
+
+ </div>
+
+ <div class="cards" id="serviceCards"></div>
+
+ <noscript>
+  Électricité générale, contrôle d’accès, réseaux informatiques,
+  climatisation, automatismes et domotique.
+  Contactez-nous pour en savoir plus.
+ </noscript>
+
+ <div class="partnerline">
+  <span>Marques présentées par EGT</span>
+  <b>HAGER</b>
+  <b>LEGRAND</b>
+  <b>SCHNEIDER ELECTRIC</b>
+  <b>ATLANTIC</b>
+  <b>BFT</b>
+  <b>ACOVA</b>
+ </div>
+
+</div>
+</section>
+
+<!-- ENTREPRISE -->
+
+<section class="section" id="entreprise">
+<div class="wrap about">
+
+ <div class="about-art">
+
+  <svg class="ic"><use href="#truck"/></svg>
+
+  <img src="vehicule-egt.jpg"
+  alt="Véhicule professionnel EGT Tahrati"
+  loading="lazy"
+  onerror="this.style.display='none'">
+
+ </div>
+
+ <div class="about-copy">
+
+  <span class="eyebrow">Une entreprise locale</span>
+
+  <h2>Le savoir-faire au service de vos installations.</h2>
+
+  <p>
+   Implantée à Bron depuis 2003, EGT Tahrati intervient
+   auprès des particuliers, entreprises, régies et bailleurs
+   sociaux pour leurs besoins électriques et techniques.
+  </p>
+
+  <p>
+   Notre démarche : comprendre votre projet, proposer une
+   solution adaptée et réaliser les travaux avec soin.
+  </p>
+
+  <ul class="checks">
+   <li>Qualité de réalisation</li>
+   <li>Écoute et proximité</li>
+   <li>Attention à la sécurité</li>
+   <li>Suivi des interventions</li>
+  </ul>
+
+  <a href="#contact" class="btn darkbtn">
+   Échanger avec nous →
+  </a>
+
+ </div>
+
+</div>
+</section>
+
+<!-- EQUIPE PROFESSIONNELLE -->
+
+<section class="section paper" id="equipe">
+<div class="wrap">
+
+ <div class="heading">
+
+  <div>
+   <span class="eyebrow">L’humain au cœur du métier</span>
+   <h2>Des profils complémentaires.</h2>
+  </div>
+
+  <p>
+   Découvrez les métiers qui contribuent à la préparation,
+   à la réalisation et au suivi de vos projets.
+  </p>
+
+ </div>
+
+ <div class="team">
+
+  <!-- DIRECTION -->
+
+  <article class="team-card">
+
+   <div class="portrait">
+    <svg aria-hidden="true"><use href="#manager"/></svg>
+
+    <img src="monsieur-tahrati.jpg"
+    alt="Portrait de Monsieur Tahrati"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   </div>
+
+   <div class="team-body">
+    <span class="role">Direction</span>
+    <h3>M. Tahrati</h3>
+
+    <p>
+     Gérant de l’entreprise, il assure la coordination
+     des projets, la relation client et le suivi de
+     la qualité des interventions.
     </p>
-    <a class="gold-button" href="#collection">
-      Découvrir la collection
-    </a>
-  </div>
+   </div>
 
-  <div class="hero-image">
-    <img id="heroImage" src="guide.jpg"
-         alt="Création artistique Peter Ants">
-  </div>
-</section>
+  </article>
 
-<section id="collection">
-  <div class="container">
-    <div class="heading">
-      <small>Galerie artistique</small>
-      <h2 id="collectionTitre">LES CRÉATIONS</h2>
-      <p id="collectionDescription">
-        Entrez dans l'univers de Peter Ants.
-        Cliquez sur une œuvre pour découvrir son histoire.
-      </p>
-    </div>
+  <!-- ELECTRICIEN -->
 
-    <div class="gallery" id="paGallery">
-      <p>Chargement des créations...</p>
-    </div>
-  </div>
-</section>
+  <article class="team-card">
 
-<section class="story" id="apropos">
-  <div class="container story-layout">
-    <div class="story-image">
-      <img id="aproposImage" src="tank.jpg"
-           alt="L'univers Peter Ants">
-    </div>
+   <div class="portrait">
+    <svg aria-hidden="true"><use href="#worker"/></svg>
 
-    <div class="story-text">
-      <small>L'UNIVERS PETER ANTS</small>
-      <h2 id="aproposTitre">
-        Des petites fourmis. De grandes histoires.
-      </h2>
-      <p id="aproposP1"></p>
-      <p id="aproposP2"></p>
-      <p id="aproposP3"></p>
-    </div>
-  </div>
-</section>
+    <img src="equipe-electricien.jpg"
+    alt="Illustration du métier d’électricien"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   </div>
 
-<section id="sur-mesure">
-  <div class="container">
-    <div class="custom-box" id="customBox">
-      <div class="custom-content">
-        <h2 id="surMesureTitre">
-          Une création unique pour vous
-        </h2>
-        <p id="surMesureDescription">
-          Peter Ants imagine des scènes de fourmis
-          personnalisées autour de votre univers.
-        </p>
-        <button class="gold-button" type="button"
-                id="ouvrirCommande">
-          Commander sur mesure
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
+   <div class="team-body">
+    <span class="role">Électricité</span>
+    <h3>Électricien de terrain</h3>
 
-<section id="contact">
-  <div class="container contact">
-    <h2 id="contactTitre">CONTACTER PETER ANTS</h2>
-    <p id="contactDescription">
-      Pour l'achat d'une œuvre, une création personnalisée
-      ou une demande d'information.
+    <p>
+     Rénovation des installations, tableaux électriques,
+     recherche de pannes et mise en sécurité des équipements.
     </p>
-    <a class="gold-button" id="contactEmail"
-       href="mailto:Lionel.cassis@free.fr">
-      Envoyer un e-mail
-    </a>
+   </div>
+
+  </article>
+
+  <!-- TECHNICIEN -->
+
+  <article class="team-card">
+
+   <div class="portrait">
+    <svg aria-hidden="true"><use href="#worker"/></svg>
+
+    <img src="equipe-technicien.jpg"
+    alt="Illustration du métier de technicien"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   </div>
+
+   <div class="team-body">
+    <span class="role">Solutions techniques</span>
+    <h3>Technicien spécialisé</h3>
+
+    <p>
+     Installation et maintenance des équipements
+     de sécurité, réseaux, automatismes et systèmes de confort.
+    </p>
+   </div>
+
+  </article>
+
+  <!-- RELATION CLIENT -->
+
+  <article class="team-card">
+
+   <div class="portrait">
+    <svg aria-hidden="true"><use href="#manager"/></svg>
+
+    <img src="equipe-clientele.jpg"
+    alt="Illustration du métier de chargé de clientèle"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   </div>
+
+   <div class="team-body">
+    <span class="role">Relation client</span>
+    <h3>Suivi des projets</h3>
+
+    <p>
+     Écoute des besoins, préparation des demandes,
+     organisation des interventions et échanges avec les clients.
+    </p>
+   </div>
+
+  </article>
+
+ </div>
+
+ <p class="notice">
+  Les profils métiers sont présentés à titre descriptif.
+  Les illustrations génériques ne représentent pas
+  des salariés identifiés.
+ </p>
+
+</div>
+</section>
+
+<!-- METHODE DE TRAVAIL -->
+
+<section class="section dark">
+<div class="wrap">
+
+ <div class="heading">
+  <div>
+   <span class="eyebrow">Notre façon de travailler</span>
+   <h2>Votre projet, étape par étape.</h2>
   </div>
+
+  <p>
+   Un parcours clair, de la première prise de contact
+   au suivi de vos équipements.
+  </p>
+ </div>
+
+ <div class="steps">
+
+  <article class="step">
+   <strong>01</strong>
+   <h3>Comprendre</h3>
+   <p>Écoute de vos besoins et analyse de la situation.</p>
+  </article>
+
+  <article class="step">
+   <strong>02</strong>
+   <h3>Préparer</h3>
+   <p>Étude technique, proposition et organisation.</p>
+  </article>
+
+  <article class="step">
+   <strong>03</strong>
+   <h3>Réaliser</h3>
+   <p>Intervention structurée et attention aux finitions.</p>
+  </article>
+
+  <article class="step">
+   <strong>04</strong>
+   <h3>Accompagner</h3>
+   <p>Échanges et suivi après l’intervention.</p>
+  </article>
+
+ </div>
+
+</div>
+</section>
+
+<!-- AVIS GOOGLE -->
+
+<section class="section" id="avis">
+<div class="wrap">
+
+ <div class="reviews">
+
+  <div>
+   <span class="eyebrow">Votre confiance compte</span>
+
+   <div class="google">☆ ☆ ☆ ☆ ☆</div>
+
+   <h2>Votre expérience nous intéresse.</h2>
+
+   <p>
+    Vous avez fait appel à EGT Tahrati ?
+    Partagez votre expérience sur Google.
+   </p>
+  </div>
+
+  <a class="btn darkbtn"
+  href="https://search.google.com/local/writereview?placeid=ChIJIVqOoHfB9EcRzVAehUyg7SQ"
+  target="_blank" rel="noopener">
+   Déposer un avis Google ↗
+  </a>
+
+ </div>
+
+</div>
+</section>
+
+<!-- RECRUTEMENT -->
+
+<section class="section paper" id="recrutement">
+<div class="wrap recruit">
+
+ <div>
+
+  <span class="eyebrow">Rejoindre EGT</span>
+
+  <h2>Construisons les projets de demain.</h2>
+
+  <p>
+   Vous êtes électricien, technicien, apprenti ou
+   souhaitez présenter un profil polyvalent ?
+   Faites-nous parvenir votre candidature.
+  </p>
+
+  <ul class="checks">
+   <li>Entreprise locale</li>
+   <li>Interventions variées</li>
+   <li>Projets techniques</li>
+   <li>Travail de terrain</li>
+  </ul>
+
+  <a class="more"
+  href="mailto:contact@egt-tahrati.fr?subject=Candidature%20EGT%20Tahrati">
+   Envoyer un e-mail directement →
+  </a>
+
+ </div>
+
+ <form class="form"
+ action="https://formsubmit.co/contact@egt-tahrati.fr"
+ method="POST"
+ enctype="multipart/form-data">
+
+  <h3>Votre candidature</h3>
+
+  <input type="hidden" name="_subject"
+  value="Candidature – EGT Tahrati">
+
+  <input type="hidden" name="_template" value="table">
+
+  <input class="hidden" type="text"
+  name="_honey" tabindex="-1" autocomplete="off">
+
+  <div class="fields">
+
+   <div class="field">
+    <label for="rname">Nom et prénom *</label>
+    <input id="rname" name="Nom" autocomplete="name" required>
+   </div>
+
+   <div class="field">
+    <label for="rmail">E-mail *</label>
+    <input id="rmail" name="email" type="email" required>
+   </div>
+
+   <div class="field">
+    <label for="rtel">Téléphone</label>
+    <input id="rtel" name="Téléphone" type="tel">
+   </div>
+
+   <div class="field">
+    <label for="rpost">Poste recherché *</label>
+    <select id="rpost" name="Poste" required>
+     <option value="">Sélectionner</option>
+     <option>Électricien</option>
+     <option>Technicien</option>
+     <option>Apprenti</option>
+     <option>Autre</option>
+    </select>
+   </div>
+
+   <div class="field full">
+    <label for="rexp">
+     Expérience, compétences et disponibilité *
+    </label>
+    <textarea id="rexp" name="Présentation" required></textarea>
+   </div>
+
+   <div class="field full">
+    <label for="rcv">CV (PDF facultatif, 5 Mo maximum)</label>
+    <input id="rcv" name="attachment"
+    type="file" accept="application/pdf,.pdf">
+   </div>
+
+  </div>
+
+  <p class="notice">
+   Les informations sont transmises à EGT via FormSubmit
+   pour traiter votre candidature.
+   <button class="more" type="button" data-privacy>
+    Informations sur les données
+   </button>.
+  </p>
+
+  <button class="btn primary" type="submit">
+   Envoyer ma candidature →
+  </button>
+
+ </form>
+
+</div>
+</section>
+
+<!-- CONTACT ET DEVIS -->
+
+<section class="section" id="contact">
+<div class="wrap contact-grid">
+
+ <div class="contact-copy">
+
+  <span class="eyebrow">Contact & devis</span>
+
+  <h2>Parlons de votre prochain projet.</h2>
+
+  <p>
+   Décrivez votre besoin ou contactez directement
+   l’entreprise pour organiser un échange.
+  </p>
+
+  <div class="contact-list">
+
+   <a class="contact-link" href="tel:+33472378357">
+    <svg class="ic"><use href="#phone"/></svg>
+    <span>
+     <small>Téléphone</small>
+     <b>04 72 37 83 57</b>
+    </span>
+   </a>
+
+   <a class="contact-link" href="tel:+33660616104">
+    <svg class="ic"><use href="#phone"/></svg>
+    <span>
+     <small>Mobile</small>
+     <b>06 60 61 61 04</b>
+    </span>
+   </a>
+
+   <a class="contact-link" href="mailto:contact@egt-tahrati.fr">
+    <svg class="ic"><use href="#mail"/></svg>
+    <span>
+     <small>E-mail</small>
+     <b>contact@egt-tahrati.fr</b>
+    </span>
+   </a>
+
+   <a class="contact-link"
+   href="https://www.google.com/maps/search/?api=1&amp;query=6+All%C3%A9e+des+Sorbiers+69500+Bron"
+   target="_blank" rel="noopener">
+
+    <svg class="ic"><use href="#pin"/></svg>
+
+    <span>
+     <small>Adresse</small>
+     <b>6 Allée des Sorbiers, 69500 Bron</b>
+    </span>
+
+   </a>
+
+  </div>
+
+ </div>
+
+ <form class="form"
+ action="https://formsubmit.co/contact@egt-tahrati.fr"
+ method="POST">
+
+  <h3>Demander un devis</h3>
+
+  <input type="hidden" name="_subject"
+  value="Demande de devis – EGT Tahrati">
+
+  <input type="hidden" name="_template" value="table">
+
+  <input class="hidden" type="text"
+  name="_honey" tabindex="-1" autocomplete="off">
+
+  <div class="fields">
+
+   <div class="field">
+    <label for="cname">Nom / entreprise *</label>
+    <input id="cname" name="Nom" autocomplete="name" required>
+   </div>
+
+   <div class="field">
+    <label for="ctel">Téléphone *</label>
+    <input id="ctel" name="Téléphone" type="tel" required>
+   </div>
+
+   <div class="field">
+    <label for="cmail">E-mail *</label>
+    <input id="cmail" name="email" type="email" required>
+   </div>
+
+   <div class="field">
+    <label for="ctype">Votre besoin *</label>
+    <select id="ctype" name="Prestation" required>
+     <option value="">Sélectionner</option>
+     <option>Électricité générale</option>
+     <option>Contrôle d’accès</option>
+     <option>Réseaux informatiques</option>
+     <option>Climatisation</option>
+     <option>Automatismes</option>
+     <option>Domotique & chauffage</option>
+     <option>Autre demande</option>
+    </select>
+   </div>
+
+   <div class="field full">
+    <label for="cloc">Commune d’intervention</label>
+    <input id="cloc" name="Commune">
+   </div>
+
+   <div class="field full">
+    <label for="cmsg">Décrivez votre projet *</label>
+
+    <textarea id="cmsg" name="Message"
+    placeholder="Type de bâtiment, installation, travaux souhaités…"
+    required></textarea>
+   </div>
+
+  </div>
+
+  <p class="notice">
+   Vos données sont transmises à EGT via FormSubmit
+   pour répondre à votre demande.
+   <button class="more" type="button" data-privacy>
+    Informations sur les données
+   </button>.
+  </p>
+
+  <button type="submit" class="btn primary">
+   Envoyer ma demande →
+  </button>
+
+ </form>
+
+</div>
 </section>
 
 </main>
 
-<footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-logo">PETER ANTS</div>
-      <p id="footerDescription">
-        Des œuvres miniatures qui racontent
-        de grandes histoires.
-      </p>
-    </div>
+<!-- PIED DE PAGE -->
 
-    <div>
-      <h4>Navigation</h4>
-      <div class="footer-links">
-        <a href="#accueil">Accueil</a>
-        <a href="#collection">Collection</a>
-        <a href="#apropos">À propos</a>
-        <a href="#sur-mesure">Sur mesure</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
+<footer class="footer">
+<div class="wrap">
 
-    <div>
-      <h4>Réseaux sociaux</h4>
-      <div class="socials" id="socialLinks"></div>
-    </div>
-  </div>
+ <div class="footgrid">
 
-  <div class="copyright">
-    © <span id="year"></span> Peter Ants.
-    Tous droits réservés.
-  </div>
-  <!-- INFORMATIONS LEGALES PETER ANTS -->
-  <style>
-    .pa-legal{max-width:1400px;margin:35px auto 0;border-top:1px solid #302515;padding-top:15px;font-size:12px;line-height:1.9}
-    .pa-legal details{border-bottom:1px solid #302515;padding:10px 0}
-    .pa-legal summary{color:#d8b576;cursor:pointer;font-weight:500;list-style-position:inside}
-    .pa-legal details p{margin:12px 0;color:#c9bdab}
-    .pa-legal h5{font-size:13px;color:#e2b86a;margin:15px 0 5px}
-    .pa-legal a{text-decoration:underline;text-underline-offset:3px}
-    .pa-legal-credit{text-align:center;color:#9c8b73;font-size:11px;margin:20px 0 0}
-  </style>
-  <div class="pa-legal">
-    <details id="mentions-legales">
-      <summary>Mentions légales</summary>
-      <h5>Éditeur et directeur de la publication</h5>
-      <p>Lionel Franc, entrepreneur individuel (EI), sous le régime de la micro-entreprise, exerçant sous le nom Peter Ants.<br>
-      Adresse professionnelle : 45 avenue du Maréchal Foch, 13260 Cassis, France.<br>
-      SIRET : [À COMPLÉTER AVEC LE VÉRITABLE NUMÉRO].<br>
-      Immatriculation RNE / RCS si applicable : [À COMPLÉTER].<br>
-      Téléphone : <a href="tel:+33615138972">06 15 13 89 72</a><br>
-      E-mail : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a><br>
-      TVA non applicable, art. 293 B du CGI (sous réserve du bénéfice effectif de la franchise en base).</p>
-      <h5>Hébergement</h5>
-      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
-      Téléphone : +1 415 448 6673.<br>
-      Site : <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>.</p>
-      <h5>Création du site et propriété intellectuelle</h5>
-      <p>Conception et réalisation : EAH Conformité. Les œuvres, photographies, textes et autres contenus protégés appartiennent à leurs titulaires respectifs. Toute reproduction ou utilisation non autorisée est interdite, sauf exceptions légales. Les dimensions et mises en situation sont indicatives ; les caractéristiques exactes peuvent être confirmées auprès de l’artiste.</p>
-    </details>
-    <details id="confidentialite">
-      <summary>Politique de confidentialité et traceurs</summary>
-      <p>Responsable du traitement : Lionel Franc EI (Peter Ants), aux coordonnées indiquées dans les mentions légales.</p>
-      <p>Le formulaire recueille le nom, le prénom, l’adresse électronique, le téléphone, les informations sur le projet et, facultativement, une photographie. Les champs obligatoires permettent d’étudier et de traiter votre demande ; à défaut, celle-ci peut ne pas être traitée. Les données servent à répondre, préparer un devis, échanger sur la création et, le cas échéant, exécuter la commande. Base légale : mesures précontractuelles à votre demande et exécution du contrat ; obligations légales pour les documents comptables. La photo est facultative ; ne transmettez pas de données sensibles ni de photos de tiers sans autorisation.</p>
-      <p>Les données sont destinées à l’artiste et aux prestataires techniques nécessaires (GitHub et services Google Apps Script, Sheets et Drive). Ces prestataires peuvent traiter des données hors de l’Espace économique européen ; les garanties applicables doivent être vérifiées auprès d’eux. Durées de conservation des demandes, photos et données clients : [À PRÉCISER SELON LA POLITIQUE EFFECTIVEMENT APPLIQUÉE]. Les pièces comptables sont conservées conformément aux obligations légales.</p>
-      <p>Vous disposez, dans les conditions du RGPD, de droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, selon la base légale applicable. Pour les exercer : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a>. Vous pouvez saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
-      <p>Le site utilise un stockage local pour faciliter le chargement de la collection, des polices Google Fonts et peut intégrer des vidéos YouTube. Ces services externes peuvent recevoir des données techniques et utiliser des traceurs. Les traitements et l’éventuel recueil du consentement préalable pour les traceurs non nécessaires doivent être vérifiés avant publication.</p>
-    </details>
-    <details id="conditions-vente">
-      <summary>Informations commerciales et médiation</summary>
-      <p>Le formulaire sur mesure constitue une demande de contact et d’étude du projet, et non une commande ferme ni un paiement. Avant toute vente, les caractéristiques, le prix total, les frais, les modalités de règlement et de livraison, les délais ainsi que les conditions de vente doivent être communiqués au client.</p>
-      <p>Pour les contrats conclus à distance, le consommateur bénéficie en principe d’un délai de rétractation de 14 jours à compter de la réception du bien. Ce droit ne s’applique pas aux biens confectionnés selon ses spécifications ou nettement personnalisés (article L.221-28, 3° du Code de la consommation). Le caractère artistique ou unique d’une œuvre ne suffit pas à lui seul à exclure ce droit. Les garanties légales applicables restent dues. Les CGV définitives et le formulaire type de rétractation doivent être complétés si les ventes sont conclues à distance.</p>
-      <h5>Médiateur de la consommation</h5>
-      <p>Après une réclamation écrite préalable auprès de Peter Ants restée sans solution, le consommateur peut saisir gratuitement le médiateur conventionné compétent.<br>
-      Nom : [À COMPLÉTER]<br>
-      Adresse postale : [À COMPLÉTER]<br>
-      Site internet : [À COMPLÉTER].</p>
-    </details>
-    <p class="pa-legal-credit">Site créé par EAH Conformité.</p>
-  </div>
-</footer>
+  <div>
 
-<!-- MODALE DES OEUVRES -->
-<div class="modal" id="antModal"
-     role="dialog" aria-modal="true"
-     aria-labelledby="modalTitle">
-  <div class="modal-content">
-    <div class="modal-media">
-      <img id="modalImage" alt="">
-      <iframe id="modalVideo" title="Vidéo de l'œuvre"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-              style="display:none"></iframe>
-    </div>
+   <a href="#accueil" class="brand">
 
-    <div class="modal-info">
-      <button class="close-modal" id="fermerOeuvre"
-              aria-label="Fermer">×</button>
-
-      <small id="modalNumber"></small>
-      <h2 id="modalTitle"></h2>
-      <p id="modalSubtitle"></p>
-      <div class="price" id="modalPrice"></div>
-
-      <div class="modal-section">
-        <h3>L'histoire de l'œuvre</h3>
-        <p id="modalStory"></p>
-      </div>
-
-      <div class="modal-section">
-        <h3>Le parallèle avec notre vie</h3>
-        <p id="modalParallel"></p>
-      </div>
-
-      <div class="modal-section">
-        <h3>Le message</h3>
-        <p id="modalMessage"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FORMULAIRE SUR MESURE -->
-<div id="commandeModal" role="dialog"
-     aria-modal="true" aria-labelledby="commandeTitre">
-  <div class="commande-panel">
-    <button class="commande-close" id="fermerCommande"
-            type="button" aria-label="Fermer">×</button>
-
-    <small class="eyebrow">PETER ANTS · CRÉATION UNIQUE</small>
-
-    <h2 id="commandeTitre">
-      Imaginez votre œuvre sur mesure
-    </h2>
-
-    <p>
-      Chaque œuvre Peter Ants est une création unique.
-      Partagez votre univers, votre histoire et vos envies
-      pour permettre à l'artiste de trouver une première
-      inspiration.
-    </p>
-
-    <form id="commandeForm">
-      <div class="form-grid">
-
-        <div class="field">
-          <label for="paNom">Nom *</label>
-          <input id="paNom" name="nom"
-                 maxlength="100" required
-                 autocomplete="family-name">
-        </div>
-
-        <div class="field">
-          <label for="paPrenom">Prénom *</label>
-          <input id="paPrenom" name="prenom"
-                 maxlength="100" required
-                 autocomplete="given-name">
-        </div>
-
-        <div class="field">
-          <label for="paEmail">E-mail *</label>
-          <input id="paEmail" name="email"
-                 type="email" maxlength="200"
-                 required autocomplete="email">
-        </div>
-
-        <div class="field">
-          <label for="paTelephone">Téléphone *</label>
-          <input id="paTelephone" name="telephone"
-                 type="tel" maxlength="40"
-                 required autocomplete="tel">
-        </div>
-
-        <div class="field full">
-          <label for="paTheme">Thème de l'œuvre *</label>
-          <select id="paTheme" name="theme" required>
-            <option value="">Choisir un thème</option>
-            <option>Profession / Métier</option>
-            <option>Passion / Sport</option>
-            <option>Famille / Naissance</option>
-            <option>Amour / Amitié</option>
-            <option>Souvenir / Événement</option>
-            <option>Humour / Scène de vie</option>
-            <option>Entreprise / Cadeau professionnel</option>
-            <option>Autre création personnalisée</option>
-          </select>
-        </div>
-
-        <div class="field full">
-          <label for="paMessage">
-            Message ou symbolique de l'œuvre *
-          </label>
-          <textarea id="paMessage" name="message"
-            maxlength="3000" required
-            placeholder="Quelle histoire ou quel message souhaitez-vous transmettre ?"></textarea>
-        </div>
-
-        <div class="field full">
-          <label for="paDetails">
-            Détails particuliers
-          </label>
-          <textarea id="paDetails" name="details"
-            maxlength="5000"
-            placeholder="Décor, objets, personnages, couleurs, ambiance, position des fourmis..."></textarea>
-        </div>
-
-        <div class="field full">
-          <label for="paDimensions">
-            Dimensions souhaitées
-          </label>
-          <input id="paDimensions" name="dimensions"
-                 maxlength="300"
-                 placeholder="Ex. : 30 × 20 × 20 cm, ou à définir">
-        </div>
-
-        <div class="field full">
-          <label for="paPhoto">
-            Photo d'inspiration (facultatif)
-          </label>
-          <input id="paPhoto" name="photo"
-                 type="file"
-                 accept="image/jpeg,image/png,image/webp">
-          <small>JPG, PNG ou WebP — 5 Mo maximum.</small>
-          <img id="photoPreview" alt="Aperçu de la photo">
-        </div>
-      </div>
-
-      <div class="form-note">
-        <strong style="color:#e2b86a">
-          Et après votre demande ?
-        </strong>
-        <p>
-          Peter Ants vous contactera personnellement pour
-          discuter de votre projet, approfondir vos idées
-          et définir les modalités de réalisation, les
-          dimensions, le tarif et les délais.
-        </p>
-        <p>
-          Ces informations permettront à l'artiste d'avoir
-          une première inspiration. Cette demande est
-          sans engagement.
-        </p>
-      </div>
-
-      <p style="font-size:11px;line-height:1.8;color:#b7aa98">
-        Lionel Franc EI (Peter Ants) traite les informations saisies pour étudier votre demande et vous recontacter. Les champs marqués d'un astérisque sont nécessaires ; la photo reste facultative. Vous pouvez exercer vos droits à l'adresse Lionel.cassis@free.fr. Consultez la politique de confidentialité dans le pied de page.
-      </p>
-      <label class="consent">
-        <input type="checkbox" id="paConsentement" required>
-        <span>
-          J'accepte que mes informations et ma photo
-          éventuelle soient utilisées par Peter Ants
-          pour étudier ma demande et me recontacter.
-        </span>
-      </label>
-
-      <button class="submit" id="envoyerCommande"
-              type="submit">
-        ENVOYER MON PROJET
-      </button>
-
-      <div id="commandeStatus" role="status"
-           aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-
-<script>
-"use strict";
-
-/* ================= CONFIGURATION ================= */
-
-const PA_API_URL =
-  "https://script.google.com/macros/s/AKfycbwpdGw6ixQDogd9ExhtTKapJak36jHMvwy3-laDbsfD_qz9dYupR32-h3vz5dSejPJOnw/exec";
-
-const PA = {
-  creations: [],
-  byId: {},
-  loaded: false
-};
-
-const $ = id => document.getElementById(id);
-
-function paImageUrl(value) {
-  const url = String(value || "").trim();
-  if (!url) return "";
-
-  const match = url.match(
-    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/
-  );
-
-  if (match) {
-    return "https://drive.google.com/thumbnail?id=" +
-      encodeURIComponent(match[1]) + "&sz=w1600";
-  }
-
-  return url;
-}
-
-function paVideoUrl(value) {
-  const url = String(value || "").trim();
-  if (!url) return "";
-
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-
-  if (!match) return "";
-
-  return "https://www.youtube-nocookie.com/embed/" +
-    match[1];
-}
-
-function paText(id, value) {
-  if (value == null || value === "") return;
-  const el = $(id);
-  if (el) el.textContent = String(value);
-}
-
-function paImage(id, value) {
-  if (!value) return;
-  const el = $(id);
-  if (el) el.src = paImageUrl(value);
-}
-
-function paConfig(config, key) {
-  const entry = config && config[key];
-  return entry ? entry.texte || "" : "";
-}
-
-function paConfigImage(config, key) {
-  const entry = config && config[key];
-  return entry ? entry.image || "" : "";
-}
-
-/* ================= JSONP ================= */
-
-function paChargerDonnees() {
-  const callbackName =
-    "PA_JSONP_" + Date.now() + "_" +
-    Math.floor(Math.random() * 100000);
-
-  const script = document.createElement("script");
-  let completed = false;
-
-  const timeout = setTimeout(() => {
-    finish(new Error("Délai de chargement dépassé."));
-  }, 20000);
-
-  function finish(error) {
-    if (completed) return;
-    completed = true;
-
-    clearTimeout(timeout);
-    script.remove();
-    delete window[callbackName];
-
-    if (error) {
-      console.error("Peter Ants :", error);
-      $("paGallery").textContent =
-        "Impossible de charger les créations. Veuillez réessayer ultérieurement.";
-    }
-  }
-
-  window[callbackName] = function(data) {
-    if (!data || data.success !== true) {
-      finish(new Error("Réponse API invalide."));
-      return;
-    }
-
-    try {
-      PA.creations = Array.isArray(data.creations)
-        ? data.creations : [];
-
-      PA.byId = {};
-
-      PA.creations.forEach(item => {
-        PA.byId[item.id] = item;
-      });
-
-      paAfficherCreations();
-      paAppliquerConfiguration(data);
-      PA.loaded = true;
-
-      finish();
-    } catch (error) {
-      finish(error);
-    }
-  };
-
-  script.onerror = function() {
-    finish(new Error("Script JSONP inaccessible."));
-  };
-
-  script.src = PA_API_URL +
-    "?callback=" + encodeURIComponent(callbackName) +
-    "&t=" + Date.now();
-
-  document.head.appendChild(script);
-}
-
-/* ================= GALERIE ================= */
-
-function paAfficherCreations() {
-  const gallery = $("paGallery");
-  gallery.replaceChildren();
-
-  if (!PA.creations.length) {
-    gallery.textContent =
-      "Aucune création active actuellement.";
-    return;
-  }
-
-  PA.creations.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = "art-card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label",
-      "Découvrir " + (item.title || "l'œuvre"));
-
-    const imageBox = document.createElement("div");
-    imageBox.className = "art-image";
-
-    const img = document.createElement("img");
-    img.src = paImageUrl(item.image) || "naissance.jpg";
-    img.alt = item.title || "Œuvre Peter Ants";
-    img.loading = index < 4 ? "eager" : "lazy";
-
-    const number = document.createElement("span");
-    number.className = "art-number";
-    number.textContent =
-      item.number || "ŒUVRE " +
-      String(index + 1).padStart(2, "0");
-
-    imageBox.append(img, number);
-
-    const info = document.createElement("div");
-    info.className = "art-info";
-
-    const title = document.createElement("h3");
-    title.textContent = item.title || "";
-
-    const subtitle = document.createElement("div");
-    subtitle.className = "art-subtitle";
-    subtitle.textContent = item.subtitle || "";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = item.price || "";
-
-    const discover = document.createElement("div");
-    discover.className = "discover";
-    discover.textContent = "Découvrir l'œuvre";
-
-    info.append(title, subtitle, price, discover);
-    card.append(imageBox, info);
-
-    card.addEventListener("click", () => {
-      paOuvrirOeuvre(item.id);
-    });
-
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        paOuvrirOeuvre(item.id);
-      }
-    });
-
-    gallery.appendChild(card);
-  });
-}
-
-/* ================= CONFIGURATION SHEETS ================= */
-
-function paAppliquerConfiguration(data) {
-  const accueil = data.accueil || {};
-  const apropos = data.apropos || {};
-  const parametres = data.parametres || {};
-
-  paText("heroLabel", paConfig(accueil, "HERO_LABEL"));
-  paText("heroTitre", paConfig(accueil, "HERO_TITRE"));
-  paText("heroSousTitre",
-    paConfig(accueil, "HERO_SOUS_TITRE"));
-  paText("heroDescription",
-    paConfig(accueil, "HERO_DESCRIPTION"));
-  paImage("heroImage",
-    paConfigImage(accueil, "HERO_IMAGE"));
-
-  paText("collectionTitre",
-    paConfig(accueil, "COLLECTION_TITRE"));
-  paText("collectionDescription",
-    paConfig(accueil, "COLLECTION_DESCRIPTION"));
-
-  paText("aproposTitre", paConfig(apropos, "TITRE"));
-  paText("aproposP1", paConfig(apropos, "PARAGRAPHE_1"));
-  paText("aproposP2", paConfig(apropos, "PARAGRAPHE_2"));
-  paText("aproposP3", paConfig(apropos, "PARAGRAPHE_3"));
-  paImage("aproposImage",
-    paConfigImage(apropos, "IMAGE"));
-
-  paText("surMesureTitre",
-    paConfig(apropos, "SUR_MESURE_TITRE"));
-  paText("surMesureDescription",
-    paConfig(apropos, "SUR_MESURE_DESCRIPTION"));
-
-  const customImage =
-    paConfigImage(apropos, "SUR_MESURE_IMAGE");
-
-  if (customImage) {
-    $("customBox").style.backgroundImage =
-      "linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),url(" +
-      JSON.stringify(paImageUrl(customImage)) + ")";
-  }
-
-  paText("contactTitre",
-    paConfig(parametres, "CONTACT_TITRE"));
-  paText("contactDescription",
-    paConfig(parametres, "CONTACT_DESCRIPTION"));
-  paText("footerDescription",
-    paConfig(parametres, "FOOTER_DESCRIPTION"));
-
-  const email = paConfig(parametres, "EMAIL_CONTACT");
-  if (email) {
-    $("contactEmail").href = "mailto:" + email;
-  }
-
-  const socials = $("socialLinks");
-  socials.replaceChildren();
-
-  [
-    ["INSTAGRAM", "Instagram"],
-    ["FACEBOOK", "Facebook"],
-    ["GOOGLE", "Google"]
-  ].forEach(([key, label]) => {
-    const url = paConfig(parametres, key);
-
-    if (!/^https:\/\//i.test(url)) return;
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = label;
-    socials.appendChild(link);
-  });
-}
-
-/* ================= FICHE OEUVRE ================= */
-
-function paOuvrirOeuvre(id) {
-  const item = PA.byId[id];
-  if (!item) return;
-
-  paText("modalNumber", item.number);
-  paText("modalTitle", item.title);
-  paText("modalSubtitle", item.subtitle);
-  paText("modalPrice", item.price);
-  paText("modalStory", item.story);
-  paText("modalParallel", item.parallel);
-  paText("modalMessage", item.message);
-
-  const img = $("modalImage");
-  const video = $("modalVideo");
-  const videoUrl = paVideoUrl(item.video);
-
-  if (videoUrl) {
-    img.style.display = "none";
-    video.style.display = "block";
-    video.src = videoUrl;
-  } else {
-    video.src = "";
-    video.style.display = "none";
-    img.style.display = "block";
-    img.src = paImageUrl(item.image);
-    img.alt = item.title || "";
-  }
-
-  $("antModal").classList.add("active");
-  document.body.classList.add("locked");
-  $("fermerOeuvre").focus();
-}
-
-function paFermerOeuvre() {
-  $("antModal").classList.remove("active");
-  $("modalVideo").src = "";
-  document.body.classList.remove("locked");
-}
-
-$("fermerOeuvre").addEventListener("click", paFermerOeuvre);
-
-$("antModal").addEventListener("click", event => {
-  if (event.target === $("antModal")) {
-    paFermerOeuvre();
-  }
-});
-
-/* ================= FORMULAIRE ================= */
-
-let paSending = false;
-let paPreviewUrl = "";
-
-function paOuvrirCommande() {
-  $("commandeModal").classList.add("active");
-  document.body.classList.add("locked");
-  $("paNom").focus();
-}
-
-function paFermerCommande() {
-  if (paSending) return;
-  $("commandeModal").classList.remove("active");
-  document.body.classList.remove("locked");
-}
-
-$("ouvrirCommande").addEventListener(
-  "click", paOuvrirCommande
-);
-
-$("fermerCommande").addEventListener(
-  "click", paFermerCommande
-);
-
-$("commandeModal").addEventListener("click", event => {
-  if (event.target === $("commandeModal")) {
-    paFermerCommande();
-  }
-});
-
-$("paPhoto").addEventListener("change", event => {
-  const file = event.target.files[0];
-  const preview = $("photoPreview");
-
-  if (paPreviewUrl) {
-    URL.revokeObjectURL(paPreviewUrl);
-    paPreviewUrl = "";
-  }
-
-  preview.style.display = "none";
-
-  if (!file) return;
-
-  if (![
-    "image/jpeg", "image/png", "image/webp"
-  ].includes(file.type) || file.size > 5 * 1024 * 1024) {
-    event.target.value = "";
-    $("commandeStatus").textContent =
-      "Photo invalide. JPG, PNG ou WebP, 5 Mo maximum.";
-    return;
-  }
-
-  paPreviewUrl = URL.createObjectURL(file);
-  preview.src = paPreviewUrl;
-  preview.style.display = "block";
-});
-
-function paLirePhoto(file) {
-  return new Promise((resolve, reject) => {
-    if (!file) {
-      resolve({ photoBase64: "", photoMime: "" });
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      resolve({
-        photoBase64:
-          String(reader.result).split(",")[1] || "",
-        photoMime: file.type
-      });
-    };
-
-    reader.onerror = () => {
-      reject(new Error("Impossible de lire la photo."));
-    };
-
-    reader.readAsDataURL(file);
-  });
-}
-
-$("commandeForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const form = $("commandeForm");
-  if (paSending || !form.reportValidity()) return;
-
-  paSending = true;
-
-  const button = $("envoyerCommande");
-  const status = $("commandeStatus");
-
-  button.disabled = true;
-  button.textContent = "ENVOI EN COURS...";
-  status.style.color = "#e2b86a";
-  status.textContent = "Transmission de votre projet...";
-
-  try {
-    const photo = await paLirePhoto(
-      $("paPhoto").files[0] || null
-    );
-
-    const payload = {
-      nom: $("paNom").value.trim(),
-      prenom: $("paPrenom").value.trim(),
-      email: $("paEmail").value.trim(),
-      telephone: $("paTelephone").value.trim(),
-      theme: $("paTheme").value,
-      message: $("paMessage").value.trim(),
-      details: $("paDetails").value.trim(),
-      dimensions: $("paDimensions").value.trim(),
-      photoBase64: photo.photoBase64,
-      photoMime: photo.photoMime
-    };
-
-    /*
-      POST simple vers Apps Script.
-      no-cors ne permet pas de lire la réponse serveur.
-    */
-    await fetch(PA_API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=UTF-8"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    status.textContent =
-      "Votre projet a été transmis au service Peter Ants. " +
-      "La confirmation de son enregistrement n'est pas " +
-      "disponible automatiquement. " +
-      "Pour toute question : Lionel.cassis@free.fr.";
-
-  } catch (error) {
-    console.error(error);
-    status.style.color = "#ffb0a0";
-    status.textContent =
-      "La transmission a échoué. Veuillez réessayer.";
-  } finally {
-    paSending = false;
-    button.disabled = false;
-    button.textContent = "ENVOYER MON PROJET";
-  }
-});
-
-/* ================= NAVIGATION ================= */
-
-$("menuToggle").addEventListener("click", () => {
-  const nav = $("navigation");
-  const active = nav.classList.toggle("active");
-  $("menuToggle").setAttribute(
-    "aria-expanded", String(active)
-  );
-});
-
-document.querySelectorAll("#navigation a")
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      $("navigation").classList.remove("active");
-      $("menuToggle").setAttribute(
-        "aria-expanded", "false"
-      );
-    });
-  });
-
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-
-  if ($("commandeModal").classList.contains("active")) {
-    paFermerCommande();
-  } else if ($("antModal").classList.contains("active")) {
-    paFermerOeuvre();
-  }
-});
-
-$("year").textContent = new Date().getFullYear();
-
-
-/* ==============================================
-   PETER ANTS V5
-   CHARGEMENT MULTIPLATEFORME
-   IPHONE / SAFARI / ANDROID / TABLETTE / PC
-   ============================================== */
-
-var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V6";
-var PA_SECOURS_URL = "./creations-secours.json";
-
-var paEnCours = false;
-var paLiveLoaded = false;
-
-/* ==============================================
-   COMPATIBILITE SAFARI
-   ============================================== */
-
-if (!Element.prototype.replaceChildren) {
-
-  Element.prototype.replaceChildren = function() {
-
-    while (this.firstChild) {
-      this.removeChild(this.firstChild);
-    }
-
-    for (var i = 0; i < arguments.length; i++) {
-      this.appendChild(arguments[i]);
-    }
-
-  };
-
-}
-
-/* ==============================================
-   IDENTIFICATION DES IMAGES
-   ============================================== */
-
-function paDriveId(value) {
-
-  var url = String(value || "").trim();
-
-  if (!/drive\.google\.com|googleusercontent\.com/i.test(url)) {
-    return "";
-  }
-
-  var match = url.match(
-    /\/(?:file\/d|d)\/([A-Za-z0-9_-]+)/
-  );
-
-  if (!match) {
-
-    match = url.match(
-      /[?&]id=([A-Za-z0-9_-]+)/
-    );
-
-  }
-
-  return match ? match[1] : "";
-
-}
-
-paImageUrl = function(value) {
-
-  var url = String(value || "").trim();
-
-  if (!url) return "";
-
-  var id = paDriveId(url);
-
-  if (id) {
-
-    return "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) + "=w1200";
-
-  }
-
-  if (/^javascript:|^data:/i.test(url)) {
-    return "";
-  }
-
-  return url;
-
-};
-
-/* ==============================================
-   CHARGEMENT DES IMAGES AVEC SECOURS
-   ============================================== */
-
-function paChargerImage(img, value, largeur, eager) {
-
-  var url = String(value || "").trim();
-  var id = paDriveId(url);
-  var sources = [];
-
-  largeur = largeur || 1200;
-
-  if (id) {
-
-    sources.push(
-      "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) +
-      "=w" + largeur
-    );
-
-    sources.push(
-      "https://drive.google.com/thumbnail?id=" +
-      encodeURIComponent(id) +
-      "&sz=w" + largeur
-    );
-
-    if (url && sources.indexOf(url) === -1) {
-      sources.push(url);
-    }
-
-  } else if (paImageUrl(url)) {
-
-    sources.push(paImageUrl(url));
-
-  }
-
-  var tentative = 0;
-
-  img.setAttribute("decoding", "async");
-
-  img.setAttribute(
-    "loading",
-    eager ? "eager" : "lazy"
-  );
-
-  img.setAttribute(
-    "referrerpolicy",
-    "no-referrer"
-  );
-
-  img.onerror = function() {
-
-    tentative++;
-
-    if (tentative < sources.length) {
-
-      img.src = sources[tentative];
-
-    } else {
-
-      img.onerror = null;
-      img.removeAttribute("src");
-
-      img.alt =
-        "Photo temporairement indisponible";
-
-    }
-
-  };
-
-  if (sources.length) {
-
-    img.src = sources[0];
-
-  } else {
-
-    img.onerror = null;
-    img.removeAttribute("src");
-    img.alt = "Photo non disponible";
-
-  }
-
-}
-
-/* Images de présentation */
-
-paImage = function(id, value) {
-
-  var img = $(id);
-
-  if (img && value) {
-
-    paChargerImage(img, value, 1600, true);
-
-  }
-
-};
-
-/* ==============================================
-   AFFICHAGE DES OEUVRES
-   ============================================== */
-
-paAfficherCreations = function() {
-
-  var gallery = $("paGallery");
-
-  gallery.innerHTML = "";
-
-  if (!PA.creations.length) {
-
-    gallery.textContent =
-      "Aucune création active actuellement.";
-
-    return;
-
-  }
-
-  var fragment =
-    document.createDocumentFragment();
-
-  PA.creations.forEach(function(item, index) {
-
-    var card =
-      document.createElement("article");
-
-    card.className = "art-card";
-    card.tabIndex = 0;
-
-    card.setAttribute("role", "button");
-
-    card.setAttribute(
-      "aria-label",
-      "Découvrir " + (item.title || "l'œuvre")
-    );
-
-    var imageBox =
-      document.createElement("div");
-
-    imageBox.className = "art-image";
-
-    var img =
-      document.createElement("img");
-
-    img.alt =
-      item.title || "Œuvre Peter Ants";
-
-    paChargerImage(
-      img,
-      item.image,
-      1000,
-      index < 4
-    );
-
-    var number =
-      document.createElement("span");
-
-    number.className = "art-number";
-
-    number.textContent =
-      item.number ||
-      "ŒUVRE " +
-      ("0" + (index + 1)).slice(-2);
-
-    imageBox.appendChild(img);
-    imageBox.appendChild(number);
-
-    var info =
-      document.createElement("div");
-
-    info.className = "art-info";
-
-    var title =
-      document.createElement("h3");
-
-    title.textContent = item.title || "";
-
-    var subtitle =
-      document.createElement("div");
-
-    subtitle.className = "art-subtitle";
-
-    subtitle.textContent =
-      item.subtitle || "";
-
-    var price =
-      document.createElement("div");
-
-    price.className = "price";
-    price.textContent = item.price || "";
-
-    var discover =
-      document.createElement("div");
-
-    discover.className = "discover";
-    discover.textContent =
-      "Découvrir l'œuvre";
-
-    info.appendChild(title);
-    info.appendChild(subtitle);
-    info.appendChild(price);
-    info.appendChild(discover);
-
-    card.appendChild(imageBox);
-    card.appendChild(info);
-
-    card.addEventListener(
-      "click",
-      function() {
-        paOuvrirOeuvre(item.id);
-      }
-    );
-
-    card.addEventListener(
-      "keydown",
-      function(event) {
-
-        if (
-          event.key === "Enter" ||
-          event.key === " "
-        ) {
-
-          event.preventDefault();
-
-          paOuvrirOeuvre(item.id);
-
-        }
-
-      }
-    );
-
-    fragment.appendChild(card);
-
-  });
-
-  gallery.appendChild(fragment);
-
-};
-
-/* ==============================================
-   FICHES DES OEUVRES
-   ============================================== */
-
-paOuvrirOeuvre = function(id) {
-
-  var item = PA.byId[id];
-
-  if (!item) return;
-
-  $("modalNumber").textContent =
-    item.number || "";
-
-  $("modalTitle").textContent =
-    item.title || "";
-
-  $("modalSubtitle").textContent =
-    item.subtitle || "";
-
-  $("modalPrice").textContent =
-    item.price || "";
-
-  $("modalStory").textContent =
-    item.story || "";
-
-  $("modalParallel").textContent =
-    item.parallel || "";
-
-  $("modalMessage").textContent =
-    item.message || "";
-
-  var img = $("modalImage");
-  var video = $("modalVideo");
-
-  var videoUrl = paVideoUrl(item.video);
-
-  img.onerror = null;
-
-  if (videoUrl) {
-
-    img.style.display = "none";
-
-    video.style.display = "block";
-    video.src = videoUrl;
-
-  } else {
-
-    video.src = "about:blank";
-    video.style.display = "none";
-
-    img.style.display = "block";
-    img.alt = item.title || "";
-
-    paChargerImage(
-      img,
-      item.image,
-      1600,
-      true
-    );
-
-  }
-
-  $("antModal").classList.add("active");
-
-  document.body.classList.add("locked");
-
-  $("fermerOeuvre").focus();
-
-};
-
-/* ==============================================
-   VERIFICATION DES DONNEES
-   ============================================== */
-
-function paDonneesValides(data) {
-
-  return Boolean(
-
-    data &&
-    data.success === true &&
-    Array.isArray(data.creations)
-
-  );
-
-}
-
-function paAfficherDonnees(data) {
-
-  if (!paDonneesValides(data)) {
-
-    throw new Error(
-      "Données de collection invalides."
-    );
-
-  }
-
-  PA.creations = data.creations;
-  PA.byId = Object.create(null);
-
-  PA.creations.forEach(function(item) {
-
-    PA.byId[item.id] = item;
-
-  });
-
-  paAfficherCreations();
-
-  PA.loaded = true;
-
-  try {
-
-    paAppliquerConfiguration(data);
-
-  } catch (error) {
-
-    console.warn(
-      "Configuration secondaire :",
-      error
-    );
-
-  }
-
-}
-
-/* ==============================================
-   CACHE LOCAL DU TELEPHONE
-   ============================================== */
-
-function paSauvegarderCache(data) {
-
-  try {
-
-    localStorage.setItem(
-      PA_CACHE_KEY,
-      JSON.stringify(data)
-    );
-
-  } catch (error) {
-
-    console.warn(
-      "Cache local non disponible."
-    );
-
-  }
-
-}
-
-function paLireCache() {
-
-  try {
-
-    var contenu =
-      localStorage.getItem(PA_CACHE_KEY);
-
-    if (!contenu) return null;
-
-    var data = JSON.parse(contenu);
-
-    if (paDonneesValides(data)) {
-
-      return data;
-
-    }
-
-  } catch (error) {
-
-    console.warn(
-      "Cache local inaccessible."
-    );
-
-  }
-
-  return null;
-
-}
-
-/* ==============================================
-   REQUETE JSON COMPATIBLE SAFARI
-   ============================================== */
-
-function paLireJSON(url, delai) {
-
-  return new Promise(function(resolve, reject) {
-
-    var xhr = new XMLHttpRequest();
-
-    xhr.open("GET", url, true);
-
-    xhr.timeout = delai || 10000;
-    xhr.withCredentials = false;
-
-    xhr.onload = function() {
-
-      if (
-        xhr.status < 200 ||
-        xhr.status >= 300
-      ) {
-
-        reject(
-          new Error("Erreur HTTP " + xhr.status)
-        );
-
-        return;
-
-      }
-
-      try {
-
-        var data =
-          JSON.parse(xhr.responseText);
-
-        if (!paDonneesValides(data)) {
-
-          throw new Error(
-            "Réponse JSON invalide"
-          );
-
-        }
-
-        resolve(data);
-
-      } catch (error) {
-
-        reject(error);
-
-      }
-
-    };
-
-    xhr.onerror = function() {
-
-      reject(
-        new Error("Connexion inaccessible")
-      );
-
-    };
-
-    xhr.ontimeout = function() {
-
-      reject(
-        new Error("Délai de connexion dépassé")
-      );
-
-    };
-
-    xhr.send();
-
-  });
-
-}
-
-/* ==============================================
-   CONNEXION JSONP DE SECOURS
-   ============================================== */
-
-function paConnexionJSONP() {
-
-  return new Promise(function(resolve, reject) {
-
-    var callbackName =
-      "PA_CALLBACK_" +
-      Date.now() +
-      "_" +
-      Math.floor(Math.random() * 100000);
-
-    var script =
-      document.createElement("script");
-
-    var completed = false;
-
-    var timer = setTimeout(function() {
-
-      terminer(
-        new Error("Google ne répond pas")
-      );
-
-    }, 12000);
-
-    function terminer(error, data) {
-
-      if (completed) return;
-
-      completed = true;
-
-      clearTimeout(timer);
-
-      if (script.parentNode) {
-
-        script.parentNode.removeChild(script);
-
-      }
-
-      window[callbackName] = function() {};
-
-      setTimeout(function() {
-
-        delete window[callbackName];
-
-      }, 60000);
-
-      if (error) {
-
-        reject(error);
-
-      } else {
-
-        resolve(data);
-
-      }
-
-    }
-
-    window[callbackName] = function(data) {
-
-      if (!paDonneesValides(data)) {
-
-        terminer(
-          new Error("Données Google invalides")
-        );
-
-        return;
-
-      }
-
-      terminer(null, data);
-
-    };
-
-    script.async = true;
-
-    script.onerror = function() {
-
-      terminer(
-        new Error("Connexion JSONP impossible")
-      );
-
-    };
-
-    script.src =
-      PA_API_URL +
-      "?callback=" +
-      encodeURIComponent(callbackName) +
-      "&t=" +
-      Date.now();
-
-    document.head.appendChild(script);
-
-  });
-
-}
-
-/* ==============================================
-   CHARGEMENT DU FICHIER GITHUB
-   ============================================== */
-
-function paChargerSecours() {
-
-  return paLireJSON(
-    "./creations-secours.json?v=" + Date.now(),
-    10000
-  )
-  .then(function(data) {
-
-    if (paLiveLoaded) return;
-
-    paAfficherDonnees(data);
-    paSauvegarderCache(data);
-
-  })
-  .catch(function(error) {
-
-    console.warn("Collection de secours :", error);
-
-  });
-
-}
-
-/* ==============================================
-   ACTUALISATION GOOGLE SHEETS
-   ============================================== */
-
-function paActualiserDepuisGoogle() {
-
-  return paLireJSON(
-
-    PA_API_URL +
-    "?t=" +
-    Date.now(),
-
-    10000
-
-  )
-
-  .catch(function() {
-
-    return paConnexionJSONP();
-
-  })
-
-  .then(function(data) {
-
-    paAfficherDonnees(data);
-
-    paLiveLoaded = true;
-
-    paSauvegarderCache(data);
-
-    console.log(
-      "Peter Ants : collection Google actualisée."
-    );
-
-  })
-
-  .catch(function(error) {
-
-    console.warn(
-      "Google indisponible. Collection conservée.",
-      error
-    );
-
-  });
-
-}
-
-/* ==============================================
-   MESSAGE DE SECOURS
-   ============================================== */
-
-function paAfficherErreur() {
-
-  if (PA.loaded) return;
-
-  var gallery = $("paGallery");
-
-  gallery.innerHTML = "";
-
-  var box =
-    document.createElement("div");
-
-  box.style.gridColumn = "1 / -1";
-  box.style.textAlign = "center";
-  box.style.padding = "35px";
-
-  var message =
-    document.createElement("p");
-
-  message.textContent =
-    "La collection est temporairement indisponible.";
-
-  var button =
-    document.createElement("button");
-
-  button.type = "button";
-  button.className = "gold-button";
-  button.textContent = "Actualiser la collection";
-
-  button.onclick = function() {
-
-    paChargerDonnees();
-
-  };
-
-  box.appendChild(message);
-  box.appendChild(button);
-
-  gallery.appendChild(box);
-
-}
-
-/* ==============================================
-   DEMARRAGE PRINCIPAL
-   ============================================== */
-
-paChargerDonnees = function() {
-
-  if (paEnCours) return;
-
-  paEnCours = true;
-  paLiveLoaded = false;
-
-  /* 1. Affichage immédiat du cache existant */
-
-  var cache = paLireCache();
-
-  if (cache && !PA.loaded) {
-
-    try {
-
-      paAfficherDonnees(cache);
-
-    } catch (error) {
-
-      console.warn(error);
-
-    }
-
-  }
-
-  if (!PA.loaded) {
-
-    $("paGallery").textContent =
-      "Découverte de la collection Peter Ants...";
-
-  }
-
-  /* 2. Collection GitHub et Google en parallèle */
-
-  Promise.all([
-
-    paChargerSecours(),
-
-    paActualiserDepuisGoogle()
-
-  ])
-
-  .then(function() {
-
-    paEnCours = false;
-
-    if (!PA.loaded) {
-
-      paAfficherErreur();
-
-    }
-
-  })
-
-  .catch(function(error) {
-
-    paEnCours = false;
-
-    console.warn(error);
-
-    if (!PA.loaded) {
-
-      paAfficherErreur();
-
-    }
-
-  });
-
-};
-
-/* Actualisation au retour de la connexion */
-
-window.addEventListener(
-  "online",
-  function() {
-
-    paChargerDonnees();
-
-  }
-);
-
-/* Lancement du site */
-
-if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    paChargerDonnees
-  );
-
-} else {
-
-  paChargerDonnees();
-
-}
-
-</script>
-
-<!-- ========================================================
-     PETER ANTS — MODULE VISUALISATION DES DIMENSIONS V9
-     ======================================================== -->
-
-<style>
-
-#paDimensionsModule {
-  margin-top: 30px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(198,148,67,.35);
-  color: #f3ede3;
-  font-family: Montserrat, Arial, sans-serif;
-  min-width: 0;
-}
-
-#paDimensionsModule[hidden] {
-  display: none !important;
-}
-
-#paDimensionsModule .pad-eyebrow {
-  display: block;
-  color: #c69443;
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-#paDimensionsModule .pad-title {
-  color: #e2b86a;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 1.15;
-  margin: 0 0 12px;
-}
-
-#paDimensionsModule .pad-description {
-  color: #a9a197;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0 0 20px;
-}
-
-.pad-measures {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.pad-measure {
-  background: #14110d;
-  border: 1px solid #443521;
-  border-radius: 8px;
-  padding: 14px 5px;
-  text-align: center;
-}
-
-.pad-measure strong {
-  display: block;
-  color: #e2b86a;
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.pad-measure small {
-  color: #b7aa98;
-  font-size: 10px;
-}
-
-.pad-tabs {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-#paDimensionsModule .pad-tab {
-  background: #18140f;
-  border: 1px solid #493822;
-  border-radius: 6px;
-  padding: 12px 4px;
-  min-height: 45px;
-  font-family: inherit;
-  font-size: 10px;
-  color: #d7c6ac;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-#paDimensionsModule .pad-tab.active {
-  background: #c69443;
-  color: #100d08;
-  border-color: #e2b86a;
-  font-weight: 600;
-}
-
-.pad-visual {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #443521;
-  border-radius: 10px;
-  background: radial-gradient(
-    ellipse at center,
-    #282016,
-    #0d0c0a
-  );
-}
-
-.pad-visual svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
-
-.pad-caption {
-  font-size: 10px;
-  letter-spacing: .3px;
-  line-height: 1.7;
-  text-align: center;
-  padding: 10px 12px;
-  color: #aa9b85;
-}
-
-.pad-weight {
-  margin-top: 12px;
-  padding: 12px;
-  text-align: center;
-  color: #e2b86a;
-  background: #15110d;
-  border: 1px solid #443521;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.pad-note {
-  text-align: center;
-  font-size: 10px;
-  color: #9c9387;
-  margin: 14px 0 0;
-  line-height: 1.6;
-}
-
-@media(max-width:600px) {
-
-  #paDimensionsModule .pad-title {
-    font-size: 28px;
-  }
-
-  .pad-measure strong {
-    font-size: 20px;
-  }
-
-  .pad-measure small {
-    font-size: 9px;
-  }
-
-  #paDimensionsModule .pad-tab {
-    font-size: 9px;
-    padding: 10px 3px;
-  }
-
-}
-
-</style>
-
-<script>
-
-(function() {
-
-"use strict";
-
-/* ==============================================
-   CONFIGURATION
-   ============================================== */
-
-var PAD_MEUBLE_H = 75;
-var PAD_MEUBLE_L = 120;
-
-var PAD_STATE = {
-  oeuvre: null,
-  mode: "interieur"
-};
-
-function padNombre(value) {
-
-  if (value === "" || value == null) {
-    return null;
-  }
-
-  var n = Number(
-    String(value).replace(",", ".")
-  );
-
-  return isFinite(n) && n > 0 ? n : null;
-
-}
-
-function padFormat(n) {
-
-  return Number(n).toLocaleString("fr-FR", {
-    maximumFractionDigits: 2
-  });
-
-}
-
-function padGet(id) {
-  return document.getElementById(id);
-}
-
-
-/* ==============================================
-   CREATION DU MODULE DANS LA FICHE OEUVRE
-   ============================================== */
-
-function padInstaller() {
-
-  if (padGet("paDimensionsModule")) {
-    return;
-  }
-
-  var info = document.querySelector(
-    "#antModal .modal-info"
-  );
-
-  if (!info) return;
-
-  var module = document.createElement("div");
-
-  module.id = "paDimensionsModule";
-  module.hidden = true;
-
-  module.innerHTML = `
-
-    <span class="pad-eyebrow">
-      PETER ANTS · À VOTRE ÉCHELLE
+    <span class="mark">
+     <svg class="ic"><use href="#bolt"/></svg>
     </span>
 
-    <h3 class="pad-title">
-      Les dimensions de l'œuvre
-    </h3>
+    <span>
+     <b>EGT Tahrati</b>
+     <small>ÉLECTRICITÉ GÉNÉRALE</small>
+    </span>
 
-    <p class="pad-description">
-      Visualisez les proportions de cette création sur une table de référence.
-    </p>
+   </a>
 
-    <div class="pad-measures">
+   <p style="margin-top:13px">
+    Entreprise d’électricité et de solutions techniques
+    à Bron depuis 2003.
+   </p>
 
-      <div class="pad-measure">
-        <strong id="padLargeur">—</strong>
-        <small>Largeur · cm</small>
-      </div>
+  </div>
 
-      <div class="pad-measure">
-        <strong id="padProfondeur">—</strong>
-        <small>Profondeur · cm</small>
-      </div>
+  <div>
 
-      <div class="pad-measure">
-        <strong id="padHauteur">—</strong>
-        <small>Hauteur · cm</small>
-      </div>
+   <h3>Navigation</h3>
 
-    </div>
+   <div class="footlinks">
+    <a href="#services">Nos expertises</a>
+    <a href="#equipe">Les métiers</a>
+    <a href="#recrutement">Recrutement</a>
+    <a href="#contact">Devis & contact</a>
+   </div>
 
-    
+  </div>
 
-    <div class="pad-visual">
+  <div>
 
-      <div id="padScene"></div>
+   <h3>Contact</h3>
 
-      <div class="pad-caption"
-           id="padCaption"></div>
+   <div class="footlinks">
+    <a href="tel:+33472378357">04 72 37 83 57</a>
+    <a href="mailto:contact@egt-tahrati.fr">contact@egt-tahrati.fr</a>
 
-    </div>
+    <p>6 Allée des Sorbiers, 69500 Bron</p>
 
-    <div id="padWeight"
-         class="pad-weight"
-         hidden></div>
+    <a href="https://eahconform.github.io/egt-tahrati/contact/">
+     Carte de contact digitale
+    </a>
+   </div>
 
-    <div class="pad-note">
-      Représentation indicative à échelle proportionnelle. La profondeur est indiquée séparément.
-    </div>
+  </div>
 
-  `;
+ </div>
 
-  info.appendChild(module);
+ <div class="footbottom">
 
-  var buttons = module.querySelectorAll(
-    "[data-pad-mode]"
-  );
+  <span>
+   © <span id="year">2026</span> EGT Tahrati ·
+   Création
+   <a href="https://eahconform.github.io/EAH-Conformit-/">
+    EAH Conformité
+   </a>
+  </span>
 
-  for (var i = 0; i < buttons.length; i++) {
+  <span>
+   <button type="button" data-privacy>Confidentialité</button>
+   · <a href="#accueil">Retour en haut ↑</a>
+  </span>
 
-    buttons[i].addEventListener(
-      "click",
-      function() {
+ </div>
 
-        PAD_STATE.mode =
-          this.getAttribute("data-pad-mode");
+</div>
+</footer>
 
-        padDessiner();
+<!-- BOUTONS FIXES MOBILE -->
 
-      }
-    );
+<div class="mobile-call">
+ <a class="btn darkbtn" href="tel:+33472378357">
+  ☎ Appeler
+ </a>
+
+ <a class="btn primary" href="#contact">
+  Demander un devis
+ </a>
+</div>
+
+<!-- FENETRE DE DETAILS -->
+
+<dialog class="dialog" id="detail" aria-labelledby="detailTitle">
+
+ <button class="close" type="button" aria-label="Fermer">×</button>
+
+ <span class="eyebrow" id="detailLabel">Nos prestations</span>
+
+ <h2 id="detailTitle"></h2>
+
+ <p id="detailText"></p>
+
+ <ul id="detailList"></ul>
+
+ <a class="btn primary" id="detailCta" href="#contact">
+  Demander un devis →
+ </a>
+
+</dialog>
+
+<script>
+
+"use strict";
+
+/* CONFIGURATION DES PRESTATIONS */
+
+const services = [
+
+ {
+  name:"Électricité générale",
+  title:"Rénovation électrique",
+  icon:"bolt",
+  img:"renovation-electrique.jpg",
+  desc:"Installations, tableaux électriques et mise en sécurité.",
+  details:[
+   "Installation et rénovation électrique",
+   "Remplacement de tableaux et protections",
+   "Recherche de pannes et sécurisation",
+   "Adaptation des circuits aux besoins du bâtiment"
+  ]
+ },
+
+ {
+  name:"Contrôle d’accès",
+  title:"Sécurité & contrôle d’accès",
+  icon:"shield",
+  img:"securite-controle-acces.jpg",
+  desc:"Interphones, badges, digicodes et systèmes de sécurité.",
+  details:[
+   "Interphonie et visiophonie",
+   "Contrôle d’accès par badge ou code",
+   "Équipements de vidéosurveillance selon le projet",
+   "Maintenance et diagnostic"
+  ]
+ },
+
+ {
+  name:"Réseaux informatiques",
+  title:"Réseaux & connectivité",
+  icon:"network",
+  img:"reseaux-informatiques.jpg",
+  desc:"Câblage informatique, prises RJ45 et baies de brassage.",
+  details:[
+   "Câblage réseau",
+   "Installation de prises RJ45",
+   "Organisation et équipement de baies",
+   "Diagnostic des installations"
+  ]
+ },
+
+ {
+  name:"Climatisation",
+  title:"Climatisation & confort",
+  icon:"air",
+  img:"climatisation.jpg",
+  desc:"Solutions de climatisation, entretien et dépannage.",
+  details:[
+   "Étude des besoins de confort",
+   "Installation de systèmes de climatisation",
+   "Entretien des équipements",
+   "Diagnostic et dépannage selon intervention"
+  ]
+ },
+
+ {
+  name:"Automatismes",
+  title:"Portails & automatismes",
+  icon:"gate",
+  img:"automatismes-portail.jpg",
+  desc:"Motorisation, commandes et maintenance des accès.",
+  details:[
+   "Motorisation de portails",
+   "Commandes et accessoires",
+   "Diagnostic des automatismes",
+   "Entretien et maintenance"
+  ]
+ },
+
+ {
+  name:"Domotique & chauffage",
+  title:"Domotique & chauffage",
+  icon:"house",
+  img:"domotique-chauffage.jpg",
+  desc:"Pilotage, régulation et confort connecté du bâtiment.",
+  details:[
+   "Pilotage des équipements",
+   "Régulation du chauffage",
+   "Solutions de confort connecté",
+   "Adaptation aux installations existantes"
+  ]
+ }
+
+];
+
+/* CREATION DES CARTES */
+
+const cards = document.getElementById("serviceCards");
+
+services.forEach((service,index)=>{
+
+ const article = document.createElement("article");
+
+ article.className = "service";
+
+ article.innerHTML = `
+
+  <div class="service-visual">
+
+   <svg class="ic" aria-hidden="true">
+    <use href="#${service.icon}"/>
+   </svg>
+
+   <img loading="lazy"
+    src="${service.img}"
+    alt="${service.title}">
+
+   <span class="num">
+    0${index+1} / EXPERTISE
+   </span>
+
+  </div>
+
+  <div class="service-body">
+
+   <h3>${service.title}</h3>
+
+   <p>${service.desc}</p>
+
+   <button class="more" type="button">
+    Découvrir la prestation →
+   </button>
+
+  </div>
+
+ `;
+
+ article.querySelector("img").addEventListener("error",event=>{
+  event.currentTarget.style.display = "none";
+ });
+
+ article.querySelector("button").addEventListener("click",()=>{
+  showService(service);
+ });
+
+ cards.appendChild(article);
+
+});
+
+/* FENETRES DE DETAILS */
+
+const dialog = document.getElementById("detail");
+const detailTitle = document.getElementById("detailTitle");
+const detailText = document.getElementById("detailText");
+const detailList = document.getElementById("detailList");
+const detailLabel = document.getElementById("detailLabel");
+const detailCta = document.getElementById("detailCta");
+
+function openDialog(){
+
+ if(typeof dialog.showModal === "function"){
+  dialog.showModal();
+ }else{
+  dialog.setAttribute("open","");
+ }
+
+}
+
+function closeDialog(){
+
+ if(typeof dialog.close === "function"){
+  dialog.close();
+ }else{
+  dialog.removeAttribute("open");
+ }
+
+}
+
+function fillList(items){
+
+ detailList.replaceChildren();
+
+ items.forEach(item=>{
+
+  const li = document.createElement("li");
+
+  li.textContent = item;
+
+  detailList.appendChild(li);
+
+ });
+
+}
+
+function showService(service){
+
+ detailLabel.textContent = "Nos prestations";
+
+ detailTitle.textContent = service.title;
+
+ detailText.textContent = service.desc;
+
+ fillList(service.details);
+
+ detailCta.classList.remove("hidden");
+
+ detailCta.onclick = ()=>{
+
+  document.getElementById("ctype").value = service.name;
+
+  closeDialog();
+
+ };
+
+ openDialog();
+
+}
+
+/* CONFIDENTIALITE */
+
+function showPrivacy(){
+
+ detailLabel.textContent = "Données personnelles";
+
+ detailTitle.textContent = "Confidentialité";
+
+ detailText.textContent =
+ "Les informations saisies dans les formulaires sont envoyées à EGT Tahrati par le service FormSubmit pour répondre aux demandes de devis ou traiter les candidatures.";
+
+ fillList([
+
+  "Ne transmettez que les informations nécessaires à votre demande.",
+
+  "Pour toute question relative à vos données : contact@egt-tahrati.fr.",
+
+  "Le service externe FormSubmit traite les envois. Ses conditions sont accessibles sur formsubmit.co."
+
+ ]);
+
+ detailCta.classList.add("hidden");
+
+ openDialog();
+
+}
+
+document.querySelectorAll("[data-privacy]").forEach(button=>{
+
+ button.addEventListener("click",showPrivacy);
+
+});
+
+dialog.querySelector(".close").addEventListener("click",closeDialog);
+
+dialog.addEventListener("click",event=>{
+
+ if(event.target === dialog){
+
+  const rect = dialog.getBoundingClientRect();
+
+  if(
+   event.clientX < rect.left ||
+   event.clientX > rect.right ||
+   event.clientY < rect.top ||
+   event.clientY > rect.bottom
+  ){
+
+   closeDialog();
 
   }
 
-}
+ }
 
+});
 
-/* ==============================================
-   OUTILS DE DESSIN SVG
-   ============================================== */
+/* MENU MOBILE */
 
-function padSvg(content) {
+const menu = document.querySelector(".menubtn");
 
-  return `
-    <svg xmlns="http://www.w3.org/2000/svg"
-         xmlns:xlink="http://www.w3.org/1999/xlink"
-         viewBox="0 0 420 300"
-         role="img"
-         aria-label="Visualisation proportionnelle de l'œuvre">
+const nav = document.getElementById("navlinks");
 
-      <defs>
+function setMenu(open){
 
-        <linearGradient id="padGold"
-                        x1="0%" y1="0%"
-                        x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f2d69f"/>
-          <stop offset="50%" stop-color="#c69443"/>
-          <stop offset="100%" stop-color="#765221"/>
-        </linearGradient>
+ nav.classList.toggle("open",open);
 
-        <linearGradient id="padWood"
-                        x1="0%" y1="0%"
-                        x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#604729"/>
-          <stop offset="50%" stop-color="#ab8653"/>
-          <stop offset="100%" stop-color="#604729"/>
-        </linearGradient>
+ menu.setAttribute("aria-expanded",String(open));
 
-      </defs>
-
-      ${content}
-
-    </svg>
-  `;
+ menu.textContent = open ? "Fermer ×" : "Menu ☰";
 
 }
 
-function padTexte(x, y, texte, taille, couleur) {
+menu.addEventListener("click",()=>{
 
-  return `
-    <text x="${x}"
-          y="${y}"
-          fill="${couleur || "#e2b86a"}"
-          font-size="${taille || 12}"
-          text-anchor="middle"
-          font-family="Arial,sans-serif">
-      ${texte}
-    </text>
-  `;
+ setMenu(menu.getAttribute("aria-expanded") !== "true");
 
-}
+});
 
-function padLigne(x1,y1,x2,y2,couleur) {
+nav.querySelectorAll("a").forEach(link=>{
 
-  return `
-    <line x1="${x1}" y1="${y1}"
-          x2="${x2}" y2="${y2}"
-          stroke="${couleur || "#c69443"}"
-          stroke-width="1"/>
-  `;
+ link.addEventListener("click",()=>setMenu(false));
 
-}
+});
 
-function padHorizontal(x1,x2,y,texte) {
+document.addEventListener("keydown",event=>{
 
-  return padLigne(x1,y,x2,y)
-    + padLigne(x1,y-5,x1,y+5)
-    + padLigne(x2,y-5,x2,y+5)
-    + padTexte((x1+x2)/2,y+17,texte,12);
+ if(event.key === "Escape"){
+  setMenu(false);
+ }
 
-}
+});
 
-function padVertical(x,y1,y2,texte) {
+/* VERIFICATION DU CV */
 
-  var centre = (y1+y2)/2;
+const cv = document.getElementById("rcv");
 
-  return padLigne(x,y1,x,y2)
-    + padLigne(x-5,y1,x+5,y1)
-    + padLigne(x-5,y2,x+5,y2)
-    + `
-      <text x="${x-9}" y="${centre}"
-            fill="#e2b86a"
-            font-size="12"
-            text-anchor="middle"
-            font-family="Arial,sans-serif"
-            transform="rotate(-90 ${x-9} ${centre})">
-        ${texte}
-      </text>
-    `;
+cv.addEventListener("change",()=>{
 
-}
+ const file = cv.files[0];
 
+ const invalid = file && (
+  file.size > 5*1024*1024 ||
+  !/\.pdf$/i.test(file.name)
+ );
 
-/* ==============================================
-   MODE 1 — VOLUME EN 3D
-   ============================================== */
+ cv.setCustomValidity(
+  invalid ? "Choisissez un PDF de 5 Mo maximum." : ""
+ );
 
-/* Aperçu unique : fourmi sur une table à échelle commune. */
-function padFourmi(x,y,w,h) {
-  return `
-    <g id="padAntFallback" transform="translate(${x} ${y}) scale(${w/100} ${h/100})">
-      <defs>
-        <radialGradient id="paAntMetal" cx="30%" cy="20%" r="80%">
-          <stop offset="0" stop-color="#f9e3b1"/>
-          <stop offset=".36" stop-color="#cf9d50"/>
-          <stop offset=".72" stop-color="#815322"/>
-          <stop offset="1" stop-color="#402a15"/>
-        </radialGradient>
-      </defs>
-      <!-- Trois pattes de chaque côté, attachées au thorax. -->
-      <g fill="none" stroke="#67431e" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M56 49 L66 66 L86 84 L91 96"/>
-        <path d="M51 48 L47 68 L61 83 L67 96"/>
-        <path d="M46 49 L31 65 L11 79 L4 95"/>
-      </g>
-      <g fill="none" stroke="#cda05a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M58 50 L76 63 L78 83 L99 98"/>
-        <path d="M51 51 L54 75 L43 89 L34 99"/>
-        <path d="M45 51 L25 67 L22 84 L1 99"/>
-      </g>
-      <!-- Abdomen, pétiole, thorax et tête. -->
-      <ellipse cx="22" cy="39" rx="21" ry="17" transform="rotate(-15 22 39)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="42" cy="46" rx="7" ry="5" fill="url(#paAntMetal)"/>
-      <ellipse cx="52" cy="44" rx="12" ry="11" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="70" cy="35" rx="12" ry="13" transform="rotate(18 70 35)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="75" cy="31" rx="2.4" ry="3" fill="#17100a"/>
-      <!-- Deux antennes coudées. -->
-      <g fill="none" stroke="#d9b477" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M70 24 L76 12 L95 2"/>
-        <path d="M77 26 L87 17 L99 16"/>
-      </g>
-    </g>`;
-}
-function padInterieur(w,h,photo) {
-  var sol = 245;
-  var s = Math.min(290 / Math.max(120,w), 195/(75+h));
-  var mw = 120*s, mh = 75*s;
-  var mx = (420-mw)/2, my = sol-mh;
-  var ox = (420-w*s)/2, oy = my-h*s;
-  var content = `
-    <rect x="10" y="12" width="400" height="233" rx="6" fill="#28241e" opacity=".55"/>
-    <line x1="10" y1="${sol}" x2="410" y2="${sol}" stroke="#8a7658"/>
-    <ellipse cx="210" cy="${sol+1}" rx="${mw*.54}" ry="5" fill="#000" opacity=".28"/>
-    <rect x="${mx+6*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
-    <rect x="${mx+mw-11*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
-    <rect x="${mx+9*s}" y="${my+12*s}" width="${mw-18*s}" height="${3*s}" fill="#94734b"/>
-    <rect x="${mx}" y="${my}" width="${mw}" height="${4*s}" rx="1" fill="url(#padWood)" stroke="#ad8955" stroke-width=".6"/>
-    <ellipse cx="210" cy="${my}" rx="${Math.min(w*s*.46,mw*.48)}" ry="2.2" fill="#050505" opacity=".42"/>
-  `;
-  content += padFourmi(ox,oy,w*s,h*s);
-  content += `<image id="padPhotoOeuvre" x="${ox}" y="${oy}" width="${w*s}" height="${h*s}" preserveAspectRatio="xMidYMax meet"/>`;
-  content += padVertical(Math.max(18,ox-16),oy,my,padFormat(h)+" cm");
-  content += padHorizontal(ox,ox+w*s,Math.max(28,oy-13),padFormat(w)+" cm");
-  content += padTexte(210,18,"APERÇU SUR UNE TABLE",10,"#ad9a7f");
-  content += padTexte(210,sol+22,"Table de 120 × 75 cm",11,"#c6b89f");
-  padGet("padScene").innerHTML=padSvg(content);
-  if(photo){
-    try{
-      var url=new URL(String(photo).trim(),document.baseURI);
-      if(url.protocol==="https:" || url.protocol==="http:"){
-        var img=padGet("padPhotoOeuvre");
-        img.addEventListener("load",function(){
-          var fallback=padGet("padAntFallback");
-          if(fallback && img.isConnected) fallback.setAttribute("visibility","hidden");
-        },{once:true});
-        img.addEventListener("error",function(){
-          if(img.isConnected){img.removeAttribute("href");img.removeAttributeNS("http://www.w3.org/1999/xlink","href");}
-        },{once:true});
-        img.setAttribute("href",url.href);
-        img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",url.href);
-      }
-    }catch(error){console.warn("Peter Ants : photo dimensions invalide.",error);}
-  }
-  padGet("padCaption").textContent=w>120
-    ?"Attention : la création dépasse la largeur de la table."
-    :"Comparaison proportionnelle avec une table de 120 cm de large et 75 cm de haut.";
-}
+});
 
-function padDessiner() {
-  var oeuvre=PAD_STATE.oeuvre;
-  if(!oeuvre || !oeuvre.dimensions) return;
-  var d=oeuvre.dimensions;
-  var largeur=padNombre(d.largeur);
-  var profondeur=padNombre(d.profondeur);
-  var hauteur=padNombre(d.hauteur);
-  if(!largeur || !profondeur || !hauteur) return;
-  padInterieur(largeur,hauteur,d.photo);
-}
+/* ANNEE AUTOMATIQUE */
 
-function padAfficher(oeuvre) {
-
-  padInstaller();
-
-  var module = padGet("paDimensionsModule");
-
-  if (!module) return;
-
-  module.hidden = true;
-
-  PAD_STATE.oeuvre = null;
-
-  if (!oeuvre || !oeuvre.dimensions) {
-    return;
-  }
-
-  var d = oeuvre.dimensions;
-
-  var largeur = padNombre(d.largeur);
-  var profondeur = padNombre(d.profondeur);
-  var hauteur = padNombre(d.hauteur);
-  var poids = padNombre(d.poids);
-
-  if (!largeur || !profondeur || !hauteur) {
-    return;
-  }
-
-  PAD_STATE.oeuvre = oeuvre;
-  PAD_STATE.mode = "interieur";
-
-  padGet("padLargeur").textContent =
-    padFormat(largeur);
-
-  padGet("padProfondeur").textContent =
-    padFormat(profondeur);
-
-  padGet("padHauteur").textContent =
-    padFormat(hauteur);
-
-  var weight = padGet("padWeight");
-
-  if (poids) {
-
-    weight.textContent =
-      "Poids de l'œuvre : " +
-      padFormat(poids) + " kg";
-
-    weight.hidden = false;
-
-  } else {
-
-    weight.textContent = "";
-    weight.hidden = true;
-
-  }
-
-  module.hidden = false;
-
-  padDessiner();
-
-}
-
-
-/* ==============================================
-   INTEGRATION AVEC LE SITE PETER ANTS EXISTANT
-   Compatible avec la version mobile actuelle
-   ============================================== */
-
-if (typeof paOuvrirOeuvre === "function") {
-
-  var PAD_OUVERTURE_ORIGINALE =
-    paOuvrirOeuvre;
-
-  paOuvrirOeuvre = function(id) {
-
-    var retour =
-      PAD_OUVERTURE_ORIGINALE.apply(
-        this,arguments
-      );
-
-    try {
-
-      if (typeof PA !== "undefined" && PA.byId) {
-
-        padAfficher(PA.byId[id]);
-
-      }
-
-    } catch(error) {
-
-      console.warn(
-        "Peter Ants — module dimensions :",
-        error
-      );
-
-    }
-
-    return retour;
-
-  };
-
-} else {
-
-  console.warn(
-    "Peter Ants : fonction d'ouverture introuvable."
-  );
-
-}
-
-padInstaller();
-
-})();
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
 </script>
-
-<!-- FIN DU MODULE DIMENSIONS PETER ANTS -->
 
 </body>
 </html>
-
-
-
-
-
